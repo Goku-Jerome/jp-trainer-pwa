@@ -1,0 +1,260 @@
+[
+  {
+    "id": "n5_travel_001",
+    "deckId": "n5_travel",
+    "kanji": "切符",
+    "reading": "きっぷ",
+    "segments": [
+      { "text": "切符", "reading": "きっぷ" }
+    ],
+    "meaning": "ticket",
+    "acceptedAnswers": ["ticket", "train ticket", "kippu"],
+    "jlpt": "N5",
+    "tags": ["trains", "stations"],
+    "example": {
+      "jp": "ここで切符を買います。",
+      "segments": [
+        { "text": "ここで" },
+        { "text": "切符", "reading": "きっぷ" },
+        { "text": "を" },
+        { "text": "買", "reading": "か" },
+        { "text": "います。" }
+      ],
+      "en": "I buy a ticket here.",
+      "tokens": ["ここで", "切符", "を", "買います", "。"]
+    },
+    "audioFile": "/audio/n5_travel_001.opus"
+  },
+  {
+    "id": "n5_travel_002",
+    "deckId": "n5_travel",
+    "kanji": "駅",
+    "reading": "えき",
+    "segments": [
+      { "text": "駅", "reading": "えき" }
+    ],
+    "meaning": "station",
+    "acceptedAnswers": ["station", "train station", "eki"],
+    "jlpt": "N5",
+    "tags": ["trains", "stations"],
+    "example": {
+      "jp": "東京駅はどこですか。",
+      "segments": [
+        { "text": "東京", "reading": "とうきょう" },
+        { "text": "駅", "reading": "えき" },
+        { "text": "はどこですか。" }
+      ],
+      "en": "Where is Tokyo Station?",
+      "tokens": ["東京", "駅", "は", "どこ", "ですか", "。"]
+    },
+    "audioFile": "/audio/n5_travel_002.opus"
+  },
+  {
+    "id": "n5_travel_003",
+    "deckId": "n5_travel",
+    "kanji": "ホーム",
+    "reading": "ほーむ",
+    "segments": [
+      { "text": "ホーム" }
+    ],
+    "meaning": "platform",
+    "acceptedAnswers": ["platform", "station platform", "track platform"],
+    "jlpt": "N5",
+    "tags": ["trains", "stations"],
+    "example": {
+      "jp": "三番ホームに行きます。",
+      "segments": [
+        { "text": "三番", "reading": "さんばん" },
+        { "text": "ホームに" },
+        { "text": "行", "reading": "い" },
+        { "text": "きます。" }
+      ],
+      "en": "I will go to platform 3.",
+      "tokens": ["三番", "ホーム", "に", "行きます", "。"]
+    },
+    "audioFile": "/audio/n5_travel_003.opus"
+  },
+  {
+    "id": "n5_travel_004",
+    "deckId": "n5_travel",
+    "kanji": "乗り換え",
+    "reading": "のりかえ",
+    "segments": [
+      { "text": "乗", "reading": "の" },
+      { "text": "り" },
+      { "text": "換", "reading": "か" },
+      { "text": "え" }
+    ],
+    "meaning": "transfer",
+    "acceptedAnswers": ["transfer", "change trains", "connection"],
+    "jlpt": "N5",
+    "tags": ["trains", "navigation"],
+    "example": {
+      "jp": "次の駅で乗り換えです。",
+      "segments": [
+        { "text": "次", "reading": "つぎ" },
+        { "text": "の" },
+        { "text": "駅", "reading": "えき" },
+        { "text": "で" },
+        { "text": "乗", "reading": "の" },
+        { "text": "り" },
+        { "text": "換", "reading": "か" },
+        { "text": "えです。" }
+      ],
+      "en": "There is a transfer at the next station.",
+      "tokens": ["次の", "駅", "で", "乗り換え", "です", "。"]
+    },
+    "audioFile": "/audio/n5_travel_004.opus"
+  },
+  {
+    "id": "n5_travel_005",
+    "deckId": "n5_travel",
+    "kanji": "出口",
+    "reading": "でぐち",
+    "segments": [
+      { "text": "出口", "reading": "でぐち" }
+    ],
+    "meaning": "exit",
+    "acceptedAnswers": ["exit", "way out"],
+    "jlpt": "N5",
+    "tags": ["stations", "navigation"],
+    "example": {
+      "jp": "出口はあそこです。",
+      "segments": [
+        { "text": "出口", "reading": "でぐち" },
+        { "text": "はあそこです。" }
+      ],
+      "en": "The exit is over there.",
+      "tokens": ["出口", "は", "あそこ", "です", "。"]
+    },
+    "audioFile": "/audio/n5_travel_005.opus"
+  },
+  {
+    "id": "n5_travel_006",
+    "deckId": "n5_travel",
+    "kanji": "水",
+    "reading": "みず",
+    "segments": [
+      { "text": "水", "reading": "みず" }
+    ],
+    "meaning": "water",
+    "acceptedAnswers": ["water", "drinking water", "mizu"],
+    "jlpt": "N5",
+    "tags": ["dining", "essentials"],
+    "example": {
+      "jp": "お水をください。",
+      "segments": [
+        { "text": "お" },
+        { "text": "水", "reading": "みず" },
+        { "text": "をください。" }
+      ],
+      "en": "Water, please.",
+      "tokens": ["お水", "を", "ください", "。"]
+    },
+    "audioFile": "/audio/n5_travel_006.opus"
+  },
+  {
+    "id": "n5_travel_007",
+    "deckId": "n5_travel",
+    "kanji": "お会計",
+    "reading": "おかいけい",
+    "segments": [
+      { "text": "お" },
+      { "text": "会計", "reading": "かいけい" }
+    ],
+    "meaning": "bill",
+    "acceptedAnswers": ["bill", "check", "payment"],
+    "jlpt": "N5",
+    "tags": ["dining", "shopping"],
+    "example": {
+      "jp": "すみません、お会計をお願いします。",
+      "segments": [
+        { "text": "すみません、お" },
+        { "text": "会計", "reading": "かいけい" },
+        { "text": "をお" },
+        { "text": "願", "reading": "ねが" },
+        { "text": "いします。" }
+      ],
+      "en": "Excuse me, the bill please.",
+      "tokens": ["すみません、", "お会計", "を", "お願いします", "。"]
+    },
+    "audioFile": "/audio/n5_travel_007.opus"
+  },
+  {
+    "id": "n5_travel_008",
+    "deckId": "n5_travel",
+    "kanji": "お手洗い",
+    "reading": "おてあらい",
+    "segments": [
+      { "text": "お" },
+      { "text": "手洗", "reading": "てあら" },
+      { "text": "い" }
+    ],
+    "meaning": "restroom",
+    "acceptedAnswers": ["restroom", "bathroom", "toilet", "washroom"],
+    "jlpt": "N5",
+    "tags": ["essentials", "navigation"],
+    "example": {
+      "jp": "お手洗いは二階にあります。",
+      "segments": [
+        { "text": "お" },
+        { "text": "手洗", "reading": "てあら" },
+        { "text": "いは" },
+        { "text": "二階", "reading": "にかい" },
+        { "text": "にあります。" }
+      ],
+      "en": "The restroom is on the second floor.",
+      "tokens": ["お手洗い", "は", "二階", "に", "あります", "。"]
+    },
+    "audioFile": "/audio/n5_travel_008.opus"
+  },
+  {
+    "id": "n5_travel_009",
+    "deckId": "n5_travel",
+    "kanji": "予約",
+    "reading": "よやく",
+    "segments": [
+      { "text": "予約", "reading": "よやく" }
+    ],
+    "meaning": "reservation",
+    "acceptedAnswers": ["reservation", "booking"],
+    "jlpt": "N5",
+    "tags": ["hotel", "dining"],
+    "example": {
+      "jp": "ホテルの予約があります。",
+      "segments": [
+        { "text": "ホテルの" },
+        { "text": "予約", "reading": "よやく" },
+        { "text": "があります。" }
+      ],
+      "en": "I have a hotel reservation.",
+      "tokens": ["ホテル", "の", "予約", "が", "あります", "。"]
+    },
+    "audioFile": "/audio/n5_travel_009.opus"
+  },
+  {
+    "id": "n5_travel_010",
+    "deckId": "n5_travel",
+    "kanji": "コンビニ",
+    "reading": "こんびに",
+    "segments": [
+      { "text": "コンビニ" }
+    ],
+    "meaning": "convenience store",
+    "acceptedAnswers": ["convenience store", "konbini"],
+    "jlpt": "N5",
+    "tags": ["shopping", "essentials"],
+    "example": {
+      "jp": "駅の近くにコンビニがあります。",
+      "segments": [
+        { "text": "駅", "reading": "えき" },
+        { "text": "の" },
+        { "text": "近", "reading": "ちか" },
+        { "text": "くにコンビニがあります。" }
+      ],
+      "en": "There is a convenience store near the station.",
+      "tokens": ["駅の", "近くに", "コンビニ", "が", "あります", "。"]
+    },
+    "audioFile": "/audio/n5_travel_010.opus"
+  }
+]
