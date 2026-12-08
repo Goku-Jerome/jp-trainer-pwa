@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import {
   ChevronDown,
   ChevronRight,
@@ -7,13 +7,26 @@ import {
   Upload,
 } from 'lucide-react';
 import { downloadBackupFile, importBackupJson } from '../db/backup';
+import { AudioButton } from '../components/AudioButton';
 import {
   db,
   DEFAULT_SETTINGS,
   updateUserSettings,
-  useDexieLiveQuery,
+  useDexieLiveQueryState,
 } from '../db/database';
-import type { FuriganaMode } from '../types/curriculum';
+import {
+  DEFAULT_ADAPTIVE_PROFILE,
+  JLPT_LEVELS,
+  setManualAdaptiveLevel,
+} from '../engine/adaptiveEngine';
+import {
+  getMasteryDashboardSummary,
+  swapCohortUnstartedToLevel,
+  syncDailyCohort,
+} from '../engine/masteryEngine';
+import { loadAllDecks } from '../engine/sessionManager';
+import { useAudio } from '../hooks/useAudio';
+import type { FuriganaMode, JlptLevel, VocabItem } from '../types/curriculum';
 
 export interface SettingsProps {
   hasLocalAI: boolean;
@@ -45,6 +58,14 @@ const FURIGANA_OPTIONS: Array<{
   },
 ];
 
+const SPEECH_RATE_OPTIONS: Array<{ value: number; label: string }> = [
+  { value: 0.75, label: 'Slow · 0.75×' },
+  { value: 1.0, label: 'Normal · 1.0×' },
+  { value: 1.15, label: 'Fast · 1.15×' },
+];
+
+const DAILY_LIMIT_PRESETS = [5, 10, 15, 25, 50] as const;
+
 export function Settings({
   hasLocalAI,
   models,
@@ -52,29 +73,165 @@ export function Settings({
   isCheckingAI,
   onRefreshAI,
 }: SettingsProps) {
-  const settings = useDexieLiveQuery(
-    () => db.settings.get('user'),
-    [],
-    DEFAULT_SETTINGS,
-  );
+  const { data: settings, isLoaded: isSettingsLoaded } =
+    useDexieLiveQueryState(
+      () => db.settings.get('user'),
+      [],
+      DEFAULT_SETTINGS,
+    );
   const current = settings ?? DEFAULT_SETTINGS;
+  const {
+    play: playAudio,
+    stop: stopAudio,
+    playingId,
+    isSupported: isAudioSupported,
+    hasJapaneseVoice,
+  } = useAudio();
 
   const [showAdvancedAI, setShowAdvancedAI] = useState(false);
   const [urlDraft, setUrlDraft] = useState<string | null>(null);
+  const [dailyLimitDraft, setDailyLimitDraft] = useState<string | null>(null);
+  const [allItems, setAllItems] = useState<VocabItem[]>([]);
   const [backupMessage, setBackupMessage] = useState<{
     type: 'success' | 'error';
     text: string;
   } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const { data: cardStates, isLoaded: isCardStatesLoaded } =
+    useDexieLiveQueryState(() => db.cardStates.toArray(), [], []);
+
+  const isHydrated =
+    isSettingsLoaded &&
+    isCardStatesLoaded &&
+    settings !== undefined &&
+    allItems.length > 0;
+
+  useEffect(() => {
+    let active = true;
+    loadAllDecks()
+      .then((loaded) => {
+        if (active) setAllItems(loaded);
+      })
+      .catch(() => {
+        // Ignore if decks fail to load in offline check
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const adaptive = current.adaptive ?? DEFAULT_ADAPTIVE_PROFILE;
+
+  const cardStateMap = useMemo(() => {
+    const map = new Map<string, (typeof cardStates)[number]>();
+    for (const cs of cardStates) {
+      map.set(cs.itemId, cs);
+    }
+    return map;
+  }, [cardStates]);
+
+  const liveQuotaSummary = useMemo(
+    () =>
+      getMasteryDashboardSummary(
+        allItems,
+        cardStates,
+        current.dailyCohort,
+        current.dailyNewCards,
+        adaptive,
+      ),
+    [allItems, cardStates, current.dailyCohort, current.dailyNewCards, adaptive],
+  );
+
+  const learnedItemIds = useMemo(
+    () => new Set(cardStates.map((c) => c.itemId)),
+    [cardStates],
+  );
 
   const handleFuriganaChange = (mode: FuriganaMode) => {
     void updateUserSettings({ showFurigana: mode });
   };
 
+  const applyDailyLimit = (clamped: number) => {
+    if (isHydrated) {
+      const nextCohort = syncDailyCohort(
+        current.dailyCohort,
+        allItems,
+        cardStateMap,
+        clamped,
+        adaptive,
+      );
+      void updateUserSettings({
+        dailyNewCards: clamped,
+        dailyCohort: nextCohort,
+      });
+    } else {
+      void updateUserSettings({ dailyNewCards: clamped });
+    }
+  };
+
   const handleDailyLimitChange = (nextVal: number) => {
     const clamped = Math.max(0, Math.min(100, Math.round(nextVal)));
-    void updateUserSettings({ dailyNewCards: clamped });
+    setDailyLimitDraft(null);
+    applyDailyLimit(clamped);
+  };
+
+  const handleDailyLimitInputChange = (raw: string) => {
+    setDailyLimitDraft(raw);
+    if (raw.trim() === '') return;
+    const parsed = Number.parseInt(raw, 10);
+    if (!Number.isNaN(parsed)) {
+      const clamped = Math.max(0, Math.min(100, Math.round(parsed)));
+      applyDailyLimit(clamped);
+    }
+  };
+
+  const commitDailyLimitDraft = () => {
+    if (dailyLimitDraft === null) return;
+    const trimmed = dailyLimitDraft.trim();
+    if (trimmed === '') {
+      setDailyLimitDraft(null);
+      return;
+    }
+    const parsed = Number.parseInt(trimmed, 10);
+    if (!Number.isNaN(parsed)) {
+      handleDailyLimitChange(parsed);
+    } else {
+      setDailyLimitDraft(null);
+    }
+  };
+
+  const handleManualLevelSelect = (level: JlptLevel) => {
+    const nextAdaptive = setManualAdaptiveLevel(
+      adaptive,
+      level,
+      allItems,
+      learnedItemIds,
+    );
+    if (!isHydrated) {
+      void updateUserSettings({ adaptive: nextAdaptive });
+      return;
+    }
+    const baseCohort =
+      current.dailyCohort ??
+      syncDailyCohort(
+        null,
+        allItems,
+        cardStateMap,
+        current.dailyNewCards,
+        nextAdaptive,
+      );
+    const nextCohort = swapCohortUnstartedToLevel(
+      baseCohort,
+      level,
+      allItems,
+      cardStateMap,
+      nextAdaptive,
+    );
+    void updateUserSettings({
+      adaptive: nextAdaptive,
+      dailyCohort: nextCohort,
+    });
   };
 
   const handleExport = async () => {
@@ -172,6 +329,109 @@ export function Settings({
         </div>
       </section>
 
+      {/* Audio & Speech */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900">
+          Audio &amp; Speech
+        </h2>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Control Japanese pronunciation speed and flashcard auto-play.
+        </p>
+
+        <div className="mt-3 space-y-4">
+          <div>
+            <p className="text-xs font-medium text-slate-700">Playback Speed</p>
+            <div className="mt-1.5 grid grid-cols-3 gap-2">
+              {SPEECH_RATE_OPTIONS.map((opt) => {
+                const active = Math.abs(current.speechRate - opt.value) < 0.01;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() =>
+                      void updateUserSettings({ speechRate: opt.value })
+                    }
+                    className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                      active
+                        ? 'border-slate-900 bg-slate-900 text-white'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3">
+            <div>
+              <p className="text-sm font-medium text-slate-900">
+                Auto-play Flashcard Audio
+              </p>
+              <p className="text-xs text-slate-500">
+                Automatically speak each flashcard word when it appears.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={current.autoPlayAudio}
+              onClick={() =>
+                void updateUserSettings({
+                  autoPlayAudio: !current.autoPlayAudio,
+                })
+              }
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition ${
+                current.autoPlayAudio ? 'bg-indigo-600' : 'bg-slate-200'
+              }`}
+            >
+              <span
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                  current.autoPlayAudio ? 'translate-x-5' : 'translate-x-0.5'
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3">
+            <span className="text-xs font-medium text-slate-700">
+              Test Japanese Audio
+            </span>
+            <AudioButton
+              size="sm"
+              variant="normal"
+              label="Test Voice"
+              disabled={!isAudioSupported}
+              isPlaying={playingId === 'settings-test'}
+              ariaLabel="Test Japanese audio playback"
+              onClick={() =>
+                playingId === 'settings-test'
+                  ? stopAudio()
+                  : playAudio('こんにちは、日本語の音声テストです。', {
+                      rate: current.speechRate,
+                      id: 'settings-test',
+                    })
+              }
+            />
+          </div>
+
+          {!isAudioSupported ? (
+            <p className="text-xs text-slate-500">
+              Browser audio playback is not available in this environment.
+            </p>
+          ) : (
+            !hasJapaneseVoice && (
+              <p className="text-xs text-slate-500">
+                Tip: If speech sounds silent or accented, installing a Japanese
+                system voice or using Edge/Chrome provides the clearest ja-JP
+                pronunciation.
+              </p>
+            )
+          )}
+        </div>
+      </section>
+
       {/* Daily New Cards */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex items-center justify-between gap-4">
@@ -186,7 +446,7 @@ export function Settings({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => handleDailyLimitChange(current.dailyNewCards - 5)}
+              onClick={() => handleDailyLimitChange(current.dailyNewCards - 1)}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base font-semibold text-slate-700 hover:bg-slate-100"
               aria-label="Decrease daily new cards"
             >
@@ -196,18 +456,14 @@ export function Settings({
               type="number"
               min={0}
               max={100}
-              value={current.dailyNewCards}
-              onChange={(e) => {
-                const parsed = Number.parseInt(e.target.value, 10);
-                if (!Number.isNaN(parsed)) {
-                  handleDailyLimitChange(parsed);
-                }
-              }}
+              value={dailyLimitDraft ?? String(current.dailyNewCards)}
+              onChange={(e) => handleDailyLimitInputChange(e.target.value)}
+              onBlur={commitDailyLimitDraft}
               className="h-9 w-16 rounded-lg border border-slate-200 text-center text-sm font-semibold text-slate-900"
             />
             <button
               type="button"
-              onClick={() => handleDailyLimitChange(current.dailyNewCards + 5)}
+              onClick={() => handleDailyLimitChange(current.dailyNewCards + 1)}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-base font-semibold text-slate-700 hover:bg-slate-100"
               aria-label="Increase daily new cards"
             >
@@ -215,6 +471,104 @@ export function Settings({
             </button>
           </div>
         </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          {DAILY_LIMIT_PRESETS.map((preset) => {
+            const active = current.dailyNewCards === preset;
+            return (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => handleDailyLimitChange(preset)}
+                className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                  active
+                    ? 'border-slate-900 bg-slate-900 text-white'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {preset}/day
+              </button>
+            );
+          })}
+        </div>
+
+        {isHydrated && (
+          <p className="mt-2.5 text-xs text-slate-500">
+            Today: {liveQuotaSummary.dailyMasteredCount} /{' '}
+            {liveQuotaSummary.dailyTotal} daily words mastered (
+            {liveQuotaSummary.dailyUnmasteredCount} in progress ·{' '}
+            {liveQuotaSummary.unseenRemainingCount} unseen left).
+          </p>
+        )}
+      </section>
+
+      {/* Adaptive Difficulty */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">
+              Adaptive Difficulty
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Fast-track past easy JLPT levels and sneak skipped words back in
+              periodically.
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={adaptive.enabled}
+            aria-label="Toggle adaptive difficulty"
+            onClick={() =>
+              void updateUserSettings({
+                adaptive: { ...adaptive, enabled: !adaptive.enabled },
+              })
+            }
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition ${
+              adaptive.enabled ? 'bg-indigo-600' : 'bg-slate-200'
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                adaptive.enabled ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
+            />
+          </button>
+        </div>
+
+        {adaptive.enabled && (
+          <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
+            <div>
+              <p className="text-xs font-medium text-slate-700">
+                Current Focus Level
+              </p>
+              <div className="mt-1.5 grid grid-cols-3 gap-2">
+                {JLPT_LEVELS.map((lvl) => {
+                  const active = adaptive.currentLevel === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => handleManualLevelSelect(lvl)}
+                      className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                        active
+                          ? 'border-indigo-600 bg-indigo-600 text-white'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {lvl}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="text-xs text-slate-500">
+              {liveQuotaSummary.skippedCount} skipped easier words queued for
+              periodic spot-checks.
+            </p>
+          </div>
+        )}
       </section>
 
       {/* Export / Import JSON */}

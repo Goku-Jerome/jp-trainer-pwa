@@ -1,3 +1,5 @@
+import { normalizeAdaptiveProfile } from '../engine/adaptiveEngine';
+import { normalizeDailyCohort } from '../engine/masteryEngine';
 import {
   db,
   DEFAULT_SETTINGS,
@@ -85,6 +87,20 @@ export async function importBackupJson(
       deckId: entry.deckId,
       due: entry.due instanceof Date ? entry.due : new Date(String(entry.due)),
       fsrsCard,
+      ...(typeof entry.stars === 'number' && Number.isFinite(entry.stars)
+        ? { stars: Math.max(0, Math.min(3, Math.round(entry.stars))) }
+        : {}),
+      ...(typeof entry.introducedDate === 'string'
+        ? { introducedDate: entry.introducedDate }
+        : {}),
+      ...(entry.lastReviewedAt
+        ? {
+            lastReviewedAt:
+              entry.lastReviewedAt instanceof Date
+                ? entry.lastReviewedAt
+                : new Date(String(entry.lastReviewedAt)),
+          }
+        : {}),
     };
   });
 
@@ -121,6 +137,19 @@ export async function importBackupJson(
       rawSettings.dailyNewCards >= 0
         ? Math.round(rawSettings.dailyNewCards)
         : DEFAULT_SETTINGS.dailyNewCards,
+    autoPlayAudio:
+      typeof rawSettings.autoPlayAudio === 'boolean'
+        ? rawSettings.autoPlayAudio
+        : DEFAULT_SETTINGS.autoPlayAudio,
+    speechRate:
+      typeof rawSettings.speechRate === 'number' &&
+      Number.isFinite(rawSettings.speechRate) &&
+      rawSettings.speechRate >= 0.5 &&
+      rawSettings.speechRate <= 2.0
+        ? rawSettings.speechRate
+        : DEFAULT_SETTINGS.speechRate,
+    adaptive: normalizeAdaptiveProfile(rawSettings.adaptive),
+    dailyCohort: normalizeDailyCohort(rawSettings.dailyCohort),
     ollamaUrl:
       typeof rawSettings.ollamaUrl === 'string' && rawSettings.ollamaUrl.trim()
         ? rawSettings.ollamaUrl.trim()

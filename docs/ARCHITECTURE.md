@@ -17,14 +17,18 @@ An offline-first Progressive Web App (PWA) for learning JLPT N5–N3 Japanese fo
 ## 3. Directory Structure
 ```text
 ├── docs/
-│   └── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
+│   └── OLLAMA_TESTING.md
 ├── scripts/                    # Local Python data pipeline (excluded from Vite build)
-│   └── build_decks.py
+│   ├── build_decks.py
+│   └── mock_ollama.py          # Stdlib mock Ollama server for offline testing
 ├── public/
 │   ├── audio/                  # Optional pre-generated .opus files
 │   ├── icons/                  # 192x192, 512x512, apple-touch-icon.png
 │   └── data/                   # Static curriculum JSON (never mutated by app)
-│       └── n5_travel.json
+│       ├── n5_travel.json
+│       ├── n4_travel.json
+│       └── n3_travel.json
 ├── src/
 │   ├── types/
 │   │   └── curriculum.ts       # Static JSON types & drill types
@@ -33,21 +37,28 @@ An offline-first Progressive Web App (PWA) for learning JLPT N5–N3 Japanese fo
 │   │   ├── fsrs.ts             # ts-fsrs scheduler wrapper
 │   │   └── backup.ts           # JSON export/import for cross-device sync
 │   ├── services/
-│   │   └── ollama.ts           # Localhost ping + streaming chat client
+│   │   ├── ollama.ts           # Localhost ping + streaming chat client
+│   │   └── tutorPrompts.ts     # Roleplay scenarios, grammar prompts & reply parser
 │   ├── engine/
-│   │   ├── sessionManager.ts   # Builds due + new card queues
+│   │   ├── adaptiveEngine.ts   # Adaptive N5–N3 fast-tracking & spot-check sneak-ins
+│   │   ├── masteryEngine.ts    # Education Perfect 0-3 star mastery & continuous picker
+│   │   ├── relevanceScorer.ts  # Travel & everyday conversation priority weights
+│   │   ├── sessionManager.ts   # Deck loading & multiple-choice distractor builder
 │   │   └── answerChecker.ts    # Normalizes kana/kanji/romaji & punctuation
 │   ├── components/
+│   │   ├── AudioButton.tsx     # Listen / Slow / Stop button for word & sentence TTS
 │   │   ├── FuriganaText.tsx    # Toggleable <ruby> renderer
 │   │   ├── drills/
 │   │   │   ├── MultipleChoice.tsx
 │   │   │   ├── KanaTyping.tsx
 │   │   │   └── SentenceBuilder.tsx
 │   │   └── ai/
-│   │       └── GrammarExplainDrawer.tsx
+│   │       ├── GrammarExplainDrawer.tsx
+│   │       └── SimpleMarkdown.tsx
 │   ├── hooks/
 │   │   ├── useAudio.ts
-│   │   └── useLocalAI.ts       # Exposes { hasLocalAI, models, activeModel }
+│   │   ├── useLocalAI.ts       # Exposes { hasLocalAI, models, activeModel }
+│   │   └── useOllamaStream.ts  # Streaming state, abort handling & error reporting
 │   ├── pages/
 │   │   ├── Dashboard.tsx
 │   │   ├── StudySession.tsx
@@ -55,6 +66,9 @@ An offline-first Progressive Web App (PWA) for learning JLPT N5–N3 Japanese fo
 │   │   └── Settings.tsx
 │   ├── App.tsx
 │   └── main.tsx
+├── jlpt_n5.csv                 # Archived upstream JLPT N5 CSV source
+├── jlpt_n4.csv                 # Archived upstream JLPT N4 CSV source
+├── jlpt_n3.csv                 # Archived upstream JLPT N3 CSV source
 ├── vite.config.ts
 └── package.json
 
@@ -95,11 +109,15 @@ export interface VocabItem {
 
 ### Mutable User State (Dexie / IndexedDB)
 
-* `cardStates`: Primary key `itemId`. Stores `deckId`, `due` (Date), `fsrsCard` (serialized `ts-fsrs` `Card` object).
+* `cardStates`: Primary key `itemId`. Stores `deckId`, `due` (Date), `fsrsCard` (serialized `ts-fsrs` `Card` object), plus optional `stars` (`0–3`), `introducedDate`, and `lastReviewedAt`.
 * `reviewLogs`: Auto-increment `id`. Stores `itemId`, `rating` (1–4), `reviewedAt` (Date).
 * `settings`: Singleton key `"user"`. Stores:
 * `showFurigana`: `"always" | "on-error" | "never"`
 * `dailyNewCards`: `number` (default `15`)
+* `autoPlayAudio`: `boolean` (default `true`)
+* `speechRate`: `number` (default `1.0`)
+* `adaptive`: `AdaptiveProfile` (`enabled`, `currentLevel`, `skippedItemIds`, streak counters)
+* `dailyCohort`: `DailyCohort | null` (today's `YYYY-MM-DD` word IDs)
 * `ollamaUrl`: `string` (default `"http://localhost:11434"`)
 * `ollamaModel`: `string` (default `""`, auto-picks first installed model)
 
@@ -117,6 +135,9 @@ export interface VocabItem {
 * On app mount, `useLocalAI` sends `GET ${ollamaUrl}/api/tags` with an `AbortController` timeout of **500ms**.
 * **If reachable:** `hasLocalAI = true`. Navigation reveals the **Conversation** tab (travel roleplay scenarios seeded with the user's recently studied vocab) and study cards show an **"Explain Grammar"** button.
 * **If unreachable / timed out:** `hasLocalAI = false`. All AI tabs, buttons, and error banners are completely hidden. Never show a "Failed to connect to Ollama" error on mobile.
+* **Streaming client (`src/services/ollama.ts` & `useOllamaStream`):** Streams NDJSON from `POST ${ollamaUrl}/api/chat`, omits `Content-Type` so requests stay CORS-simple, strips `<think>...</think>` reasoning blocks, and supports mid-stream cancellation via `AbortController`.
+* **Conversation Tutor (`Conversation.tsx`):** Offers 6 travel roleplay scenarios seeded with up to 12 recently studied items from Dexie `reviewLogs`, parses replies into Japanese, toggleable English translation (`EN:`), and coaching callouts (`Tip:`), and supports optional live romaji-to-kana input via `wanakana`.
+* **Grammar Explain Drawer (`GrammarExplainDrawer.tsx`):** Streams a structured markdown explanation (meaning, breakdown, examples, common mistake) rendered safely with `SimpleMarkdown`, with follow-up questions and regeneration. See `docs/OLLAMA_TESTING.md` for local and mock testing instructions.
 
 ## 7. Offline & iOS PWA Requirements
 
@@ -130,4 +151,4 @@ export interface VocabItem {
 * **Phase 1 (Foundation):** Vite + React + TS + Tailwind + PWA setup, Dexie + `ts-fsrs` layer, 10-card mock `public/data/n5_travel.json`, `Dashboard`, `StudySession` (Multiple Choice only), `Settings` (furigana toggle + JSON export/import), and `useLocalAI` silent ping.
 * **Phase 2 (Drills & Audio):** Add `KanaTyping` (`wanakana`), `SentenceBuilder`, `FuriganaText`, and `useAudio` (`.opus` + Web Speech API fallback).
 * **Phase 3 (PC Ollama Mode):** Build `src/services/ollama.ts`, `Conversation.tsx` (travel roleplay), and `GrammarExplainDrawer.tsx`.
-* **Phase 4 (Real Data):** Run `scripts/build_decks.py` to generate full N5–N3 travel and conversation decks.
+* **Phase 4 (Real Data):** Implemented and ran `scripts/build_decks.py` to populate full JLPT N5–N3 decks (`public/data/n5_travel.json`, `n4_travel.json`, `n3_travel.json`) using open-source vocabulary from `jamsinclair/open-anki-jlpt-decks` (MIT / CC-BY) merged with the curated travel seed items.

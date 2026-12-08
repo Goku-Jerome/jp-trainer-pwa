@@ -1,4 +1,4 @@
-import type { CardStateRecord, ReviewLogRecord } from '../db/database';
+import { db, type CardStateRecord, type ReviewLogRecord } from '../db/database';
 import type { DeckInfo, VocabItem } from '../types/curriculum';
 
 export const AVAILABLE_DECKS: DeckInfo[] = [
@@ -8,6 +8,20 @@ export const AVAILABLE_DECKS: DeckInfo[] = [
     subtitle: 'Stations, tickets, dining & everyday survival',
     jlpt: 'N5',
     dataPath: '/data/n5_travel.json',
+  },
+  {
+    id: 'n4_travel',
+    title: 'JLPT N4: Everyday Travel',
+    subtitle: 'Reservations, transit delays, shopping & errands',
+    jlpt: 'N4',
+    dataPath: '/data/n4_travel.json',
+  },
+  {
+    id: 'n3_travel',
+    title: 'JLPT N3: Fluent Situations',
+    subtitle: 'Refunds, policies, itineraries & cultural nuances',
+    jlpt: 'N3',
+    dataPath: '/data/n3_travel.json',
   },
 ];
 
@@ -32,6 +46,13 @@ export async function loadDeck(deckId: string): Promise<VocabItem[]> {
   const items = (await response.json()) as VocabItem[];
   deckCache.set(deckId, items);
   return items;
+}
+
+export async function loadAllDecks(): Promise<VocabItem[]> {
+  const decks = await Promise.all(
+    AVAILABLE_DECKS.map((deck) => loadDeck(deck.id)),
+  );
+  return decks.flat();
 }
 
 export interface DeckSummary {
@@ -129,17 +150,72 @@ export function buildMultipleChoiceOptions(
   pool: VocabItem[],
   direction: 'jp-to-en' | 'en-to-jp' = 'jp-to-en',
 ): MultipleChoiceOption[] {
-  const distractors = shuffleArray(
-    pool.filter((item) => item.id !== target.id),
-  ).slice(0, 3);
+  const labelFor = (item: VocabItem) =>
+    direction === 'jp-to-en' ? item.meaning : item.kanji;
+
+  const targetLabel = labelFor(target);
+  const usedLabels = new Set<string>([targetLabel]);
+  const distractors: VocabItem[] = [];
+
+  const sameLevel = shuffleArray(
+    pool.filter((item) => item.id !== target.id && item.jlpt === target.jlpt),
+  );
+  const otherLevels = shuffleArray(
+    pool.filter((item) => item.id !== target.id && item.jlpt !== target.jlpt),
+  );
+
+  for (const candidate of [...sameLevel, ...otherLevels]) {
+    if (distractors.length >= 3) break;
+    const label = labelFor(candidate);
+    if (usedLabels.has(label)) continue;
+    usedLabels.add(label);
+    distractors.push(candidate);
+  }
 
   const rawOptions: MultipleChoiceOption[] = [target, ...distractors].map(
     (item) => ({
       id: item.id,
-      label: direction === 'jp-to-en' ? item.meaning : item.kanji,
+      label: labelFor(item),
       isCorrect: item.id === target.id,
     }),
   );
 
   return shuffleArray(rawOptions);
+}
+
+export async function getRecentlyStudiedItems(
+  limit: number = 12,
+): Promise<VocabItem[]> {
+  const [logs, decks] = await Promise.all([
+    db.reviewLogs.orderBy('reviewedAt').reverse().limit(300).toArray(),
+    Promise.all(
+      AVAILABLE_DECKS.map((deck) => loadDeck(deck.id).catch(() => [] as VocabItem[])),
+    ),
+  ]);
+
+  const allItems = decks.flat();
+  const byId = new Map<string, VocabItem>();
+  for (const item of allItems) {
+    byId.set(item.id, item);
+  }
+
+  const seenIds = new Set<string>();
+  const recent: VocabItem[] = [];
+
+  for (const log of logs) {
+    if (seenIds.has(log.itemId)) continue;
+    const item = byId.get(log.itemId);
+    if (!item) continue;
+    seenIds.add(log.itemId);
+    recent.push(item);
+    if (recent.length >= limit) {
+      return recent;
+    }
+  }
+
+  if (recent.length === 0) {
+    return allItems.slice(0, limit);
+  }
+
+  return recent;
 }

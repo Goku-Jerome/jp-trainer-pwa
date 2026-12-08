@@ -1,57 +1,589 @@
-import { Bot, MessageSquare } from 'lucide-react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+  type KeyboardEvent,
+} from 'react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  BedDouble,
+  Bot,
+  Lightbulb,
+  MapPin,
+  RotateCcw,
+  Send,
+  Shirt,
+  Square,
+  Store,
+  TrainFront,
+  UtensilsCrossed,
+  Volume2,
+} from 'lucide-react';
+import { toKana } from 'wanakana';
+import { AudioButton } from '../components/AudioButton';
+import { db, DEFAULT_SETTINGS, useDexieLiveQuery } from '../db/database';
+import { getRecentlyStudiedItems } from '../engine/sessionManager';
+import { useAudio } from '../hooks/useAudio';
+import { useOllamaStream } from '../hooks/useOllamaStream';
+import { stripThinking, type ChatMessage } from '../services/ollama';
+import {
+  buildRoleplaySystemPrompt,
+  parseTutorReply,
+  ROLEPLAY_KICKOFF,
+  ROLEPLAY_SCENARIOS,
+  type RoleplayScenario,
+} from '../services/tutorPrompts';
+import type { VocabItem } from '../types/curriculum';
 
 export interface ConversationProps {
   ollamaUrl: string;
   activeModel: string;
 }
 
-export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
+interface UiMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  hidden?: boolean;
+}
+
+const SCENARIO_ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  'train-ticket': TrainFront,
+  restaurant: UtensilsCrossed,
+  hotel: BedDouble,
+  konbini: Store,
+  directions: MapPin,
+  shopping: Shirt,
+};
+
+function makeId(): string {
+  return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+interface TutorBubbleAudioProps {
+  isSupported: boolean;
+  playingId: string | null;
+  messageId: string;
+  onPlay: (jpText: string, slow: boolean) => void;
+  onStop: () => void;
+}
+
+function TutorBubbleContent({
+  rawText,
+  showEnglish,
+  audio,
+}: {
+  rawText: string;
+  showEnglish: boolean;
+  audio?: TutorBubbleAudioProps;
+}) {
+  const parsed = parseTutorReply(stripThinking(rawText));
+
   return (
-    <div className="flex flex-col gap-5">
-      <header>
-        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
-          PC Local AI Mode
+    <div className="space-y-2">
+      {parsed.jp && (
+        <p className="whitespace-pre-wrap text-base font-medium leading-relaxed text-slate-900">
+          {parsed.jp}
         </p>
-        <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
-          Conversation Tutor
-        </h1>
-      </header>
+      )}
+      {showEnglish && parsed.en && (
+        <p className="whitespace-pre-wrap text-sm text-slate-500">{parsed.en}</p>
+      )}
+      {parsed.tip && (
+        <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+          <span className="whitespace-pre-wrap">{parsed.tip}</span>
+        </div>
+      )}
+      {audio?.isSupported && parsed.jp && (
+        <div className="flex items-center gap-1.5 pt-0.5">
+          <AudioButton
+            size="sm"
+            variant="normal"
+            label="Listen"
+            isPlaying={audio.playingId === audio.messageId}
+            ariaLabel="Listen to tutor reply"
+            onClick={() =>
+              audio.playingId === audio.messageId
+                ? audio.onStop()
+                : audio.onPlay(parsed.jp, false)
+            }
+          />
+          <AudioButton
+            size="sm"
+            variant="slow"
+            label="Slow"
+            isPlaying={audio.playingId === `${audio.messageId}-slow`}
+            ariaLabel="Listen slowly to tutor reply"
+            onClick={() =>
+              audio.playingId === `${audio.messageId}-slow`
+                ? audio.onStop()
+                : audio.onPlay(parsed.jp, true)
+            }
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-            <Bot className="h-6 w-6" />
+export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
+  const [vocab, setVocab] = useState<VocabItem[]>([]);
+  const [scenario, setScenario] = useState<RoleplayScenario | null>(null);
+  const [messages, setMessages] = useState<UiMessage[]>([]);
+  const [showEnglish, setShowEnglish] = useState(true);
+  const [romajiMode, setRomajiMode] = useState(false);
+  const [draft, setDraft] = useState('');
+
+  const { streamingText, isStreaming, error, start, stop, clearError } =
+    useOllamaStream(ollamaUrl, activeModel);
+  const settings = useDexieLiveQuery(
+    () => db.settings.get('user'),
+    [],
+    DEFAULT_SETTINGS,
+  );
+  const speechRate = settings?.speechRate ?? DEFAULT_SETTINGS.speechRate;
+  const slowRate = Math.max(0.55, Math.min(0.75, speechRate * 0.72));
+  const {
+    play,
+    stop: stopAudio,
+    playingId,
+    isSupported: isAudioSupported,
+  } = useAudio();
+
+  const lastRequestRef = useRef<{
+    scenario: RoleplayScenario;
+    messages: UiMessage[];
+  } | null>(null);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    getRecentlyStudiedItems(12)
+      .then((items) => {
+        if (active) {
+          setVocab(items);
+        }
+      })
+      .catch(() => {
+        // Leave vocab empty if deck loading fails
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [messages, streamingText, error]);
+
+  const runTurn = useCallback(
+    async (activeScenario: RoleplayScenario, conversation: UiMessage[]) => {
+      lastRequestRef.current = {
+        scenario: activeScenario,
+        messages: conversation,
+      };
+
+      const apiMessages: ChatMessage[] = [
+        {
+          role: 'system',
+          content: buildRoleplaySystemPrompt(activeScenario, vocab),
+        },
+        ...conversation.map(({ role, content }) => ({ role, content })),
+      ];
+
+      const result = await start(apiMessages);
+      if (result !== null) {
+        const cleaned = stripThinking(result.text);
+        if (cleaned) {
+          setMessages([
+            ...conversation,
+            { id: makeId(), role: 'assistant', content: cleaned },
+          ]);
+        }
+      }
+    },
+    [start, vocab],
+  );
+
+  const startScenario = (selected: RoleplayScenario) => {
+    stop();
+    stopAudio();
+    clearError();
+    setScenario(selected);
+    setDraft('');
+
+    const initial: UiMessage[] = [
+      {
+        id: makeId(),
+        role: 'user',
+        content: ROLEPLAY_KICKOFF,
+        hidden: true,
+      },
+    ];
+    setMessages(initial);
+    void runTurn(selected, initial);
+  };
+
+  const handleBackToScenarios = () => {
+    stop();
+    stopAudio();
+    clearError();
+    setScenario(null);
+    setMessages([]);
+    setDraft('');
+  };
+
+  const handleSend = () => {
+    if (!scenario || isStreaming) {
+      return;
+    }
+    const trimmed = draft.trim();
+    if (!trimmed) {
+      return;
+    }
+
+    clearError();
+    const nextMessages: UiMessage[] = [
+      ...messages,
+      { id: makeId(), role: 'user', content: trimmed },
+    ];
+    setMessages(nextMessages);
+    setDraft('');
+    void runTurn(scenario, nextMessages);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      if (event.nativeEvent.isComposing || event.keyCode === 229) {
+        return;
+      }
+      event.preventDefault();
+      handleSend();
+    }
+  };
+
+  const handleRetry = () => {
+    if (isStreaming || !lastRequestRef.current) {
+      return;
+    }
+    clearError();
+    const { scenario: savedScenario, messages: savedMessages } =
+      lastRequestRef.current;
+    void runTurn(savedScenario, savedMessages);
+  };
+
+  if (!activeModel) {
+    return (
+      <div className="flex flex-col gap-5">
+        <header>
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+            PC Local AI Mode
+          </p>
+          <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+            Conversation Tutor
+          </h1>
+        </header>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex items-start gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
+              <Bot className="h-6 w-6" />
+            </div>
+            <div className="text-sm text-slate-600">
+              <p className="font-semibold text-slate-900">
+                No models installed
+              </p>
+              <p className="mt-1">
+                No models installed — run{' '}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-800">
+                  ollama pull qwen2.5:7b
+                </code>{' '}
+                then refresh in Settings.
+              </p>
+            </div>
           </div>
+        </section>
+      </div>
+    );
+  }
+
+  if (!scenario) {
+    return (
+      <div className="flex flex-col gap-5">
+        <header className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              Ollama Connected
-            </h2>
-            <p className="mt-0.5 text-sm text-slate-600">
-              Endpoint: <code className="text-xs">{ollamaUrl}</code>
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+              PC Local AI Mode
             </p>
-            <p className="text-sm text-slate-600">
-              Active model:{' '}
-              <span className="font-semibold text-slate-900">
-                {activeModel || 'Auto-detect'}
-              </span>
-            </p>
+            <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+              Conversation Tutor
+            </h1>
           </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200">
+            <Bot className="h-3.5 w-3.5" />
+            {activeModel}
+          </span>
+        </header>
+
+        {vocab.length > 0 && (
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Words from your recent study
+            </h2>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {vocab.map((item) => {
+                const chipId = `vocab-${item.id}`;
+                const isChipPlaying = playingId === chipId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    disabled={!isAudioSupported}
+                    onClick={() =>
+                      isChipPlaying
+                        ? stopAudio()
+                        : play(item.kanji, {
+                            audioFile: item.audioFile,
+                            rate: speechRate,
+                            id: chipId,
+                          })
+                    }
+                    title={`${item.reading} — ${item.meaning}`}
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+                      isChipPlaying
+                        ? 'border-indigo-400 bg-indigo-100 text-indigo-900'
+                        : 'border-indigo-100 bg-indigo-50 text-indigo-800 hover:border-indigo-300 hover:bg-indigo-100/70'
+                    } disabled:cursor-default`}
+                  >
+                    <span>{item.kanji}</span>
+                    {isAudioSupported &&
+                      (isChipPlaying ? (
+                        <Square className="h-2.5 w-2.5 fill-current" />
+                      ) : (
+                        <Volume2 className="h-3 w-3 opacity-70" />
+                      ))}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        <section className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {ROLEPLAY_SCENARIOS.map((item) => {
+            const Icon = SCENARIO_ICONS[item.id] ?? Bot;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => startScenario(item)}
+                className="flex flex-col items-start gap-2 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/40 active:scale-[0.99]"
+              >
+                <div className="flex w-full items-center justify-between gap-2">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-xs font-medium text-slate-400">
+                    {item.titleJp}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </section>
+      </div>
+    );
+  }
+
+  const visibleMessages = messages.filter((m) => !m.hidden);
+  const liveText = stripThinking(streamingText);
+
+  return (
+    <div className="flex flex-col gap-3">
+      {/* Top Bar */}
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={handleBackToScenarios}
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Scenarios
+        </button>
+
+        <div className="min-w-0 text-center">
+          <h1 className="truncate text-sm font-bold text-slate-900">
+            {scenario.title}
+          </h1>
+          <p className="truncate text-xs text-slate-500">{scenario.titleJp}</p>
         </div>
 
-        <div className="mt-5 flex items-start gap-3 rounded-xl bg-slate-50 p-4">
-          <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
-          <div className="text-sm text-slate-600">
-            <p className="font-medium text-slate-800">
-              Phase 3 Travel Roleplay Stub
-            </p>
-            <p className="mt-1">
-              Interactive streaming travel roleplay scenarios seeded with your
-              recently studied N5–N3 vocabulary will be unlocked here in Phase
-              3.
-            </p>
+        <button
+          type="button"
+          onClick={() => startScenario(scenario)}
+          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
+          title="Restart scenario"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Restart
+        </button>
+      </div>
+
+      {/* Toggle Chips */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setShowEnglish((prev) => !prev)}
+          aria-pressed={showEnglish}
+          className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+            showEnglish
+              ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+          }`}
+        >
+          Show English
+        </button>
+        <button
+          type="button"
+          onClick={() => setRomajiMode((prev) => !prev)}
+          aria-pressed={romajiMode}
+          className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+            romajiMode
+              ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+          }`}
+        >
+          Romaji → かな
+        </button>
+      </div>
+
+      {/* Message List */}
+      <div
+        ref={scrollRef}
+        className="flex max-h-[58vh] min-h-[40vh] flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-4"
+      >
+        {visibleMessages.map((msg) =>
+          msg.role === 'user' ? (
+            <div key={msg.id} className="flex justify-end">
+              <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white shadow-sm">
+                {msg.content}
+              </div>
+            </div>
+          ) : (
+            <div key={msg.id} className="flex justify-start">
+              <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                <TutorBubbleContent
+                  rawText={msg.content}
+                  showEnglish={showEnglish}
+                  audio={{
+                    isSupported: isAudioSupported,
+                    playingId,
+                    messageId: msg.id,
+                    onPlay: (jpText, slow) =>
+                      play(jpText, {
+                        rate: slow ? slowRate : speechRate,
+                        id: slow ? `${msg.id}-slow` : msg.id,
+                      }),
+                    onStop: stopAudio,
+                  }}
+                />
+              </div>
+            </div>
+          ),
+        )}
+
+        {isStreaming && (
+          <div className="flex justify-start">
+            <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm">
+              {liveText ? (
+                <TutorBubbleContent
+                  rawText={liveText}
+                  showEnglish={showEnglish}
+                />
+              ) : (
+                <div className="flex items-center gap-1.5 py-1" aria-label="Typing">
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.3s]" />
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.15s]" />
+                  <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400" />
+                </div>
+              )}
+            </div>
           </div>
+        )}
+      </div>
+
+      {/* Error Banner */}
+      {error && (
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-800">
+          <div className="flex items-start gap-2">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
+            <span>{error}</span>
+          </div>
+          <button
+            type="button"
+            onClick={handleRetry}
+            className="shrink-0 rounded-lg bg-rose-600 px-3 py-1 text-xs font-semibold text-white hover:bg-rose-700"
+          >
+            Retry
+          </button>
         </div>
-      </section>
+      )}
+
+      {/* Input Bar */}
+      <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
+        <textarea
+          rows={2}
+          value={draft}
+          onChange={(e) =>
+            setDraft(
+              romajiMode
+                ? toKana(e.target.value, { IMEMode: true })
+                : e.target.value,
+            )
+          }
+          onKeyDown={handleKeyDown}
+          disabled={isStreaming}
+          placeholder="Reply in Japanese, romaji, or English if you get stuck…"
+          className="min-w-0 flex-1 resize-none rounded-xl bg-transparent px-2 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
+        />
+        {isStreaming ? (
+          <button
+            type="button"
+            onClick={stop}
+            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 text-xs font-semibold text-white hover:bg-rose-700"
+          >
+            <Square className="h-3.5 w-3.5 fill-current" />
+            Stop
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={handleSend}
+            disabled={!draft.trim()}
+            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-40"
+          >
+            <Send className="h-3.5 w-3.5" />
+            Send
+          </button>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, MessageCircle, Settings as SettingsIcon } from 'lucide-react';
-import { db, DEFAULT_SETTINGS, useDexieLiveQuery } from './db/database';
+import {
+  db,
+  DEFAULT_SETTINGS,
+  useDexieLiveQuery,
+  type CardStateRecord,
+  type UserSettings,
+} from './db/database';
 import { useLocalAI } from './hooks/useLocalAI';
 import { Conversation } from './pages/Conversation';
 import { Dashboard } from './pages/Dashboard';
@@ -11,9 +17,9 @@ import type { VocabItem } from './types/curriculum';
 type ActiveTab = 'dashboard' | 'conversation' | 'settings';
 
 interface ActiveSessionState {
-  deckId: string;
-  queue: VocabItem[];
   pool: VocabItem[];
+  initialCardStates: CardStateRecord[];
+  initialSettings: UserSettings;
 }
 
 export function App() {
@@ -38,9 +44,9 @@ export function App() {
       <main className="mx-auto w-full max-w-xl px-4 pt-6">
         {session ? (
           <StudySession
-            deckId={session.deckId}
-            initialQueue={session.queue}
             pool={session.pool}
+            initialCardStates={session.initialCardStates}
+            initialSettings={session.initialSettings}
             hasLocalAI={hasLocalAI}
             activeModel={activeModel}
             onExit={() => setSession(null)}
@@ -48,8 +54,8 @@ export function App() {
         ) : activeTab === 'dashboard' ? (
           <Dashboard
             hasLocalAI={hasLocalAI}
-            onStartReview={(deckId, queue, pool) =>
-              setSession({ deckId, queue, pool })
+            onStartReview={(pool, initialCardStates, initialSettings) =>
+              setSession({ pool, initialCardStates, initialSettings })
             }
           />
         ) : activeTab === 'conversation' && hasLocalAI ? (
