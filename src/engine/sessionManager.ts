@@ -7,25 +7,47 @@ export const AVAILABLE_DECKS: DeckInfo[] = [
     title: 'JLPT N5: Travel & Essentials',
     subtitle: 'Stations, tickets, dining & everyday survival',
     jlpt: 'N5',
-    dataPath: '/data/n5_travel.json',
+    dataPath: 'data/n5_travel.json',
   },
   {
     id: 'n4_travel',
     title: 'JLPT N4: Everyday Travel',
     subtitle: 'Reservations, transit delays, shopping & errands',
     jlpt: 'N4',
-    dataPath: '/data/n4_travel.json',
+    dataPath: 'data/n4_travel.json',
   },
   {
     id: 'n3_travel',
     title: 'JLPT N3: Fluent Situations',
     subtitle: 'Refunds, policies, itineraries & cultural nuances',
     jlpt: 'N3',
-    dataPath: '/data/n3_travel.json',
+    dataPath: 'data/n3_travel.json',
   },
 ];
 
 const deckCache = new Map<string, VocabItem[]>();
+const deckListeners = new Set<() => void>();
+
+export function resolveBundledAssetUrl(relativePath: string): string {
+  const base =
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${relativePath.replace(/^\/+/, '')}`;
+}
+
+export function invalidateDeckCache(): void {
+  deckCache.clear();
+  for (const listener of deckListeners) {
+    listener();
+  }
+}
+
+export function subscribeDeckChanges(listener: () => void): () => void {
+  deckListeners.add(listener);
+  return () => {
+    deckListeners.delete(listener);
+  };
+}
 
 export async function loadDeck(deckId: string): Promise<VocabItem[]> {
   const cached = deckCache.get(deckId);
@@ -33,12 +55,22 @@ export async function loadDeck(deckId: string): Promise<VocabItem[]> {
     return cached;
   }
 
+  try {
+    const dbCached = await db.cachedDecks.get(deckId);
+    if (dbCached && dbCached.items.length > 0) {
+      deckCache.set(deckId, dbCached.items);
+      return dbCached.items;
+    }
+  } catch {
+    // Fall back to bundled deck if IndexedDB read is unavailable
+  }
+
   const deck = AVAILABLE_DECKS.find((d) => d.id === deckId);
   if (!deck) {
     throw new Error(`Unknown deck: ${deckId}`);
   }
 
-  const response = await fetch(deck.dataPath);
+  const response = await fetch(resolveBundledAssetUrl(deck.dataPath));
   if (!response.ok) {
     throw new Error(`Failed to load deck ${deckId} (${response.status})`);
   }
@@ -49,10 +81,25 @@ export async function loadDeck(deckId: string): Promise<VocabItem[]> {
 }
 
 export async function loadAllDecks(): Promise<VocabItem[]> {
+  const knownIds = new Set(AVAILABLE_DECKS.map((d) => d.id));
   const decks = await Promise.all(
     AVAILABLE_DECKS.map((deck) => loadDeck(deck.id)),
   );
-  return decks.flat();
+  const combined = decks.flat();
+
+  try {
+    const allCached = await db.cachedDecks.toArray();
+    for (const extra of allCached) {
+      if (!knownIds.has(extra.deckId) && extra.items.length > 0) {
+        deckCache.set(extra.deckId, extra.items);
+        combined.push(...extra.items);
+      }
+    }
+  } catch {
+    // Ignore optional extra cached deck scan failure
+  }
+
+  return combined;
 }
 
 export interface DeckSummary {

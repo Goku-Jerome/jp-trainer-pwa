@@ -38,6 +38,7 @@ An offline-first Progressive Web App (PWA) for learning JLPT N5–N3 Japanese fo
 │   │   └── backup.ts           # JSON export/import for cross-device sync
 │   ├── services/
 │   │   ├── ollama.ts           # Localhost ping + streaming chat client
+│   │   ├── repoUpdater.ts      # GitHub SHA check & deck JSON auto-updater
 │   │   └── tutorPrompts.ts     # Roleplay scenarios, grammar prompts & reply parser
 │   ├── engine/
 │   │   ├── adaptiveEngine.ts   # Adaptive N5–N3 fast-tracking & spot-check sneak-ins
@@ -57,6 +58,7 @@ An offline-first Progressive Web App (PWA) for learning JLPT N5–N3 Japanese fo
 │   │       └── SimpleMarkdown.tsx
 │   ├── hooks/
 │   │   ├── useAudio.ts
+│   │   ├── useAutoUpdate.ts    # Startup & manual GitHub data auto-updater
 │   │   ├── useLocalAI.ts       # Exposes { hasLocalAI, models, activeModel }
 │   │   └── useOllamaStream.ts  # Streaming state, abort handling & error reporting
 │   ├── pages/
@@ -111,6 +113,7 @@ export interface VocabItem {
 
 * `cardStates`: Primary key `itemId`. Stores `deckId`, `due` (Date), `fsrsCard` (serialized `ts-fsrs` `Card` object), plus optional `stars` (`0–3`), `introducedDate`, and `lastReviewedAt`.
 * `reviewLogs`: Auto-increment `id`. Stores `itemId`, `rating` (1–4), `reviewedAt` (Date).
+* `cachedDecks`: Primary key `deckId`. Stores GitHub auto-updated `VocabItem[]` overrides (`sha`, `filename`, `items`, `updatedAt`) without mutating user progress.
 * `settings`: Singleton key `"user"`. Stores:
 * `showFurigana`: `"always" | "on-error" | "never"`
 * `dailyNewCards`: `number` (default `15`)
@@ -118,6 +121,7 @@ export interface VocabItem {
 * `speechRate`: `number` (default `1.0`)
 * `adaptive`: `AdaptiveProfile` (`enabled`, `currentLevel`, `skippedItemIds`, streak counters)
 * `dailyCohort`: `DailyCohort | null` (today's `YYYY-MM-DD` word IDs)
+* `repoUpdate`: `RepoUpdateSettings` (`enabled`, `repo`, `branch`, `lastCheckedAt`, `lastUpdatedAt`, `deckShas`)
 * `ollamaUrl`: `string` (default `"http://localhost:11434"`)
 * `ollamaModel`: `string` (default `""`, auto-picks first installed model)
 

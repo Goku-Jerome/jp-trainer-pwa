@@ -6,10 +6,16 @@ import {
   normalizeAdaptiveProfile,
 } from '../engine/adaptiveEngine';
 import { normalizeDailyCohort } from '../engine/masteryEngine';
+import {
+  DEFAULT_REPO_UPDATE_SETTINGS,
+  normalizeRepoUpdateSettings,
+} from '../services/repoUpdater';
 import type {
   AdaptiveProfile,
   DailyCohort,
   FuriganaMode,
+  RepoUpdateSettings,
+  VocabItem,
 } from '../types/curriculum';
 
 export interface CardStateRecord {
@@ -29,6 +35,14 @@ export interface ReviewLogRecord {
   reviewedAt: Date;
 }
 
+export interface CachedDeckRecord {
+  deckId: string;
+  filename: string;
+  sha: string;
+  items: VocabItem[];
+  updatedAt: string;
+}
+
 export interface UserSettings {
   id: 'user';
   showFurigana: FuriganaMode;
@@ -37,6 +51,7 @@ export interface UserSettings {
   speechRate: number;
   adaptive: AdaptiveProfile;
   dailyCohort: DailyCohort | null;
+  repoUpdate: RepoUpdateSettings;
   ollamaUrl: string;
   ollamaModel: string;
 }
@@ -49,6 +64,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   speechRate: 1.0,
   adaptive: DEFAULT_ADAPTIVE_PROFILE,
   dailyCohort: null,
+  repoUpdate: DEFAULT_REPO_UPDATE_SETTINGS,
   ollamaUrl: 'http://localhost:11434',
   ollamaModel: '',
 };
@@ -57,6 +73,7 @@ class TrainerDatabase extends Dexie {
   cardStates!: Table<CardStateRecord, string>;
   reviewLogs!: Table<ReviewLogRecord, number>;
   settings!: Table<UserSettings, string>;
+  cachedDecks!: Table<CachedDeckRecord, string>;
 
   constructor() {
     super('jp-trainer-db');
@@ -64,6 +81,12 @@ class TrainerDatabase extends Dexie {
       cardStates: 'itemId, deckId, due',
       reviewLogs: '++id, itemId, reviewedAt',
       settings: 'id',
+    });
+    this.version(2).stores({
+      cardStates: 'itemId, deckId, due',
+      reviewLogs: '++id, itemId, reviewedAt',
+      settings: 'id',
+      cachedDecks: 'deckId',
     });
   }
 }
@@ -78,6 +101,7 @@ async function readOrCreateUserSettings(): Promise<UserSettings> {
       ...existing,
       adaptive: normalizeAdaptiveProfile(existing.adaptive),
       dailyCohort: normalizeDailyCohort(existing.dailyCohort),
+      repoUpdate: normalizeRepoUpdateSettings(existing.repoUpdate),
       id: 'user',
     };
   }

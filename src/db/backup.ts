@@ -1,5 +1,6 @@
 import { normalizeAdaptiveProfile } from '../engine/adaptiveEngine';
 import { normalizeDailyCohort } from '../engine/masteryEngine';
+import { normalizeRepoUpdateSettings } from '../services/repoUpdater';
 import {
   db,
   DEFAULT_SETTINGS,
@@ -150,6 +151,7 @@ export async function importBackupJson(
         : DEFAULT_SETTINGS.speechRate,
     adaptive: normalizeAdaptiveProfile(rawSettings.adaptive),
     dailyCohort: normalizeDailyCohort(rawSettings.dailyCohort),
+    repoUpdate: normalizeRepoUpdateSettings(rawSettings.repoUpdate),
     ollamaUrl:
       typeof rawSettings.ollamaUrl === 'string' && rawSettings.ollamaUrl.trim()
         ? rawSettings.ollamaUrl.trim()

@@ -7,6 +7,7 @@ import {
   type CardStateRecord,
   type UserSettings,
 } from './db/database';
+import { useAutoUpdate } from './hooks/useAutoUpdate';
 import { useLocalAI } from './hooks/useLocalAI';
 import { Conversation } from './pages/Conversation';
 import { Dashboard } from './pages/Dashboard';
@@ -27,6 +28,7 @@ export function App() {
   const [session, setSession] = useState<ActiveSessionState | null>(null);
 
   const { hasLocalAI, models, activeModel, isChecking, refresh } = useLocalAI();
+  const autoUpdate = useAutoUpdate();
   const settings = useDexieLiveQuery(
     () => db.settings.get('user'),
     [],
@@ -54,6 +56,9 @@ export function App() {
         ) : activeTab === 'dashboard' ? (
           <Dashboard
             hasLocalAI={hasLocalAI}
+            updateBanner={autoUpdate.updateBanner}
+            onDismissUpdateBanner={autoUpdate.dismissBanner}
+            onApplyAppUpdate={autoUpdate.triggerAppUpdate}
             onStartReview={(pool, initialCardStates, initialSettings) =>
               setSession({ pool, initialCardStates, initialSettings })
             }
@@ -70,6 +75,7 @@ export function App() {
             activeModel={activeModel}
             isCheckingAI={isChecking}
             onRefreshAI={refresh}
+            autoUpdate={autoUpdate}
           />
         )}
       </main>

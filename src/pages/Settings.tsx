@@ -24,8 +24,9 @@ import {
   swapCohortUnstartedToLevel,
   syncDailyCohort,
 } from '../engine/masteryEngine';
-import { loadAllDecks } from '../engine/sessionManager';
+import { loadAllDecks, subscribeDeckChanges } from '../engine/sessionManager';
 import { useAudio } from '../hooks/useAudio';
+import type { AutoUpdateState } from '../hooks/useAutoUpdate';
 import type { FuriganaMode, JlptLevel, VocabItem } from '../types/curriculum';
 
 export interface SettingsProps {
@@ -34,6 +35,7 @@ export interface SettingsProps {
   activeModel: string;
   isCheckingAI: boolean;
   onRefreshAI: () => Promise<void>;
+  autoUpdate: AutoUpdateState;
 }
 
 const FURIGANA_OPTIONS: Array<{
@@ -72,6 +74,7 @@ export function Settings({
   activeModel,
   isCheckingAI,
   onRefreshAI,
+  autoUpdate,
 }: SettingsProps) {
   const { data: settings, isLoaded: isSettingsLoaded } =
     useDexieLiveQueryState(
@@ -90,6 +93,8 @@ export function Settings({
 
   const [showAdvancedAI, setShowAdvancedAI] = useState(false);
   const [urlDraft, setUrlDraft] = useState<string | null>(null);
+  const [repoDraft, setRepoDraft] = useState<string | null>(null);
+  const [branchDraft, setBranchDraft] = useState<string | null>(null);
   const [dailyLimitDraft, setDailyLimitDraft] = useState<string | null>(null);
   const [allItems, setAllItems] = useState<VocabItem[]>([]);
   const [backupMessage, setBackupMessage] = useState<{
@@ -109,15 +114,21 @@ export function Settings({
 
   useEffect(() => {
     let active = true;
-    loadAllDecks()
-      .then((loaded) => {
-        if (active) setAllItems(loaded);
-      })
-      .catch(() => {
-        // Ignore if decks fail to load in offline check
-      });
+    const fetchDecks = () => {
+      loadAllDecks()
+        .then((loaded) => {
+          if (active) setAllItems(loaded);
+        })
+        .catch(() => {
+          // Ignore if decks fail to load in offline check
+        });
+    };
+
+    fetchDecks();
+    const unsubscribe = subscribeDeckChanges(fetchDecks);
     return () => {
       active = false;
+      unsubscribe();
     };
   }, []);
 
@@ -277,6 +288,34 @@ export function Settings({
     setUrlDraft(null);
     await updateUserSettings({ ollamaUrl: trimmed });
     await onRefreshAI();
+  };
+
+  const effectiveRepo = repoDraft ?? autoUpdate.repoUpdate.repo;
+  const effectiveBranch = branchDraft ?? autoUpdate.repoUpdate.branch;
+
+  const saveRepoTarget = async () => {
+    const trimmedRepo = effectiveRepo.trim() || autoUpdate.repoUpdate.repo;
+    const trimmedBranch =
+      effectiveBranch.trim() || autoUpdate.repoUpdate.branch;
+    setRepoDraft(null);
+    setBranchDraft(null);
+    await updateUserSettings({
+      repoUpdate: {
+        ...autoUpdate.repoUpdate,
+        repo: trimmedRepo,
+        branch: trimmedBranch,
+      },
+    });
+  };
+
+  const handleScanWordLists = async () => {
+    await saveRepoTarget();
+    await autoUpdate.checkNow(false);
+  };
+
+  const handleScanAppUpdates = async () => {
+    await saveRepoTarget();
+    await autoUpdate.checkAppNow(false);
   };
 
   const aiSectionVisible = hasLocalAI || showAdvancedAI;
@@ -619,6 +658,173 @@ export function Settings({
             {backupMessage.text}
           </p>
         )}
+      </section>
+
+      {/* Updates (Word Lists & App) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">
+              Updates (Word Lists &amp; App)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Auto-downloads word list updates and scans GitHub for app
+              features &amp; bug fixes (works in browser &amp; Electron).
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={autoUpdate.repoUpdate.enabled}
+            aria-label="Toggle automatic GitHub updates"
+            onClick={() =>
+              void updateUserSettings({
+                repoUpdate: {
+                  ...autoUpdate.repoUpdate,
+                  enabled: !autoUpdate.repoUpdate.enabled,
+                },
+              })
+            }
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition ${
+              autoUpdate.repoUpdate.enabled ? 'bg-indigo-600' : 'bg-slate-200'
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                autoUpdate.repoUpdate.enabled
+                  ? 'translate-x-5'
+                  : 'translate-x-0.5'
+              }`}
+            />
+          </button>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="github-repo"
+                className="block text-xs font-medium text-slate-700"
+              >
+                GitHub Repo
+              </label>
+              <input
+                id="github-repo"
+                type="text"
+                value={effectiveRepo}
+                onChange={(e) => setRepoDraft(e.target.value)}
+                placeholder="Goku-Jerome/jp-trainer-pwa"
+                className="mt-1 h-9 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-900"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="github-branch"
+                className="block text-xs font-medium text-slate-700"
+              >
+                Branch
+              </label>
+              <input
+                id="github-branch"
+                type="text"
+                value={effectiveBranch}
+                onChange={(e) => setBranchDraft(e.target.value)}
+                placeholder="main"
+                className="mt-1 h-9 w-full rounded-lg border border-slate-200 px-3 text-xs text-slate-900"
+              />
+            </div>
+          </div>
+
+          <div className="text-xs text-slate-500">
+            <span>App v{autoUpdate.appVersion}</span>
+            {autoUpdate.repoUpdate.lastCheckedAt && (
+              <span>
+                {' '}
+                · Last checked{' '}
+                {new Date(
+                  autoUpdate.repoUpdate.lastCheckedAt,
+                ).toLocaleString()}
+              </span>
+            )}
+          </div>
+
+          {/* Word Lists Sub-row */}
+          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-semibold text-slate-800">
+                  Word Lists (public/data/*.json)
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  {autoUpdate.lastResult
+                    ? autoUpdate.lastResult.message
+                    : 'Downloads changed JLPT decks automatically.'}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                {autoUpdate.cachedDeckCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void autoUpdate.resetCachedDecks()}
+                    className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  >
+                    Reset
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={autoUpdate.isCheckingData}
+                  onClick={() => void handleScanWordLists()}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+                >
+                  <RefreshCw
+                    className={`h-3.5 w-3.5 ${autoUpdate.isCheckingData ? 'animate-spin' : ''}`}
+                  />
+                  Scan Word Lists
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* App Code Sub-row */}
+          <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-slate-800">
+                  App Code (Features &amp; Bug Fixes)
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  {autoUpdate.appUpdateResult
+                    ? autoUpdate.appUpdateResult.message
+                    : `Installed v${autoUpdate.appVersion}`}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={autoUpdate.isCheckingApp}
+                  onClick={() => void handleScanAppUpdates()}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-50"
+                >
+                  <RefreshCw
+                    className={`h-3.5 w-3.5 ${autoUpdate.isCheckingApp ? 'animate-spin' : ''}`}
+                  />
+                  Scan App Updates
+                </button>
+                {autoUpdate.appUpdateResult?.hasAppUpdate && (
+                  <button
+                    type="button"
+                    onClick={() => void autoUpdate.triggerAppUpdate()}
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-700"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Update App
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* PC Local AI (Hidden behind Advanced toggle when unreachable) */}

@@ -83,3 +83,13 @@ export interface StarChangeResult {
   justMastered: boolean;
   isMastered: boolean;
 }
+
+export interface RepoUpdateSettings {
+  enabled: boolean;
+  repo: string;
+  branch: string;
+  lastCheckedAt: string | null;
+  lastUpdatedAt: string | null;
+  lastKnownCommitSha?: string | null;
+  deckShas: Record<string, string>;
+}

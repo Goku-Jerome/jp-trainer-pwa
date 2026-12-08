@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Play, Sparkles, Trophy, Zap } from 'lucide-react';
+import { BookOpen, Download, Play, Sparkles, Trophy, X, Zap } from 'lucide-react';
 import {
   db,
   DEFAULT_SETTINGS,
@@ -14,11 +14,15 @@ import {
   JLPT_LEVELS,
 } from '../engine/adaptiveEngine';
 import { getMasteryDashboardSummary } from '../engine/masteryEngine';
-import { loadAllDecks } from '../engine/sessionManager';
+import { loadAllDecks, subscribeDeckChanges } from '../engine/sessionManager';
+import type { UpdateBannerInfo } from '../hooks/useAutoUpdate';
 import type { VocabItem } from '../types/curriculum';
 
 export interface DashboardProps {
   hasLocalAI: boolean;
+  updateBanner?: UpdateBannerInfo | null;
+  onDismissUpdateBanner?: () => void;
+  onApplyAppUpdate?: () => Promise<void> | void;
   onStartReview: (
     pool: VocabItem[],
     initialCardStates: CardStateRecord[],
@@ -26,28 +30,40 @@ export interface DashboardProps {
   ) => void;
 }
 
-export function Dashboard({ hasLocalAI, onStartReview }: DashboardProps) {
+export function Dashboard({
+  hasLocalAI,
+  updateBanner = null,
+  onDismissUpdateBanner,
+  onApplyAppUpdate,
+  onStartReview,
+}: DashboardProps) {
   const [items, setItems] = useState<VocabItem[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
-    loadAllDecks()
-      .then((loaded) => {
-        if (mounted) {
-          setItems(loaded);
-          setLoadError(null);
-        }
-      })
-      .catch((err: unknown) => {
-        if (mounted) {
-          setLoadError(
-            err instanceof Error ? err.message : 'Unable to load decks.',
-          );
-        }
-      });
+    const fetchDecks = () => {
+      loadAllDecks()
+        .then((loaded) => {
+          if (mounted) {
+            setItems(loaded);
+            setLoadError(null);
+          }
+        })
+        .catch((err: unknown) => {
+          if (mounted) {
+            setLoadError(
+              err instanceof Error ? err.message : 'Unable to load decks.',
+            );
+          }
+        });
+    };
+
+    fetchDecks();
+    const unsubscribe = subscribeDeckChanges(fetchDecks);
     return () => {
       mounted = false;
+      unsubscribe();
     };
   }, []);
 
@@ -131,6 +147,34 @@ export function Dashboard({ hasLocalAI, onStartReview }: DashboardProps) {
       {loadError && (
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
           {loadError}
+        </div>
+      )}
+
+      {updateBanner && (
+        <div className="flex items-start justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-900">
+          <div className="space-y-2">
+            <p>{updateBanner.text}</p>
+            {updateBanner.hasAppUpdate && onApplyAppUpdate && (
+              <button
+                type="button"
+                onClick={() => void onApplyAppUpdate()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Update
+              </button>
+            )}
+          </div>
+          {onDismissUpdateBanner && (
+            <button
+              type="button"
+              onClick={onDismissUpdateBanner}
+              aria-label="Dismiss update notice"
+              className="rounded p-0.5 text-emerald-600 hover:bg-emerald-100"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       )}
 
