@@ -19,6 +19,9 @@ An offline-first Progressive Web App (PWA) for learning JLPT N5–N3 Japanese fo
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   └── OLLAMA_TESTING.md
+├── electron/                   # Desktop wrapper & native electron-updater
+│   ├── main.cjs
+│   └── preload.cjs
 ├── scripts/                    # Local Python data pipeline (excluded from Vite build)
 │   ├── build_decks.py
 │   └── mock_ollama.py          # Stdlib mock Ollama server for offline testing

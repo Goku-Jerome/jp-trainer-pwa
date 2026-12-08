@@ -352,19 +352,15 @@ export async function checkAppCodeUpdate(options: {
   };
 }
 
-export async function applyAppUpdate(
-  updateUrl: string,
-): Promise<'electron' | 'sw-reload' | 'opened-url'> {
-  if (typeof window !== 'undefined') {
-    const bridge = (
-      window as Window & {
-        electronUpdater?: { installUpdate?: () => Promise<void> | void };
-      }
-    ).electronUpdater;
-    if (typeof bridge?.installUpdate === 'function') {
-      await bridge.installUpdate();
-      return 'electron';
-    }
+export async function applyAppUpdate(): Promise<
+  'electron-install' | 'sw-reload' | 'unsupported-dev'
+> {
+  if (
+    typeof window !== 'undefined' &&
+    window.electronUpdater?.downloadAndInstall
+  ) {
+    await window.electronUpdater.downloadAndInstall();
+    return 'electron-install';
   }
 
   if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
@@ -372,6 +368,18 @@ export async function applyAppUpdate(
       const reg = await navigator.serviceWorker.getRegistration();
       if (reg) {
         await reg.update();
+        if (!reg.waiting && reg.installing) {
+          const installing = reg.installing;
+          await new Promise<void>((resolve) => {
+            const timer = setTimeout(resolve, 2500);
+            installing.addEventListener('statechange', () => {
+              if (installing.state === 'installed') {
+                clearTimeout(timer);
+                resolve();
+              }
+            });
+          });
+        }
         if (reg.waiting) {
           reg.waiting.postMessage({ type: 'SKIP_WAITING' });
           window.location.reload();
@@ -379,14 +387,11 @@ export async function applyAppUpdate(
         }
       }
     } catch {
-      // Fall through to opening release URL
+      // Fall through to unsupported-dev
     }
   }
 
-  if (typeof window !== 'undefined') {
-    window.open(updateUrl, '_blank', 'noopener,noreferrer');
-  }
-  return 'opened-url';
+  return 'unsupported-dev';
 }
 
 async function fetchWithTimeout(

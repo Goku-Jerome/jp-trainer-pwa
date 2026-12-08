@@ -57,6 +57,9 @@ export function App() {
           <Dashboard
             hasLocalAI={hasLocalAI}
             updateBanner={autoUpdate.updateBanner}
+            isInstallingApp={autoUpdate.isInstallingApp}
+            installProgress={autoUpdate.installProgress}
+            installMessage={autoUpdate.installMessage}
             onDismissUpdateBanner={autoUpdate.dismissBanner}
             onApplyAppUpdate={autoUpdate.triggerAppUpdate}
             onStartReview={(pool, initialCardStates, initialSettings) =>

@@ -31,6 +31,11 @@ export interface UpdateBannerInfo {
 
 export interface AutoUpdateState {
   appVersion: string;
+  isElectron: boolean;
+  electronStatus: ElectronUpdaterStatus | null;
+  isInstallingApp: boolean;
+  installProgress: number | null;
+  installMessage: string | null;
   repoUpdate: RepoUpdateSettings;
   isChecking: boolean;
   isCheckingData: boolean;
@@ -57,6 +62,8 @@ function getFallbackReleasesUrl(repo: string): string {
 export function useAutoUpdate(): AutoUpdateState {
   const appVersion =
     typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '0.1.0';
+  const isElectron =
+    typeof window !== 'undefined' && Boolean(window.electronUpdater?.isElectron);
 
   const { data: settings, isLoaded: isSettingsLoaded } =
     useDexieLiveQueryState(
@@ -82,10 +89,67 @@ export function useAutoUpdate(): AutoUpdateState {
   const [updateBanner, setUpdateBanner] = useState<UpdateBannerInfo | null>(
     null,
   );
+  const [electronStatus, setElectronStatus] =
+    useState<ElectronUpdaterStatus | null>(null);
+  const [installMessage, setInstallMessage] = useState<string | null>(null);
 
   const checkingDataRef = useRef(false);
   const checkingAppRef = useRef(false);
   const didAutoCheckRef = useRef(false);
+
+  useEffect(() => {
+    const bridge =
+      typeof window !== 'undefined' ? window.electronUpdater : undefined;
+    if (!bridge) return;
+
+    let mounted = true;
+    void bridge
+      .getState()
+      .then((initial) => {
+        if (mounted) {
+          setElectronStatus(initial);
+        }
+      })
+      .catch(() => {});
+
+    const unsubscribe = bridge.onStatus((status) => {
+      setElectronStatus(status);
+      if (status.phase === 'error') {
+        setInstallMessage(status.message);
+      } else if (
+        status.phase === 'downloading' ||
+        status.phase === 'downloaded' ||
+        status.phase === 'installing'
+      ) {
+        setInstallMessage(status.message);
+      }
+      if (status.phase === 'available' || status.phase === 'downloaded') {
+        const releaseUrl = getFallbackReleasesUrl(repoUpdate.repo);
+        setAppUpdateResult({
+          status: 'update-available',
+          hasAppUpdate: true,
+          currentVersion: status.currentVersion,
+          remoteVersion: status.version,
+          remoteCommitSha: null,
+          remoteCommitMessage: null,
+          updateUrl: releaseUrl,
+          message: status.message,
+          nextCommitSha: repoUpdate.lastKnownCommitSha ?? null,
+        });
+        setUpdateBanner({
+          text: status.message,
+          hasAppUpdate: true,
+          remoteAppVersion: status.version,
+          updateUrl: releaseUrl,
+        });
+      }
+    });
+
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
+  }, [repoUpdate.lastKnownCommitSha, repoUpdate.repo]);
 
   const checkNow = useCallback(
     async (silent: boolean = false): Promise<RepoUpdateCheckResult> => {
@@ -191,11 +255,51 @@ export function useAutoUpdate(): AutoUpdateState {
 
       checkingAppRef.current = true;
       setIsCheckingApp(true);
+      setInstallMessage(null);
 
       try {
         const latestSettings = await ensureUserSettings();
         const currentRepoUpdate =
           latestSettings.repoUpdate ?? DEFAULT_REPO_UPDATE_SETTINGS;
+
+        // When running as a packaged Electron release, query GitHub Releases directly via electron-updater
+        const bridge =
+          typeof window !== 'undefined' ? window.electronUpdater : undefined;
+        if (bridge) {
+          const currentBridgeState = await bridge.getState();
+          if (currentBridgeState.isPackaged) {
+            const checked = await bridge.checkForUpdates();
+            setElectronStatus(checked);
+            const hasUpdate =
+              checked.phase === 'available' || checked.phase === 'downloaded';
+            const mapped: AppUpdateCheckResult = {
+              status:
+                checked.phase === 'error'
+                  ? 'error'
+                  : hasUpdate
+                    ? 'update-available'
+                    : 'up-to-date',
+              hasAppUpdate: hasUpdate,
+              currentVersion: checked.currentVersion,
+              remoteVersion: checked.version,
+              remoteCommitSha: null,
+              remoteCommitMessage: null,
+              updateUrl: getFallbackReleasesUrl(currentRepoUpdate.repo),
+              message: checked.message,
+              nextCommitSha: currentRepoUpdate.lastKnownCommitSha ?? null,
+            };
+            setAppUpdateResult(mapped);
+            if (hasUpdate) {
+              setUpdateBanner({
+                text: checked.message,
+                hasAppUpdate: true,
+                remoteAppVersion: checked.version,
+                updateUrl: mapped.updateUrl,
+              });
+            }
+            return mapped;
+          }
+        }
 
         const result = await checkAppCodeUpdate({
           repoUpdate: currentRepoUpdate,
@@ -245,12 +349,14 @@ export function useAutoUpdate(): AutoUpdateState {
   );
 
   const triggerAppUpdate = useCallback(async () => {
-    const targetUrl =
-      appUpdateResult?.updateUrl ??
-      updateBanner?.updateUrl ??
-      getFallbackReleasesUrl(repoUpdate.repo);
-    await applyAppUpdate(targetUrl);
-  }, [appUpdateResult?.updateUrl, repoUpdate.repo, updateBanner?.updateUrl]);
+    setInstallMessage(null);
+    const mode = await applyAppUpdate();
+    if (mode === 'unsupported-dev') {
+      setInstallMessage(
+        'Internal download & install runs inside a packaged Electron desktop build (npm run dist:win or dist:mac) or a hosted PWA.',
+      );
+    }
+  }, []);
 
   useEffect(() => {
     if (!isSettingsLoaded || settings === undefined || didAutoCheckRef.current) {
@@ -269,8 +375,11 @@ export function useAutoUpdate(): AutoUpdateState {
 
     if (isDue) {
       void checkNow(true);
+      if (isElectron) {
+        void checkAppNow(true);
+      }
     }
-  }, [isSettingsLoaded, settings, checkNow]);
+  }, [isSettingsLoaded, settings, checkNow, checkAppNow, isElectron]);
 
   const resetCachedDecks = useCallback(async () => {
     const latest = await ensureUserSettings();
@@ -293,8 +402,19 @@ export function useAutoUpdate(): AutoUpdateState {
     setUpdateBanner(null);
   }, []);
 
+  const isInstallingApp =
+    electronStatus?.phase === 'downloading' ||
+    electronStatus?.phase === 'downloaded' ||
+    electronStatus?.phase === 'installing';
+  const installProgress = isInstallingApp ? electronStatus.progress : null;
+
   return {
     appVersion,
+    isElectron,
+    electronStatus,
+    isInstallingApp,
+    installProgress,
+    installMessage,
     repoUpdate,
     isChecking: isCheckingData || isCheckingApp,
     isCheckingData,
