@@ -1,7 +1,7 @@
 {
   "name": "jp-trainer-pwa",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline-first JLPT N5-N3 Japanese trainer for travel and everyday conversation",
   "author": "Goku-Jerome",
   "type": "module",
