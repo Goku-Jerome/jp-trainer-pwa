@@ -22,6 +22,22 @@ export default defineConfig({
       ],
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,opus}'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/audio\/.*\.(?:mp3|opus)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'vocab-audio-cache',
+              expiration: {
+                maxEntries: 4000,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+        ],
       },
       manifest: {
         name: 'Nihongo Travel Trainer (N5–N3)',

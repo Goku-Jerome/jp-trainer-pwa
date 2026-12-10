@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { resolveBundledAssetUrl } from '../engine/sessionManager';
 
 export interface PlayOptions {
   audioFile?: string;
@@ -50,8 +51,15 @@ export function pickJapaneseVoice<
   return bestVoice;
 }
 
-// Cache missing .opus files so subsequent plays jump directly to Web Speech API
+// Cache missing audio files so subsequent plays jump directly to Web Speech API
 const unavailableAudioFiles = new Set<string>();
+
+function resolveAudioUrl(audioFile: string): string {
+  if (/^(?:https?:|data:|blob:)/i.test(audioFile)) {
+    return audioFile;
+  }
+  return resolveBundledAssetUrl(audioFile);
+}
 
 function clampRate(rate: number): number {
   return Math.max(0.5, Math.min(2.0, rate));
@@ -208,12 +216,14 @@ export function useAudio(): UseAudioResult {
       const playId = ++playIdRef.current;
       setPlayingId(id);
 
+      const resolvedAudioUrl = audioFile ? resolveAudioUrl(audioFile) : undefined;
+
       if (
-        audioFile &&
-        !unavailableAudioFiles.has(audioFile) &&
+        resolvedAudioUrl &&
+        !unavailableAudioFiles.has(resolvedAudioUrl) &&
         typeof Audio !== 'undefined'
       ) {
-        const audio = new Audio(audioFile);
+        const audio = new Audio(resolvedAudioUrl);
         audio.playbackRate = clampRate(rate);
         audioRef.current = audio;
 
@@ -221,7 +231,7 @@ export function useAudio(): UseAudioResult {
         const fallbackToTts = () => {
           if (fellBack) return;
           fellBack = true;
-          unavailableAudioFiles.add(audioFile);
+          unavailableAudioFiles.add(resolvedAudioUrl);
           audio.onended = null;
           audio.onerror = null;
           if (audioRef.current === audio) {
