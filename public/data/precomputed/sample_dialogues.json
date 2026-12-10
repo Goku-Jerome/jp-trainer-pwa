@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T04:00:00Z",
+  "dialogues": [
+    {
+      "id": "train-ticket_n5_v1",
+      "scenarioId": "train-ticket",
+      "jlpt": "N5",
+      "variationIndex": 1,
+      "title": "Buying a Shinkansen Ticket to Kyoto",
+      "titleJp": "京都行きの切符を買う",
+      "summary": "A traveler buys one ticket to Kyoto and checks the departure time and platform.",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed",
+      "keyVocab": [
+        { "jp": "切符", "reading": "きっぷ", "en": "ticket" },
+        { "jp": "駅", "reading": "えき", "en": "station" },
+        { "jp": "自由席", "reading": "じゆうせき", "en": "unreserved seat" },
+        { "jp": "ホーム", "reading": "ほーむ", "en": "platform" }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。どちらまでですか。",
+          "reading": "いらっしゃいませ。どちらまでですか。",
+          "en": "Welcome. Where are you going?",
+          "note": "どちらまで is a polite way to ask 'up to where / which destination?'"
+        },
+        {
+          "speaker": "learner",
+          "jp": "すみません、京都まで一枚お願いします。",
+          "reading": "すみません、きょうとまでいちまいおねがいします。",
+          "en": "Excuse me, one ticket to Kyoto, please.",
+          "note": "一枚 (いちまい) is the counter for flat objects like tickets and paper."
+        },
+        {
+          "speaker": "partner",
+          "jp": "自由席でよろしいですか。",
+          "reading": "じゆうせきでよろしいですか。",
+          "en": "Is an unreserved seat alright?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、いいです。次の電車は何時ですか。",
+          "reading": "はい、いいです。つぎのでんしゃはなんじですか。",
+          "en": "Yes, that's fine. What time is the next train?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "十時十分です。十六番ホームから出ます。",
+          "reading": "じゅうじじゅっぷんです。じゅうろくばんほーむからでます。",
+          "en": "It's at 10:10. It departs from platform 16.",
+          "note": "番ホーム (ばんほーむ) gives the platform number."
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます！",
+          "reading": "わかりました。ありがとうございます！",
+          "en": "Got it. Thank you very much!",
+          "note": null
+        }
+      ]
+    },
+    {
+      "id": "restaurant_n5_v1",
+      "scenarioId": "restaurant",
+      "jlpt": "N5",
+      "variationIndex": 1,
+      "title": "Ordering at a Neighborhood Ramen Shop",
+      "titleJp": "ラーメン屋で注文する",
+      "summary": "A traveler asks for a recommendation, orders ramen and tea, and asks for the check.",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed",
+      "keyVocab": [
+        { "jp": "おすすめ", "reading": "おすすめ", "en": "recommendation" },
+        { "jp": "水", "reading": "みず", "en": "water" },
+        { "jp": "お会計", "reading": "おかいけい", "en": "check / bill" },
+        { "jp": "ごちそうさまでした", "reading": "ごちそうさまでした", "en": "thank you for the meal" }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ！何名様ですか。",
+          "reading": "いらっしゃいませ！なんめいさまですか。",
+          "en": "Welcome! How many people?",
+          "note": "何名様 (なんめいさま) is the polite way staff ask party size."
+        },
+        {
+          "speaker": "learner",
+          "jp": "一人です。おすすめは何ですか。",
+          "reading": "ひとりです。おすすめはなんですか。",
+          "en": "One person. What do you recommend?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "しょうゆラーメンがおいしいですよ。",
+          "reading": "しょうゆらーめんがおいしいですよ。",
+          "en": "Our soy sauce ramen is delicious.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "じゃあ、しょうゆラーメンとお水をください。",
+          "reading": "じゃあ、しょうゆらーめんとおみずをください。",
+          "en": "Then soy sauce ramen and water, please.",
+          "note": "Adding お before 水 (おみず) sounds polite in restaurants."
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、少々お待ちください。",
+          "reading": "はい、しょうしょうおまちください。",
+          "en": "Yes, please wait a moment.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ごちそうさまでした。お会計をお願いします。",
+          "reading": "ごちそうさまでした。おかいけいをおねがいします。",
+          "en": "Thank you for the meal. The check, please.",
+          "note": "Always handy when leaving a casual restaurant."
+        }
+      ]
+    }
+  ]
+}

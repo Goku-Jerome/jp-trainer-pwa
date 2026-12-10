@@ -27,6 +27,7 @@ import {
   syncDailyCohort,
   type MasteryCardPick,
 } from '../engine/masteryEngine';
+import { loadGrammarDeck } from '../services/precomputedData';
 import type {
   AdaptiveEvent,
   AdaptiveProfile,
@@ -34,6 +35,7 @@ import type {
   DailyCohort,
   VocabItem,
 } from '../types/curriculum';
+import type { PrecomputedGrammarEntry } from '../types/precomputed';
 
 export interface StudySessionProps {
   pool: VocabItem[];
@@ -153,6 +155,9 @@ export function StudySession({
   const [pickSeq, setPickSeq] = useState(0);
   const [cardsAnswered, setCardsAnswered] = useState(0);
   const [grammarItem, setGrammarItem] = useState<VocabItem | null>(null);
+  const [precomputedGrammarMap, setPrecomputedGrammarMap] = useState<
+    Record<string, PrecomputedGrammarEntry>
+  >({});
   const [adaptiveBanner, setAdaptiveBanner] = useState<AdaptiveEvent | null>(
     null,
   );
@@ -161,6 +166,29 @@ export function StudySession({
   const [cohortStats, setCohortStats] = useState(() =>
     computeCohortProgress(cohortRef.current, cardStateMapRef.current!),
   );
+
+  useEffect(() => {
+    let active = true;
+    const deckIds = Array.from(new Set(pool.map((item) => item.deckId)));
+    if (deckIds.length === 0) return;
+
+    Promise.all(deckIds.map((deckId) => loadGrammarDeck(deckId)))
+      .then((decks) => {
+        if (!active) return;
+        const merged: Record<string, PrecomputedGrammarEntry> = {};
+        for (const entries of decks) {
+          Object.assign(merged, entries);
+        }
+        setPrecomputedGrammarMap(merged);
+      })
+      .catch(() => {
+        // Ignore missing precomputed grammar decks
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [pool]);
 
   const enqueuePersist = (work: () => Promise<void>): Promise<void> => {
     const next = persistQueueRef.current.then(work, work);
@@ -503,21 +531,27 @@ export function StudySession({
         disableEnterAdvance={grammarItem !== null}
         intervals={intervals}
         hasLocalAI={hasLocalAI}
+        canExplainGrammar={
+          hasLocalAI || Boolean(precomputedGrammarMap[currentPick.item.id])
+        }
         onExplainGrammar={(item) => setGrammarItem(item)}
         onAnswer={handleAnswer}
         onAdvance={handleAdvance}
       />
 
-      {hasLocalAI && grammarItem && (
-        <GrammarExplainDrawer
-          key={grammarItem.id}
-          item={grammarItem}
-          ollamaUrl={ollamaUrl}
-          activeModel={activeModel}
-          speechRate={speechRate}
-          onClose={() => setGrammarItem(null)}
-        />
-      )}
+      {grammarItem &&
+        (hasLocalAI || Boolean(precomputedGrammarMap[grammarItem.id])) && (
+          <GrammarExplainDrawer
+            key={grammarItem.id}
+            item={grammarItem}
+            hasLocalAI={hasLocalAI}
+            ollamaUrl={ollamaUrl}
+            activeModel={activeModel}
+            precomputed={precomputedGrammarMap[grammarItem.id] ?? null}
+            speechRate={speechRate}
+            onClose={() => setGrammarItem(null)}
+          />
+        )}
     </div>
   );
 }

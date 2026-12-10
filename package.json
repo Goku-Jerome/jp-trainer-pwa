@@ -14,7 +14,8 @@
     "electron:start": "electron .",
     "dist:win": "npm run build && electron-builder --win",
     "dist:mac": "npm run build && electron-builder --mac",
-    "generate:audio": "python scripts/generate-audio.py --update-json"
+    "generate:audio": "python scripts/generate-audio.py --update-json",
+    "precompute:ai": "python scripts/precompute_ai_content.py"
   },
   "build": {
     "appId": "com.gokujerome.jptrainer",

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T04:00:00Z",
+  "modelsUsed": ["starter-seed"],
+  "counts": {
+    "trees": 2,
+    "treeNodes": 17,
+    "enrichedChoices": 17,
+    "sampleDialogues": 2,
+    "grammarByDeck": {
+      "n5_travel": 5,
+      "n4_travel": 0,
+      "n3_travel": 0
+    }
+  }
+}

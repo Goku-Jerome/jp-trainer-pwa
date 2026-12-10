@@ -8,26 +8,35 @@ import {
   GRAMMAR_SYSTEM_PROMPT,
 } from '../../services/tutorPrompts';
 import type { VocabItem } from '../../types/curriculum';
+import type { PrecomputedGrammarEntry } from '../../types/precomputed';
 import { AudioButton } from '../AudioButton';
 import { SimpleMarkdown } from './SimpleMarkdown';
 
 export interface GrammarExplainDrawerProps {
   item: VocabItem;
+  hasLocalAI: boolean;
   ollamaUrl: string;
   activeModel: string;
+  precomputed?: PrecomputedGrammarEntry | null;
   speechRate?: number;
   onClose: () => void;
 }
 
 export function GrammarExplainDrawer({
   item,
+  hasLocalAI,
   ollamaUrl,
   activeModel,
+  precomputed = null,
   speechRate = 1.0,
   onClose,
 }: GrammarExplainDrawerProps) {
+  const canUseLiveAI = hasLocalAI && Boolean(activeModel);
   const [history, setHistory] = useState<ChatMessage[]>([]);
   const [followUp, setFollowUp] = useState('');
+  const [isShowingPrecomputed, setIsShowingPrecomputed] = useState(
+    Boolean(precomputed),
+  );
 
   const { streamingText, isStreaming, error, start, stop, clearError } =
     useOllamaStream(ollamaUrl, activeModel);
@@ -60,20 +69,36 @@ export function GrammarExplainDrawer({
   );
 
   useEffect(() => {
-    if (!activeModel) {
+    const promptMsg: ChatMessage = {
+      role: 'user',
+      content: buildGrammarExplainPrompt(item),
+    };
+
+    if (precomputed?.markdown) {
+      setIsShowingPrecomputed(true);
+      setHistory([
+        promptMsg,
+        { role: 'assistant', content: precomputed.markdown },
+      ]);
+      return () => {
+        stop();
+      };
+    }
+
+    setIsShowingPrecomputed(false);
+    if (!canUseLiveAI) {
+      setHistory([promptMsg]);
       return;
     }
 
-    const initial: ChatMessage[] = [
-      { role: 'user', content: buildGrammarExplainPrompt(item) },
-    ];
+    const initial: ChatMessage[] = [promptMsg];
     setHistory(initial);
     void runExplanation(initial);
 
     return () => {
       stop();
     };
-  }, [item, activeModel, runExplanation, stop]);
+  }, [item, precomputed, canUseLiveAI, runExplanation, stop]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -95,7 +120,7 @@ export function GrammarExplainDrawer({
   const handleFollowUpSubmit = (event: FormEvent) => {
     event.preventDefault();
     const trimmed = followUp.trim();
-    if (!trimmed || isStreaming || !activeModel) {
+    if (!trimmed || isStreaming || !canUseLiveAI) {
       return;
     }
 
@@ -110,10 +135,11 @@ export function GrammarExplainDrawer({
   };
 
   const handleRegenerate = () => {
-    if (isStreaming || !activeModel || history.length === 0) {
+    if (isStreaming || !canUseLiveAI || history.length === 0) {
       return;
     }
     clearError();
+    setIsShowingPrecomputed(false);
     const baseHistory =
       history[history.length - 1]?.role === 'assistant'
         ? history.slice(0, -1)
@@ -123,7 +149,7 @@ export function GrammarExplainDrawer({
   };
 
   const handleRetry = () => {
-    if (isStreaming || !activeModel || !lastRequestRef.current) {
+    if (isStreaming || !canUseLiveAI || !lastRequestRef.current) {
       return;
     }
     clearError();
@@ -132,6 +158,11 @@ export function GrammarExplainDrawer({
 
   const visibleMessages = history.slice(1);
   const liveText = stripThinking(streamingText);
+  const headerBadge = isShowingPrecomputed && precomputed
+    ? precomputed.source === 'seed'
+      ? 'Starter Guide'
+      : `Offline · ${precomputed.model}`
+    : activeModel || 'Local AI';
 
   return (
     <div
@@ -149,7 +180,7 @@ export function GrammarExplainDrawer({
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-5 py-4">
           <div className="min-w-0">
             <h3 className="text-base font-semibold text-slate-900">
-              Grammar Tutor ({activeModel || 'Local AI'})
+              Grammar Tutor ({headerBadge})
             </h3>
             <p className="text-xs text-slate-500">
               {item.kanji} ({item.reading}) — {item.meaning}
@@ -186,13 +217,9 @@ export function GrammarExplainDrawer({
 
         {/* Body */}
         <div ref={bodyRef} className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
-          {!activeModel ? (
+          {!canUseLiveAI && visibleMessages.length === 0 ? (
             <p className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
-              No Ollama models installed. Run{' '}
-              <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs">
-                ollama pull qwen2.5:7b
-              </code>
-              .
+              No precomputed offline guide for this word yet and Ollama is not connected.
             </p>
           ) : (
             <>
@@ -242,7 +269,7 @@ export function GrammarExplainDrawer({
         </div>
 
         {/* Footer */}
-        {activeModel && (
+        {canUseLiveAI ? (
           <form
             onSubmit={handleFollowUpSubmit}
             className="flex items-center gap-2 border-t border-slate-100 px-4 py-3"
@@ -287,6 +314,10 @@ export function GrammarExplainDrawer({
               </button>
             )}
           </form>
+        ) : (
+          <div className="border-t border-slate-100 px-5 py-3 text-center text-xs text-slate-500">
+            Offline precomputed explanation — connect Ollama on PC to regenerate or ask follow-up questions.
+          </div>
         )}
       </div>
     </div>

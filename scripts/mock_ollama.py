@@ -75,7 +75,181 @@ def build_grammar_reply(user_messages: list[str]) -> str:
     )
 
 
-def pick_reply(messages: list[dict[str, Any]], think: bool) -> tuple[str, bool]:
+def build_precompute_json_reply(
+    messages: list[dict[str, Any]], fmt: Any
+) -> str:
+    system_text = "\n".join(
+        str(m.get("content", "")) for m in messages if m.get("role") == "system"
+    )
+    user_messages = [
+        str(m.get("content", "")) for m in messages if m.get("role") == "user"
+    ]
+    last_user = user_messages[-1] if user_messages else ""
+    sys_lower = system_text.lower()
+
+    if "intent-matching variations" in sys_lower:
+        match = re.search(r"(\[[\s\S]*\])", last_user)
+        choices_in = json.loads(match.group(1)) if match else []
+        enriched = []
+        for idx, ch in enumerate(choices_in):
+            cid = str(ch.get("id", f"opt_{idx + 1}"))
+            label_jp = str(ch.get("labelJp", "お願いします"))
+            reading = str(ch.get("labelReading", "おねがいします"))
+            label_en = str(ch.get("labelEn", "Please"))
+            enriched.append(
+                {
+                    "id": cid,
+                    "intentPhrases": [
+                        label_jp,
+                        reading,
+                        label_en,
+                        f"{label_jp}。",
+                        f"mock phrase {cid}",
+                    ],
+                    "keywords": [label_jp, reading, f"kw_{cid}"],
+                }
+            )
+        return json.dumps({"choices": enriched}, ensure_ascii=False)
+
+    if "listen & shadow" in sys_lower:
+        return json.dumps(
+            {
+                "title": "Buying a Ticket to Kyoto",
+                "titleJp": "京都行きの切符",
+                "summary": "A traveler buys a Shinkansen ticket to Kyoto and confirms the platform.",
+                "keyVocab": [
+                    {"jp": "切符", "reading": "きっぷ", "en": "ticket"},
+                    {"jp": "京都", "reading": "きょうと", "en": "Kyoto"},
+                    {"jp": "番線", "reading": "ばんせん", "en": "track / platform number"},
+                ],
+                "turns": [
+                    {
+                        "speaker": "partner",
+                        "jp": "いらっしゃいませ。どちらまでですか。",
+                        "reading": "いらっしゃいませ。どちらまでですか。",
+                        "en": "Welcome. Where are you heading?",
+                        "note": "どちらまで is a polite way to ask 'to where?'",
+                    },
+                    {
+                        "speaker": "learner",
+                        "jp": "京都まで一枚お願いします。",
+                        "reading": "きょうとまでいちまいおねがいします。",
+                        "en": "One ticket to Kyoto, please.",
+                        "note": None,
+                    },
+                    {
+                        "speaker": "partner",
+                        "jp": "かしこまりました。自由席でよろしいですか。",
+                        "reading": "かしこまりました。じゆうせきでよろしいですか。",
+                        "en": "Certainly. Is an unreserved seat alright?",
+                        "note": None,
+                    },
+                    {
+                        "speaker": "learner",
+                        "jp": "はい、お願いします。何番線ですか。",
+                        "reading": "はい、おねがいします。なんばんせんですか。",
+                        "en": "Yes, please. Which platform is it?",
+                        "note": "Use 何番線 (なんばんせん) to ask the track number.",
+                    },
+                    {
+                        "speaker": "partner",
+                        "jp": "十六番線です。お気をつけて。",
+                        "reading": "じゅうろくばんせんです。おきをつけて。",
+                        "en": "Platform 16. Have a safe trip.",
+                        "note": None,
+                    },
+                    {
+                        "speaker": "learner",
+                        "jp": "ありがとうございます。",
+                        "reading": "ありがとうございます。",
+                        "en": "Thank you very much.",
+                        "note": None,
+                    },
+                ],
+            },
+            ensure_ascii=False,
+        )
+
+    if "japanese language editor" in sys_lower or "native japanese editor" in sys_lower:
+        match = re.search(r"(\{[\s\S]*\})", last_user)
+        if match:
+            return match.group(1)
+
+    # Branching tree node response
+    num_choices = 0
+    if isinstance(fmt, dict):
+        props = fmt.get("properties") or {}
+        choices_schema = props.get("choices") or {}
+        num_choices = int(choices_schema.get("minItems") or 0)
+
+    if num_choices <= 0:
+        return json.dumps(
+            {
+                "jp": "ありがとうございます。良い旅を！",
+                "en": "Thank you very much. Have a great trip!",
+                "tip": "Great job completing this roleplay scenario!",
+            },
+            ensure_ascii=False,
+        )
+
+    sample_choices = [
+        {
+            "intent": "buy_kyoto_ticket",
+            "quality": "natural",
+            "labelJp": "京都まで一枚お願いします。",
+            "labelReading": "きょうとまでいちまいおねがいします。",
+            "labelEn": "One ticket to Kyoto, please.",
+            "intentPhrases": [
+                "京都まで一枚お願いします",
+                "きょうとまでいちまいおねがいします",
+                "kyoto made ichimai onegaishimasu",
+                "one ticket to kyoto",
+            ],
+            "keywords": ["京都", "きょうと", "kyoto", "一枚", "ticket"],
+        },
+        {
+            "intent": "ask_departure_time",
+            "quality": "alternative",
+            "labelJp": "次の電車は何時ですか。",
+            "labelReading": "つぎのでんしゃはなんじですか。",
+            "labelEn": "What time is the next train?",
+            "intentPhrases": [
+                "次の電車は何時ですか",
+                "つぎのでんしゃはなんじですか",
+                "tsugi no densha wa nanji desu ka",
+                "what time is the next train",
+            ],
+            "keywords": ["何時", "なんじ", "nanji", "電車", "time"],
+        },
+        {
+            "intent": "english_fallback",
+            "quality": "mistake",
+            "labelJp": "キョウト、ワンチケット、プリーズ。",
+            "labelReading": "きょうと、わんちけっと、ぷりーず。",
+            "labelEn": "Kyoto, one ticket, please.",
+            "intentPhrases": [
+                "kyoto one ticket",
+                "ticket kyoto please",
+                "キョウト ワンチケット",
+            ],
+            "keywords": ["one ticket", "please", "ワンチケット"],
+        },
+    ]
+
+    return json.dumps(
+        {
+            "jp": "いらっしゃいませ。どちらまで行きますか。",
+            "en": "Welcome. Where are you going?",
+            "tip": "Say your destination + までお願いします (to [place], please).",
+            "choices": sample_choices[:num_choices],
+        },
+        ensure_ascii=False,
+    )
+
+
+def pick_reply(
+    messages: list[dict[str, Any]], think: bool, fmt: Any = None
+) -> tuple[str, bool]:
     system_text = "\n".join(
         str(m.get("content", "")) for m in messages if m.get("role") == "system"
     )
@@ -88,6 +262,8 @@ def pick_reply(messages: list[dict[str, Any]], think: bool) -> tuple[str, bool]:
 
     if simulate_error:
         reply = "申し訳ありません、接続中に問題が…"
+    elif fmt is not None:
+        reply = build_precompute_json_reply(messages, fmt)
     elif "roleplay" in system_text.lower():
         turn_index = max(0, len(user_messages) - 1) % len(ROLEPLAY_REPLIES)
         reply = ROLEPLAY_REPLIES[turn_index]
@@ -212,7 +388,8 @@ class MockOllamaHandler(BaseHTTPRequestHandler):
 
         messages = payload.get("messages") or []
         stream = payload.get("stream", True)
-        reply, simulate_error = pick_reply(messages, self.server.think)
+        fmt = payload.get("format")
+        reply, simulate_error = pick_reply(messages, self.server.think, fmt=fmt)
 
         if not stream:
             if simulate_error:

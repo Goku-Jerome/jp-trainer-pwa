@@ -40,6 +40,7 @@ export interface MultipleChoiceProps {
   disableEnterAdvance?: boolean;
   intervals: Record<Grade, string>;
   hasLocalAI: boolean;
+  canExplainGrammar?: boolean;
   onExplainGrammar?: (item: VocabItem) => void;
   onAnswer: (rating: Grade, meta: MultipleChoiceRateMeta) => void;
   onAdvance: (overrideRating?: Grade) => void;
@@ -79,6 +80,7 @@ export function MultipleChoice({
   disableEnterAdvance = false,
   intervals,
   hasLocalAI,
+  canExplainGrammar,
   onExplainGrammar,
   onAnswer,
   onAdvance,
@@ -387,7 +389,7 @@ export function MultipleChoice({
             </div>
           )}
 
-          {hasLocalAI && onExplainGrammar && (
+          {(canExplainGrammar ?? hasLocalAI) && onExplainGrammar && (
             <button
               type="button"
               onClick={() => onExplainGrammar(item)}

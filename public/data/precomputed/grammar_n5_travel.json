@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "deckId": "n5_travel",
+  "updatedAt": "2026-12-10T04:00:00Z",
+  "entries": {
+    "n5_travel_001": {
+      "itemId": "n5_travel_001",
+      "markdown": "### Meaning & usage\n**切符 (きっぷ)** means a physical **ticket** for trains, buses, or subways. In everyday travel Japanese it is completely natural in polite **です / ます** requests.\n\n### Sentence breakdown\n- **ここで** — \"here\" (場所 + で marks where the action of buying happens).\n- **切符 (きっぷ) を** — \"ticket\" marked with the object particle **を**.\n- **買 (か) います** — polite present/future form of 買 (か) う (\"to buy\").\n\n### More examples\n1. **京都 (きょうと) までの切符 (きっぷ) を一枚 (いちまい) ください。** — One ticket to Kyoto, please.\n2. **切符 (きっぷ) 売 (う) り場 (ば) はどこですか。** — Where is the ticket counter?\n\n### Common mistake\n- Don't use 切符 (きっぷ) for airplane boarding passes or concert tickets—those usually use **チケット** or **航空券 (こうくうけん)**.",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed"
+    },
+    "n5_travel_002": {
+      "itemId": "n5_travel_002",
+      "markdown": "### Meaning & usage\n**駅 (えき)** means **train or subway station**. You can attach a place name directly before it (e.g., **東京駅 (とうきょうえき)**, **京都駅 (きょうとえき)**) without adding **の**.\n\n### Sentence breakdown\n- **東京駅 (とうきょうえき) は** — \"As for Tokyo Station\" (**は** marks the topic).\n- **どこ** — question word meaning \"where\".\n- **ですか** — polite question ending.\n\n### More examples\n1. **次 (つぎ) の駅 (えき) で降 (お) ります。** — I will get off at the next station.\n2. **駅 (えき) の前 (まえ) にコンビニがあります。** — There is a convenience store in front of the station.\n\n### Common mistake\n- Remember to use **で** (not に) with action verbs like \"get off\" or \"transfer\" at a station: **駅 (えき) で乗り換えます**.",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed"
+    },
+    "n5_travel_003": {
+      "itemId": "n5_travel_003",
+      "markdown": "### Meaning & usage\n**ホーム** (from English \"platform\") means **station platform**. To name a numbered platform, attach **番 (ばん)** after the number: **三番 (さんばん) ホーム** (Platform 3).\n\n### Sentence breakdown\n- **三番 (さんばん) ホームに** — \"to platform 3\" (**に** marks the destination).\n- **行 (い) きます** — polite form of 行 (い) く (\"to go\").\n\n### More examples\n1. **何番 (なんばん) ホームですか。** — Which platform is it?\n2. **この電車 (でんしゃ) は二番 (にばん) ホームから出 (で) ます。** — This train departs from platform 2.\n\n### Common mistake\n- Don't confuse **ホーム** (train platform) with **ホームページ** (website) or **家 (いえ)** (home).",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed"
+    },
+    "n5_travel_004": {
+      "itemId": "n5_travel_004",
+      "markdown": "### Meaning & usage\n**乗り換え (のりかえ)** is the noun meaning **transfer / changing trains or buses**. You'll see it constantly on station signs and hear it in train announcements.\n\n### Sentence breakdown\n- **次 (つぎ) の駅 (えき) で** — \"at the next station\" (**で** marks the location of the transfer).\n- **乗り換え (のりかえ) です** — \"it is a transfer.\"\n\n### More examples\n1. **どこで乗り換え (のりかえ) ますか。** — Where do I transfer?\n2. **乗り換え (のりかえ) は簡単 (かんたん) です。** — The transfer is easy.\n\n### Common mistake\n- Be careful not to drop **り** when reading or typing **乗り換え (のりかえ)**—the verb stem comes from **乗 (の) る** + **換 (か) える**.",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed"
+    },
+    "n5_travel_005": {
+      "itemId": "n5_travel_005",
+      "markdown": "### Meaning & usage\n**出口 (でぐち)** means **exit** (for stations, buildings, and parks). In major stations, exits are paired with directions like **東口 (ひがしぐち)** (East Exit) or **中央口 (ちゅうおうぐち)** (Central Exit).\n\n### Sentence breakdown\n- **出口 (でぐち) は** — \"As for the exit\" (**は** topic marker).\n- **あそこです** — \"it is over there\" (far from both speaker and listener).\n\n### More examples\n1. **北 (きた) 出口 (でぐち) はどちらですか。** — Which way is the north exit?\n2. **出口 (でぐち) の近 (ちか) くで待 (ま) っています。** — I'm waiting near the exit.\n\n### Common mistake\n- Notice the voicing change: **口 (くち)** becomes **ぐち** in **出口 (でぐち)** and **入口 (いりぐち)** (entrance).",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed"
+    }
+  }
+}

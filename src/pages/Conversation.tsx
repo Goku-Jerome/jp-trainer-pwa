@@ -36,12 +36,19 @@ import {
   ROLEPLAY_SCENARIOS,
   type RoleplayScenario,
 } from '../services/tutorPrompts';
+import { BranchingConversation } from '../components/conversation/BranchingConversation';
+import { SampleDialogueViewer } from '../components/conversation/SampleDialogueViewer';
+import { loadBranchingTrees, loadSampleDialogues } from '../services/precomputedData';
+import type { BranchingTree, SampleDialogue } from '../types/precomputed';
 import type { VocabItem } from '../types/curriculum';
 
 export interface ConversationProps {
+  hasLocalAI: boolean;
   ollamaUrl: string;
   activeModel: string;
 }
+
+type ConversationMode = 'live' | 'branching' | 'guided' | 'samples';
 
 interface UiMessage {
   id: string;
@@ -132,7 +139,21 @@ function TutorBubbleContent({
   );
 }
 
-export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
+export function Conversation({
+  hasLocalAI,
+  ollamaUrl,
+  activeModel,
+}: ConversationProps) {
+  const canUseLiveAI = hasLocalAI && Boolean(activeModel);
+  const [mode, setMode] = useState<ConversationMode>(() =>
+    canUseLiveAI ? 'live' : 'branching',
+  );
+  const userPickedModeRef = useRef(false);
+
+  const [trees, setTrees] = useState<BranchingTree[]>([]);
+  const [dialogues, setDialogues] = useState<SampleDialogue[]>([]);
+  const [isLoadingPrecomputed, setIsLoadingPrecomputed] = useState(true);
+
   const [vocab, setVocab] = useState<VocabItem[]>([]);
   const [scenario, setScenario] = useState<RoleplayScenario | null>(null);
   const [messages, setMessages] = useState<UiMessage[]>([]);
@@ -161,6 +182,31 @@ export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
     messages: UiMessage[];
   } | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!userPickedModeRef.current && canUseLiveAI) {
+      setMode('live');
+    }
+  }, [canUseLiveAI]);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([loadBranchingTrees(), loadSampleDialogues()])
+      .then(([loadedTrees, loadedDialogues]) => {
+        if (!active) return;
+        setTrees(loadedTrees);
+        setDialogues(loadedDialogues);
+        setIsLoadingPrecomputed(false);
+      })
+      .catch(() => {
+        if (active) {
+          setIsLoadingPrecomputed(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -281,17 +327,119 @@ export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
     void runTurn(savedScenario, savedMessages);
   };
 
-  if (!activeModel) {
+  const handleModeChange = (nextMode: ConversationMode) => {
+    userPickedModeRef.current = true;
+    stop();
+    stopAudio();
+    clearError();
+    setMode(nextMode);
+  };
+
+  const renderModeSwitcher = () => (
+    <div
+      role="tablist"
+      aria-label="Conversation mode"
+      className="grid grid-cols-4 gap-1 rounded-2xl border border-slate-200 bg-slate-100 p-1"
+    >
+      {(
+        [
+          { id: 'live', label: 'Live AI' },
+          { id: 'branching', label: 'Branching' },
+          { id: 'guided', label: 'Guided' },
+          { id: 'samples', label: 'Samples' },
+        ] as const
+      ).map((tab) => {
+        const isActive = mode === tab.id;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            onClick={() => handleModeChange(tab.id)}
+            className={`rounded-xl px-2 py-2 text-xs font-semibold transition ${
+              isActive
+                ? 'bg-white text-slate-900 shadow-xs'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            {tab.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  if (mode === 'branching' || mode === 'guided') {
     return (
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
+        <header className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Offline Precomputed Mode
+            </p>
+            <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+              Conversation Tutor
+            </h1>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 ring-1 ring-indigo-200">
+            {mode === 'branching' ? 'Branching Choices' : 'Guided Typing'}
+          </span>
+        </header>
+
+        {renderModeSwitcher()}
+
+        <BranchingConversation
+          mode={mode}
+          trees={trees}
+          isLoading={isLoadingPrecomputed}
+          speechRate={speechRate}
+        />
+      </div>
+    );
+  }
+
+  if (mode === 'samples') {
+    return (
+      <div className="flex flex-col gap-4">
+        <header className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+              Offline Precomputed Mode
+            </p>
+            <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
+              Conversation Tutor
+            </h1>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 ring-1 ring-indigo-200">
+            Listen &amp; Shadow
+          </span>
+        </header>
+
+        {renderModeSwitcher()}
+
+        <SampleDialogueViewer
+          dialogues={dialogues}
+          isLoading={isLoadingPrecomputed}
+          speechRate={speechRate}
+        />
+      </div>
+    );
+  }
+
+  if (!canUseLiveAI) {
+    return (
+      <div className="flex flex-col gap-4">
         <header>
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
-            PC Local AI Mode
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Live AI Mode
           </p>
           <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
             Conversation Tutor
           </h1>
         </header>
+
+        {renderModeSwitcher()}
 
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex items-start gap-3">
@@ -300,15 +448,33 @@ export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
             </div>
             <div className="text-sm text-slate-600">
               <p className="font-semibold text-slate-900">
-                No models installed
+                Ollama not connected on this device
               </p>
-              <p className="mt-1">
-                No models installed — run{' '}
+              <p className="mt-1 leading-relaxed">
+                Free-form live roleplay uses a local Ollama server (for example{' '}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs text-slate-800">
-                  ollama pull qwen2.5:7b
-                </code>{' '}
-                then refresh in Settings.
+                  ollama pull gemma4:26b
+                </code>
+                ). Without Ollama, you can practice right now using the offline{' '}
+                <strong>Branching</strong>, <strong>Guided</strong>, or{' '}
+                <strong>Samples</strong> tabs above.
               </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleModeChange('branching')}
+                  className="rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  Open Branching Roleplay
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleModeChange('guided')}
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Open Guided Typing
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -318,7 +484,7 @@ export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
 
   if (!scenario) {
     return (
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-4">
         <header className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
@@ -333,6 +499,8 @@ export function Conversation({ ollamaUrl, activeModel }: ConversationProps) {
             {activeModel}
           </span>
         </header>
+
+        {renderModeSwitcher()}
 
         {vocab.length > 0 && (
           <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

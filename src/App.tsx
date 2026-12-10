@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { BookOpen, MessageCircle, Settings as SettingsIcon } from 'lucide-react';
 import {
   db,
@@ -35,12 +35,6 @@ export function App() {
     DEFAULT_SETTINGS,
   );
 
-  useEffect(() => {
-    if (!hasLocalAI && activeTab === 'conversation') {
-      setActiveTab('dashboard');
-    }
-  }, [hasLocalAI, activeTab]);
-
   return (
     <div className="min-h-screen bg-slate-50 pb-24 text-slate-900">
       <main className="mx-auto w-full max-w-xl px-4 pt-6">
@@ -66,8 +60,9 @@ export function App() {
               setSession({ pool, initialCardStates, initialSettings })
             }
           />
-        ) : activeTab === 'conversation' && hasLocalAI ? (
+        ) : activeTab === 'conversation' ? (
           <Conversation
+            hasLocalAI={hasLocalAI}
             ollamaUrl={settings?.ollamaUrl ?? DEFAULT_SETTINGS.ollamaUrl}
             activeModel={activeModel}
           />
@@ -103,20 +98,18 @@ export function App() {
               Study
             </button>
 
-            {hasLocalAI && (
-              <button
-                type="button"
-                onClick={() => setActiveTab('conversation')}
-                className={`flex min-w-[76px] flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                  activeTab === 'conversation'
-                    ? 'text-indigo-600'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                <MessageCircle className="h-5 w-5" />
-                Conversation
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setActiveTab('conversation')}
+              className={`flex min-w-[76px] flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                activeTab === 'conversation'
+                  ? 'text-indigo-600'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <MessageCircle className="h-5 w-5" />
+              Conversation
+            </button>
 
             <button
               type="button"

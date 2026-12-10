@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T04:00:00Z",
+  "trees": [
+    {
+      "id": "train-ticket_n5",
+      "scenarioId": "train-ticket",
+      "jlpt": "N5",
+      "title": "Train Ticket Counter",
+      "titleJp": "駅の切符売り場",
+      "description": "Buy a ticket to Kyoto and ask about the platform or time.",
+      "rootNodeId": "n0",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed",
+      "nodes": {
+        "n0": {
+          "id": "n0",
+          "depth": 0,
+          "jp": "いらっしゃいませ。どちらまで行きますか。",
+          "en": "Welcome. Where are you going?",
+          "tip": "Use [Destination] まで一枚お願いします to ask for one ticket to a place.",
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_opt1",
+              "intent": "buy_kyoto_ticket",
+              "quality": "natural",
+              "labelJp": "京都まで一枚お願いします。",
+              "labelReading": "きょうとまでいちまいおねがいします。",
+              "labelEn": "One ticket to Kyoto, please.",
+              "intentPhrases": [
+                "京都まで一枚お願いします",
+                "きょうとまでいちまいおねがいします",
+                "京都までおねがいします",
+                "きょうとまで",
+                "kyoto made ichimai onegaishimasu",
+                "kyoto made onegaishimasu",
+                "one ticket to kyoto please",
+                "ticket to kyoto"
+              ],
+              "keywords": ["京都", "きょうと", "kyoto", "一枚", "いちまい", "ticket"],
+              "nextNodeId": "n0_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_opt2",
+              "intent": "ask_next_train_time",
+              "quality": "alternative",
+              "labelJp": "次の京都の電車は何時ですか。",
+              "labelReading": "つぎのきょうとのでんしゃはなんじですか。",
+              "labelEn": "What time is the next train to Kyoto?",
+              "intentPhrases": [
+                "次の京都の電車は何時ですか",
+                "つぎのきょうとのでんしゃはなんじですか",
+                "次の電車は何時ですか",
+                "なんじですか",
+                "tsugi no densha wa nanji desu ka",
+                "nanji desu ka",
+                "what time is the next train",
+                "next train time"
+              ],
+              "keywords": ["何時", "なんじ", "nanji", "次", "つぎ", "電車", "time", "next"],
+              "nextNodeId": "n0_c2",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_opt3",
+              "intent": "english_kyoto_ticket",
+              "quality": "mistake",
+              "labelJp": "キョウト、チケット、プリーズ。",
+              "labelReading": "きょうと、ちけっと、ぷりーず。",
+              "labelEn": "Kyoto, ticket, please.",
+              "intentPhrases": [
+                "kyoto ticket please",
+                "please give me kyoto ticket",
+                "キョウト チケット プリーズ",
+                "english kyoto"
+              ],
+              "keywords": ["please", "プリーズ", "チケット", "english"],
+              "nextNodeId": "n0_c3",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c1": {
+          "id": "n0_c1",
+          "depth": 1,
+          "jp": "かしこまりました。京都まで一万三千円です。自由席でいいですか。",
+          "en": "Certainly. To Kyoto is 13,000 yen. Is an unreserved seat alright?",
+          "tip": "自由席 (じゆうせき) means unreserved seat; 指定席 (していせき) means reserved seat.",
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_c1_opt1",
+              "intent": "confirm_unreserved_and_ask_platform",
+              "quality": "natural",
+              "labelJp": "はい、いいです。何番ホームですか。",
+              "labelReading": "はい、いいです。なんばんほーむですか。",
+              "labelEn": "Yes, that's fine. Which platform is it?",
+              "intentPhrases": [
+                "はい、いいです。何番ホームですか",
+                "はい、おねがいします。なんばんほーむですか",
+                "何番ホームですか",
+                "なんばんほーむですか",
+                "なんばんせんですか",
+                "hai ii desu nanban homu desu ka",
+                "which platform",
+                "yes platform"
+              ],
+              "keywords": ["はい", "いいです", "ホーム", "ほーむ", "番", "platform"],
+              "nextNodeId": "n0_c1_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_c1_opt2",
+              "intent": "request_reserved_seat",
+              "quality": "alternative",
+              "labelJp": "いいえ、指定席をお願いします。",
+              "labelReading": "いいえ、していせきをおねがいします。",
+              "labelEn": "No, a reserved seat please.",
+              "intentPhrases": [
+                "いいえ、指定席をお願いします",
+                "していせきをおねがいします",
+                "指定席がいいです",
+                "shiteiseki wo onegaishimasu",
+                "reserved seat please"
+              ],
+              "keywords": ["指定席", "していせき", "shiteiseki", "reserved"],
+              "nextNodeId": "n0_c1_c2",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c2": {
+          "id": "n0_c2",
+          "depth": 1,
+          "jp": "次は十時十分の電車です。切符を買いますか。",
+          "en": "The next one is the 10:10 train. Would you like to buy a ticket?",
+          "tip": null,
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_c2_opt1",
+              "intent": "buy_one_ticket",
+              "quality": "natural",
+              "labelJp": "はい、一枚お願いします。何番ホームですか。",
+              "labelReading": "はい、いちまいおねがいします。なんばんほーむですか。",
+              "labelEn": "Yes, one ticket please. Which platform is it?",
+              "intentPhrases": [
+                "はい、一枚お願いします。何番ホームですか",
+                "はい、いちまいおねがいします",
+                "一枚ください",
+                "hai ichimai onegaishimasu",
+                "yes one ticket please",
+                "which platform"
+              ],
+              "keywords": ["はい", "一枚", "いちまい", "ホーム", "platform", "yes"],
+              "nextNodeId": "n0_c2_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_c2_opt2",
+              "intent": "ask_card_payment",
+              "quality": "alternative",
+              "labelJp": "はい、カードで払えますか。",
+              "labelReading": "はい、かーどではらえますか。",
+              "labelEn": "Yes, can I pay by card?",
+              "intentPhrases": [
+                "カードで払えますか",
+                "かーどではらえますか",
+                "カードは使えますか",
+                "kado de haraemasu ka",
+                "credit card",
+                "pay by card"
+              ],
+              "keywords": ["カード", "かーど", "card", "払", "pay"],
+              "nextNodeId": "n0_c2_c2",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c3": {
+          "id": "n0_c3",
+          "depth": 1,
+          "jp": "京都ですね。日本語で「京都まで一枚お願いします」と言えますよ。カードですか、現金ですか。",
+          "en": "Kyoto, right? In Japanese you can say \"Kyoto made ichimai onegaishimasu.\" Card or cash?",
+          "tip": "Try saying 京都まで一枚お願いします (きょうとまでいちまいおねがいします) next time!",
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_c3_opt1",
+              "intent": "pay_by_card_jp",
+              "quality": "natural",
+              "labelJp": "カードでお願いします。何番ホームですか。",
+              "labelReading": "かーどでおねがいします。なんばんほーむですか。",
+              "labelEn": "By card, please. Which platform is it?",
+              "intentPhrases": [
+                "カードでお願いします",
+                "かーどでおねがいします",
+                "カードで",
+                "kado de onegaishimasu",
+                "by card please",
+                "card"
+              ],
+              "keywords": ["カード", "かーど", "card", "ホーム", "platform"],
+              "nextNodeId": "n0_c3_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_c3_opt2",
+              "intent": "pay_by_cash_jp",
+              "quality": "alternative",
+              "labelJp": "現金でお願いします。",
+              "labelReading": "げんきんでおねがいします。",
+              "labelEn": "In cash, please.",
+              "intentPhrases": [
+                "現金でお願いします",
+                "げんきんでおねがいします",
+                "現金で",
+                "genkin de onegaishimasu",
+                "cash please",
+                "cash"
+              ],
+              "keywords": ["現金", "げんきんで", "げんきん", "genkin", "cash"],
+              "nextNodeId": "n0_c3_c2",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c1_c1": {
+          "id": "n0_c1_c1",
+          "depth": 2,
+          "jp": "十六番ホームです。十時十分に出発します。お気をつけて！",
+          "en": "It's platform 16. It departs at 10:10. Have a safe trip!",
+          "tip": "Great job! You bought your ticket and confirmed both the platform and departure time.",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c1_c2": {
+          "id": "n0_c1_c2",
+          "depth": 2,
+          "jp": "はい、指定席ですね。十六番ホームから十時十分に出ます。よい旅を！",
+          "en": "Yes, a reserved seat. It leaves from platform 16 at 10:10. Have a nice trip!",
+          "tip": "Well done requesting a 指定席 (していせき, reserved seat) politely!",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c2_c1": {
+          "id": "n0_c2_c1",
+          "depth": 2,
+          "jp": "十六番ホームです。こちらが切符です。ありがとうございました！",
+          "en": "It's platform 16. Here is your ticket. Thank you!",
+          "tip": "Goal complete! Asking 何時 (なんじ) + 何番ホーム (なんばんほーむ) covers almost every station interaction.",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c2_c2": {
+          "id": "n0_c2_c2",
+          "depth": 2,
+          "jp": "はい、使えますよ。では十六番ホームへどうぞ！",
+          "en": "Yes, you can use it. Please go to platform 16!",
+          "tip": "Awesome! 「カードで払えますか」 is super useful everywhere in Japan.",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c3_c1": {
+          "id": "n0_c3_c1",
+          "depth": 2,
+          "jp": "ありがとうございます。十六番ホームですよ。お気をつけて！",
+          "en": "Thank you. It's platform 16. Have a safe trip!",
+          "tip": "Nice recovery switching to Japanese with カードでお願いします!",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c3_c2": {
+          "id": "n0_c3_c2",
+          "depth": 2,
+          "jp": "はい、切符とおつりです。十六番ホームから出ます。よい旅を！",
+          "en": "Here is your ticket and change. It leaves from platform 16. Have a great trip!",
+          "tip": "Great job! 現金 (げんきん, cash) and おつり (change) are essential N5 travel words.",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        }
+      }
+    },
+    {
+      "id": "restaurant_n5",
+      "scenarioId": "restaurant",
+      "jlpt": "N5",
+      "title": "Ramen Shop",
+      "titleJp": "ラーメン屋",
+      "description": "Order food and a drink, then ask for the bill.",
+      "rootNodeId": "n0",
+      "model": "starter-seed",
+      "reviewModel": null,
+      "generatedAt": "2026-12-10T04:00:00Z",
+      "source": "seed",
+      "nodes": {
+        "n0": {
+          "id": "n0",
+          "depth": 0,
+          "jp": "いらっしゃいませ！ご注文はお決まりですか。",
+          "en": "Welcome! Have you decided on your order?",
+          "tip": "Use 〜をください or 〜をお願いします when ordering.",
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_opt1",
+              "intent": "order_ramen_and_water",
+              "quality": "natural",
+              "labelJp": "しょうゆラーメンと水をください。",
+              "labelReading": "しょうゆらーめんとみずをください。",
+              "labelEn": "Soy sauce ramen and water, please.",
+              "intentPhrases": [
+                "しょうゆラーメンと水をください",
+                "ラーメンと水をください",
+                "らーめんとみずをください",
+                "ラーメンをお願いします",
+                "shoyu ramen to mizu wo kudasai",
+                "ramen to mizu kudasai",
+                "ramen and water please"
+              ],
+              "keywords": ["ラーメン", "らーめん", "ramen", "水", "みず", "water"],
+              "nextNodeId": "n0_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_opt2",
+              "intent": "ask_recommendation",
+              "quality": "alternative",
+              "labelJp": "おすすめは何ですか。",
+              "labelReading": "おすすめはなんですか。",
+              "labelEn": "What do you recommend?",
+              "intentPhrases": [
+                "おすすめは何ですか",
+                "おすすめはなんですか",
+                "osusume wa nan desu ka",
+                "what do you recommend",
+                "recommendation"
+              ],
+              "keywords": ["おすすめ", "osusume", "recommend"],
+              "nextNodeId": "n0_c2",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_opt3",
+              "intent": "wrong_particle_order",
+              "quality": "mistake",
+              "labelJp": "ラーメンを飲みます。",
+              "labelReading": "らーめんをのみます。",
+              "labelEn": "I drink ramen.",
+              "intentPhrases": [
+                "ラーメンを飲みます",
+                "らーめんをのみます",
+                "ramen wo nomimasu",
+                "drink ramen"
+              ],
+              "keywords": ["飲みます", "のみます", "nomimasu", "drink"],
+              "nextNodeId": "n0_c3",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c1": {
+          "id": "n0_c1",
+          "depth": 1,
+          "jp": "しょうゆラーメンとお水ですね。お待たせしました！どうぞ、ごゆっくり。",
+          "en": "Soy sauce ramen and water, right? Here you go! Please enjoy your meal.",
+          "tip": "When you finish eating, say ごちそうさまでした and ask for the check with お会計をお願いします。",
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_c1_opt1",
+              "intent": "ask_for_bill",
+              "quality": "natural",
+              "labelJp": "ごちそうさまでした。お会計をお願いします。",
+              "labelReading": "ごちそうさまでした。おかいけいをおねがいします。",
+              "labelEn": "Thank you for the meal. The check, please.",
+              "intentPhrases": [
+                "ごちそうさまでした。お会計をお願いします",
+                "お会計をお願いします",
+                "おかいけいをおねがいします",
+                "チェックお願いします",
+                "okaikei wo onegaishimasu",
+                "gochisousama deshita",
+                "check please",
+                "bill please"
+              ],
+              "keywords": ["お会計", "おかいけい", "okaikei", "ごちそうさま", "bill", "check"],
+              "nextNodeId": "n0_c1_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_c1_opt2",
+              "intent": "order_beer_too",
+              "quality": "alternative",
+              "labelJp": "すみません、ビールも一つください。",
+              "labelReading": "すみません、びーるもひとつください。",
+              "labelEn": "Excuse me, one beer as well, please.",
+              "intentPhrases": [
+                "すみません、ビールも一つください",
+                "ビールをください",
+                "びーるもひとつください",
+                "biiru mo hitotsu kudasai",
+                "beer please"
+              ],
+              "keywords": ["ビール", "びーる", "beer", "biiru"],
+              "nextNodeId": "n0_c1_c2",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c2": {
+          "id": "n0_c2",
+          "depth": 1,
+          "jp": "みそラーメンが一番人気ですよ。お飲み物はいかがですか。",
+          "en": "Miso ramen is our most popular dish. Would you like something to drink?",
+          "tip": null,
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_c2_opt1",
+              "intent": "order_miso_and_tea",
+              "quality": "natural",
+              "labelJp": "じゃあ、みそラーメンとお茶をお願いします。",
+              "labelReading": "じゃあ、みそらーめんとおちゃをおねがいします。",
+              "labelEn": "Then miso ramen and green tea, please.",
+              "intentPhrases": [
+                "じゃあ、みそラーメンとお茶をお願いします",
+                "みそラーメンとお茶をください",
+                "みそらーめんとおちゃをおねがいします",
+                "miso ramen to ocha wo onegaishimasu",
+                "miso ramen and tea please"
+              ],
+              "keywords": ["みそ", "miso", "お茶", "おちゃ", "tea"],
+              "nextNodeId": "n0_c2_c1",
+              "intentEnriched": true
+            },
+            {
+              "id": "n0_c2_opt2",
+              "intent": "order_miso_only",
+              "quality": "alternative",
+              "labelJp": "みそラーメンだけでいいです。",
+              "labelReading": "みそらーめんだけでいいです。",
+              "labelEn": "Just miso ramen is fine.",
+              "intentPhrases": [
+                "みそラーメンだけでいいです",
+                "ラーメンだけでいいです",
+                "miso ramen dake de ii desu",
+                "just miso ramen"
+              ],
+              "keywords": ["だけ", "dake", "just"],
+              "nextNodeId": "n0_c2_c1",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c3": {
+          "id": "n0_c3",
+          "depth": 1,
+          "jp": "あはは、ラーメンは食べますね！ではラーメンと、お飲み物は何にしますか。",
+          "en": "Haha, we eat ramen! So ramen—and what would you like to drink?",
+          "tip": "Use 食べます (たべます, eat) for food and 飲みます (のみます, drink) for beverages—or simply say 〜をください!",
+          "isTerminal": false,
+          "source": "seed",
+          "choices": [
+            {
+              "id": "n0_c3_opt1",
+              "intent": "order_green_tea",
+              "quality": "natural",
+              "labelJp": "お茶をください。あとでお会計もお願いします。",
+              "labelReading": "おちゃをください。あとでおかいけいもおねがいします。",
+              "labelEn": "Green tea, please. And the check later too.",
+              "intentPhrases": [
+                "お茶をください",
+                "おちゃをください",
+                "ocha wo kudasai",
+                "green tea please"
+              ],
+              "keywords": ["お茶", "おちゃ", "ocha", "tea"],
+              "nextNodeId": "n0_c1_c1",
+              "intentEnriched": true
+            }
+          ]
+        },
+        "n0_c1_c1": {
+          "id": "n0_c1_c1",
+          "depth": 2,
+          "jp": "全部で九百円になります。ありがとうございました！またどうぞ！",
+          "en": "The total comes to 900 yen. Thank you very much! Please come again!",
+          "tip": "Awesome job! You ordered politely and asked for the bill with お会計 (おかいけい).",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c1_c2": {
+          "id": "n0_c1_c2",
+          "depth": 2,
+          "jp": "はい、生ビールですね！全部で千四百円になります。ありがとうございました！",
+          "en": "Yes, a draft beer! The total is 1,400 yen. Thank you!",
+          "tip": "Great use of も (also) in ビールも一つください!",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        },
+        "n0_c2_c1": {
+          "id": "n0_c2_c1",
+          "depth": 2,
+          "jp": "かしこまりました！お会計は後ほどレジでお願いします。ごゆっくり！",
+          "en": "Certainly! Please pay at the register later. Enjoy your meal!",
+          "tip": "Well done! Asking おすすめは何ですか (What do you recommend?) works at any restaurant in Japan.",
+          "isTerminal": true,
+          "source": "seed",
+          "choices": []
+        }
+      }
+    }
+  ]
+}
