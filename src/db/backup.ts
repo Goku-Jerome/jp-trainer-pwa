@@ -6,6 +6,8 @@ import {
   DEFAULT_SETTINGS,
   ensureUserSettings,
   type CardStateRecord,
+  type CompletedConversationRecord,
+  type CompletedLessonRecord,
   type ReviewLogRecord,
   type UserSettings,
 } from './database';
@@ -17,13 +19,23 @@ export interface BackupPayload {
   cardStates: CardStateRecord[];
   reviewLogs: ReviewLogRecord[];
   settings: UserSettings;
+  completedConversations?: CompletedConversationRecord[];
+  completedLessons?: CompletedLessonRecord[];
 }
 
 export async function exportBackupJson(): Promise<string> {
-  const [cardStates, reviewLogs, settings] = await Promise.all([
+  const [
+    cardStates,
+    reviewLogs,
+    settings,
+    completedConversations,
+    completedLessons,
+  ] = await Promise.all([
     db.cardStates.toArray(),
     db.reviewLogs.toArray(),
     ensureUserSettings(),
+    db.completedConversations.toArray(),
+    db.completedLessons.toArray(),
   ]);
 
   const payload: BackupPayload = {
@@ -32,6 +44,8 @@ export async function exportBackupJson(): Promise<string> {
     cardStates,
     reviewLogs,
     settings,
+    completedConversations,
+    completedLessons,
   };
 
   return JSON.stringify(payload, null, 2);
@@ -162,17 +176,101 @@ export async function importBackupJson(
         : DEFAULT_SETTINGS.ollamaModel,
   };
 
-  await db.transaction('rw', db.cardStates, db.reviewLogs, db.settings, async () => {
-    await db.cardStates.clear();
-    await db.reviewLogs.clear();
-    if (hydratedCards.length > 0) {
-      await db.cardStates.bulkPut(hydratedCards);
-    }
-    if (hydratedLogs.length > 0) {
-      await db.reviewLogs.bulkAdd(hydratedLogs);
-    }
-    await db.settings.put(nextSettings);
-  });
+  const hydratedConversations: CompletedConversationRecord[] = Array.isArray(
+    parsed.completedConversations,
+  )
+    ? parsed.completedConversations
+        .filter(
+          (entry): entry is Record<string, unknown> =>
+            isRecord(entry) &&
+            typeof entry.scenarioId === 'string' &&
+            typeof entry.title === 'string' &&
+            (entry.mode === 'live' ||
+              entry.mode === 'branching' ||
+              entry.mode === 'guided' ||
+              entry.mode === 'samples'),
+        )
+        .map((entry) => ({
+          scenarioId: entry.scenarioId as string,
+          mode: entry.mode as CompletedConversationRecord['mode'],
+          ...(entry.jlpt === 'N5' || entry.jlpt === 'N4' || entry.jlpt === 'N3'
+            ? { jlpt: entry.jlpt }
+            : {}),
+          title: entry.title as string,
+          turnsCount:
+            typeof entry.turnsCount === 'number' && Number.isFinite(entry.turnsCount)
+              ? Math.max(0, Math.round(entry.turnsCount))
+              : 0,
+          ...(typeof entry.mistakeChoices === 'number' &&
+          Number.isFinite(entry.mistakeChoices)
+            ? { mistakeChoices: Math.max(0, Math.round(entry.mistakeChoices)) }
+            : {}),
+          completedAt:
+            entry.completedAt instanceof Date
+              ? entry.completedAt
+              : new Date(String(entry.completedAt ?? Date.now())),
+        }))
+    : [];
+
+  const hydratedLessons: CompletedLessonRecord[] = Array.isArray(
+    parsed.completedLessons,
+  )
+    ? parsed.completedLessons
+        .filter(
+          (entry): entry is Record<string, unknown> =>
+            isRecord(entry) &&
+            typeof entry.lessonId === 'string' &&
+            typeof entry.topicId === 'string' &&
+            typeof entry.title === 'string' &&
+            (entry.jlpt === 'N5' || entry.jlpt === 'N4' || entry.jlpt === 'N3'),
+        )
+        .map((entry) => ({
+          lessonId: entry.lessonId as string,
+          topicId: entry.topicId as string,
+          title: entry.title as string,
+          jlpt: entry.jlpt as CompletedLessonRecord['jlpt'],
+          source: entry.source === 'precomputed' ? 'precomputed' : 'ollama',
+          ...(typeof entry.model === 'string' ? { model: entry.model } : {}),
+          turnsCount:
+            typeof entry.turnsCount === 'number' && Number.isFinite(entry.turnsCount)
+              ? Math.max(0, Math.round(entry.turnsCount))
+              : 0,
+          completedAt:
+            entry.completedAt instanceof Date
+              ? entry.completedAt
+              : new Date(String(entry.completedAt ?? Date.now())),
+        }))
+    : [];
+
+  await db.transaction(
+    'rw',
+    [
+      db.cardStates,
+      db.reviewLogs,
+      db.settings,
+      db.completedConversations,
+      db.completedLessons,
+    ],
+    async () => {
+      await db.cardStates.clear();
+      await db.reviewLogs.clear();
+      await db.completedConversations.clear();
+      await db.completedLessons.clear();
+      if (hydratedCards.length > 0) {
+        await db.cardStates.bulkPut(hydratedCards);
+      }
+      if (hydratedLogs.length > 0) {
+        await db.reviewLogs.bulkAdd(hydratedLogs);
+      }
+      if (hydratedConversations.length > 0) {
+        await db.completedConversations.bulkAdd(hydratedConversations);
+      }
+      if (hydratedLessons.length > 0) {
+        await db.completedLessons.bulkAdd(hydratedLessons);
+      }
+      await db.settings.put(nextSettings);
+    },
+  );
 
   return {
     cardsImported: hydratedCards.length,

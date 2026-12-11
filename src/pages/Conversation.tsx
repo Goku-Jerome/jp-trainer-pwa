@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   BedDouble,
   Bot,
+  CheckCircle2,
   Lightbulb,
   MapPin,
   RotateCcw,
@@ -24,7 +25,12 @@ import {
 } from 'lucide-react';
 import { toKana } from 'wanakana';
 import { AudioButton } from '../components/AudioButton';
-import { db, DEFAULT_SETTINGS, useDexieLiveQuery } from '../db/database';
+import {
+  db,
+  DEFAULT_SETTINGS,
+  recordCompletedConversation,
+  useDexieLiveQuery,
+} from '../db/database';
 import { getRecentlyStudiedItems } from '../engine/sessionManager';
 import { useAudio } from '../hooks/useAudio';
 import { useOllamaStream } from '../hooks/useOllamaStream';
@@ -160,6 +166,8 @@ export function Conversation({
   const [showEnglish, setShowEnglish] = useState(true);
   const [romajiMode, setRomajiMode] = useState(false);
   const [draft, setDraft] = useState('');
+  const [liveSaved, setLiveSaved] = useState(false);
+  const savedLiveRunRef = useRef(false);
 
   const { streamingText, isStreaming, error, start, stop, clearError } =
     useOllamaStream(ollamaUrl, activeModel);
@@ -260,10 +268,36 @@ export function Conversation({
     [start, vocab],
   );
 
+  const maybeRecordLiveConversation = useCallback(
+    (activeScenario: RoleplayScenario | null, conversation: UiMessage[]) => {
+      if (!activeScenario || savedLiveRunRef.current) {
+        return;
+      }
+      const learnerTurns = conversation.filter(
+        (m) => m.role === 'user' && !m.hidden,
+      ).length;
+      if (learnerTurns < 2) {
+        return;
+      }
+      savedLiveRunRef.current = true;
+      setLiveSaved(true);
+      void recordCompletedConversation({
+        scenarioId: activeScenario.id,
+        mode: 'live',
+        title: activeScenario.title,
+        turnsCount: learnerTurns,
+      });
+    },
+    [],
+  );
+
   const startScenario = (selected: RoleplayScenario) => {
+    maybeRecordLiveConversation(scenario, messages);
     stop();
     stopAudio();
     clearError();
+    savedLiveRunRef.current = false;
+    setLiveSaved(false);
     setScenario(selected);
     setDraft('');
 
@@ -280,9 +314,12 @@ export function Conversation({
   };
 
   const handleBackToScenarios = () => {
+    maybeRecordLiveConversation(scenario, messages);
     stop();
     stopAudio();
     clearError();
+    savedLiveRunRef.current = false;
+    setLiveSaved(false);
     setScenario(null);
     setMessages([]);
     setDraft('');
@@ -329,6 +366,7 @@ export function Conversation({
   };
 
   const handleModeChange = (nextMode: ConversationMode) => {
+    maybeRecordLiveConversation(scenario, messages);
     userPickedModeRef.current = true;
     stop();
     stopAudio();
@@ -582,6 +620,7 @@ export function Conversation({
   }
 
   const visibleMessages = messages.filter((m) => !m.hidden);
+  const learnerTurnCount = visibleMessages.filter((m) => m.role === 'user').length;
   const liveText = stripThinking(streamingText);
 
   return (
@@ -604,15 +643,33 @@ export function Conversation({
           <p className="truncate text-xs text-slate-500">{scenario.titleJp}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => startScenario(scenario)}
-          className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
-          title="Restart scenario"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Restart
-        </button>
+        <div className="flex items-center gap-1">
+          {learnerTurnCount >= 2 && (
+            <button
+              type="button"
+              disabled={liveSaved}
+              onClick={() => maybeRecordLiveConversation(scenario, messages)}
+              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${
+                liveSaved
+                  ? 'bg-emerald-50 text-emerald-700'
+                  : 'text-indigo-600 hover:bg-indigo-50'
+              }`}
+              title="Log this conversation for level assessment"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              {liveSaved ? 'Saved' : 'Save'}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => startScenario(scenario)}
+            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
+            title="Restart scenario"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Restart
+          </button>
+        </div>
       </div>
 
       {/* Toggle Chips */}

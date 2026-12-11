@@ -101,6 +101,54 @@ export interface PrecomputedGrammarDeck {
   entries: Record<string, PrecomputedGrammarEntry>;
 }
 
+export interface PrecomputedLessonExample {
+  jp: string;
+  reading: string;
+  en: string;
+  note?: string | null;
+}
+
+export interface PrecomputedLessonCheck {
+  prompt: string;
+  hint?: string | null;
+  sampleAnswerJp: string;
+  sampleAnswerReading?: string;
+  sampleAnswerEn: string;
+  explanation: string;
+}
+
+export interface PrecomputedLessonStep {
+  id: string;
+  title: string;
+  kind: 'concept' | 'examples' | 'practice' | 'summary';
+  markdown: string;
+  examples?: PrecomputedLessonExample[];
+  check?: PrecomputedLessonCheck | null;
+}
+
+export interface PrecomputedLesson {
+  id: string;
+  topicId: string;
+  jlpt: JlptLevel;
+  title: string;
+  titleJp?: string;
+  summary: string;
+  grammarFocus: string[];
+  relatedScenarioIds: string[];
+  estimatedMinutes: number;
+  steps: PrecomputedLessonStep[];
+  model: string;
+  reviewModel?: string | null;
+  generatedAt: string;
+  source: PrecomputedSource;
+}
+
+export interface PrecomputedLessonsDataset {
+  version: 1;
+  updatedAt: string;
+  lessons: PrecomputedLesson[];
+}
+
 export interface PrecomputedManifest {
   version: 1;
   updatedAt: string;
@@ -110,6 +158,7 @@ export interface PrecomputedManifest {
     treeNodes: number;
     enrichedChoices: number;
     sampleDialogues: number;
+    lessons?: number;
     grammarByDeck: Record<string, number>;
   };
 }

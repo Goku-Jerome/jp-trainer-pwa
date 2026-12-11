@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { BookOpen, MessageCircle, Settings as SettingsIcon } from 'lucide-react';
+import {
+  BookOpen,
+  GraduationCap,
+  MessageCircle,
+  Settings as SettingsIcon,
+} from 'lucide-react';
 import {
   db,
   DEFAULT_SETTINGS,
@@ -11,11 +16,12 @@ import { useAutoUpdate } from './hooks/useAutoUpdate';
 import { useLocalAI } from './hooks/useLocalAI';
 import { Conversation } from './pages/Conversation';
 import { Dashboard } from './pages/Dashboard';
+import { Lessons } from './pages/Lessons';
 import { Settings } from './pages/Settings';
 import { StudySession } from './pages/StudySession';
 import type { VocabItem } from './types/curriculum';
 
-type ActiveTab = 'dashboard' | 'conversation' | 'settings';
+type ActiveTab = 'dashboard' | 'lessons' | 'conversation' | 'settings';
 
 interface ActiveSessionState {
   pool: VocabItem[];
@@ -60,6 +66,12 @@ export function App() {
               setSession({ pool, initialCardStates, initialSettings })
             }
           />
+        ) : activeTab === 'lessons' ? (
+          <Lessons
+            hasLocalAI={hasLocalAI}
+            ollamaUrl={settings?.ollamaUrl ?? DEFAULT_SETTINGS.ollamaUrl}
+            activeModel={activeModel}
+          />
         ) : activeTab === 'conversation' ? (
           <Conversation
             hasLocalAI={hasLocalAI}
@@ -88,7 +100,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setActiveTab('dashboard')}
-              className={`flex min-w-[76px] flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex min-w-[68px] flex-col items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
                 activeTab === 'dashboard'
                   ? 'text-indigo-600'
                   : 'text-slate-500 hover:text-slate-800'
@@ -100,8 +112,21 @@ export function App() {
 
             <button
               type="button"
+              onClick={() => setActiveTab('lessons')}
+              className={`flex min-w-[68px] flex-col items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
+                activeTab === 'lessons'
+                  ? 'text-indigo-600'
+                  : 'text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <GraduationCap className="h-5 w-5" />
+              Lessons
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveTab('conversation')}
-              className={`flex min-w-[76px] flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex min-w-[68px] flex-col items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
                 activeTab === 'conversation'
                   ? 'text-indigo-600'
                   : 'text-slate-500 hover:text-slate-800'
@@ -114,7 +139,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setActiveTab('settings')}
-              className={`flex min-w-[76px] flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+              className={`flex min-w-[68px] flex-col items-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition ${
                 activeTab === 'settings'
                   ? 'text-indigo-600'
                   : 'text-slate-500 hover:text-slate-800'

@@ -4,6 +4,8 @@ import type {
   BranchingTreesDataset,
   PrecomputedGrammarDeck,
   PrecomputedGrammarEntry,
+  PrecomputedLesson,
+  PrecomputedLessonsDataset,
   PrecomputedManifest,
   SampleDialogue,
   SampleDialoguesDataset,
@@ -12,6 +14,7 @@ import type {
 let manifestPromise: Promise<PrecomputedManifest | null> | null = null;
 let treesPromise: Promise<BranchingTree[]> | null = null;
 let samplesPromise: Promise<SampleDialogue[]> | null = null;
+let lessonsPromise: Promise<PrecomputedLesson[]> | null = null;
 const grammarDeckPromises = new Map<
   string,
   Promise<Record<string, PrecomputedGrammarEntry>>
@@ -54,6 +57,19 @@ export function loadSampleDialogues(): Promise<SampleDialogue[]> {
     ).then((data) => (Array.isArray(data?.dialogues) ? data.dialogues : []));
   }
   return samplesPromise;
+}
+
+/**
+ * Loads optional future precomputed lessons from `public/data/precomputed/lessons.json`.
+ * Returns `[]` cleanly when no precomputed lessons bundle is present yet.
+ */
+export function loadPrecomputedLessons(): Promise<PrecomputedLesson[]> {
+  if (!lessonsPromise) {
+    lessonsPromise = fetchJsonSafe<PrecomputedLessonsDataset>(
+      'data/precomputed/lessons.json',
+    ).then((data) => (Array.isArray(data?.lessons) ? data.lessons : []));
+  }
+  return lessonsPromise;
 }
 
 export function loadGrammarDeck(

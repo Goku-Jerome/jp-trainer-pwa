@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { toKana } from 'wanakana';
 import { AudioButton } from '../AudioButton';
+import { recordCompletedConversation } from '../../db/database';
 import { matchUserIntent } from '../../engine/intentMatcher';
 import { useAudio } from '../../hooks/useAudio';
 import type { JlptLevel } from '../../types/curriculum';
@@ -103,6 +104,7 @@ export function BranchingConversation({
   } = useAudio();
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const completedTreeRunRef = useRef(false);
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -124,6 +126,7 @@ export function BranchingConversation({
 
   const startTree = (tree: BranchingTree) => {
     stopAudio();
+    completedTreeRunRef.current = false;
     const rootNode = tree.nodes[tree.rootNodeId];
     setSelectedTree(tree);
     setCurrentNodeId(tree.rootNodeId);
@@ -149,6 +152,7 @@ export function BranchingConversation({
 
   const handleBack = () => {
     stopAudio();
+    completedTreeRunRef.current = false;
     setSelectedTree(null);
     setCurrentNodeId('');
     setHistory([]);
@@ -189,6 +193,26 @@ export function BranchingConversation({
     setSuggestedChoices([]);
     setNoMatchInput(null);
     setShowHints(false);
+
+    const reachedEnd =
+      !nextNode || nextNode.isTerminal || nextNode.choices.length === 0;
+    if (reachedEnd && !completedTreeRunRef.current) {
+      completedTreeRunRef.current = true;
+      const allLearnerTurns = [...history, learnerTurn].filter(
+        (entry) => entry.role === 'learner',
+      );
+      const mistakeChoices = allLearnerTurns.filter(
+        (entry) => entry.quality === 'mistake',
+      ).length;
+      void recordCompletedConversation({
+        scenarioId: selectedTree.scenarioId,
+        mode,
+        jlpt: selectedTree.jlpt,
+        title: selectedTree.title,
+        turnsCount: allLearnerTurns.length,
+        mistakeChoices,
+      });
+    }
   };
 
   const currentNode = selectedTree

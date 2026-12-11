@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T11:05:01Z",
+  "updatedAt": "2026-12-11T12:52:00Z",
   "trees": [
     {
       "id": "train-ticket_n5",
@@ -17711,17 +17711,26 @@
                 "Lサイズありますか？",
                 "L size arimasu ka?",
                 "Do you have size L?",
-                "L size wa?"
+                "L size wa?",
+                "このシャツ、Lサイズはありますか？",
+                "これ、Lサイズあります？",
+                "このシャツ、Lサイズありますか？",
+                "サイズLありますか？",
+                "サイズLはありますか？",
+                "このシャツ、Lサイズあります？"
               ],
               "keywords": [
                 "Lサイズ",
                 "あります",
                 "サイズ",
                 "L size",
-                "ある"
+                "ある",
+                "サイズL",
+                "ありますか",
+                "シャツ"
               ],
               "nextNodeId": "n0_c1_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c1_c1_opt2",
@@ -17738,17 +17747,25 @@
                 "これ、いくら？",
                 "ikura desu ka?",
                 "How much?",
-                "Price?"
+                "Price?",
+                "このシャツ、いくらですか？",
+                "価格は？",
+                "このシャツ、いくら？",
+                "値段は？",
+                "価格はいくらですか？",
+                "いくら？"
               ],
               "keywords": [
                 "いくら",
                 "値段",
                 "いくらですか",
                 "how much",
-                "price"
+                "price",
+                "価格",
+                "シャツ"
               ],
               "nextNodeId": "n0_c1_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -17776,17 +17793,32 @@
                 "着てもいいですか？",
                 "shichaku shitemo ii desu ka?",
                 "Try on please",
-                "Can I wear this?"
+                "Can I wear this?",
+                "この服、試着できますか？",
+                "試着できますか？",
+                "しちゃくしてもいいですか？",
+                "この服、着てみてもいい？",
+                "Can I try it on?",
+                "May I try this on?",
+                "この服、試着してもいい？",
+                "Can I try this one on?"
               ],
               "keywords": [
                 "試着 (shichaku)",
                 "してもいい (shitemo ii)",
                 "着る (kiru)",
                 "try on",
-                "permission"
+                "permission",
+                "試着",
+                "しちゃく",
+                "試着できますか",
+                "try",
+                "on",
+                "着てみても",
+                "試着しても"
               ],
               "nextNodeId": "n0_c1_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c1_c2_opt2",
@@ -17804,17 +17836,31 @@
                 "ikura desu ka?",
                 "How much?",
                 "price",
-                "値段 (nedan)"
+                "値段 (nedan)",
+                "この服、いくらですか？",
+                "いくらになりますか？",
+                "これは何円ですか？",
+                "この服、値段は？",
+                "How much does this cost?",
+                "What's the price?",
+                "この服、値段教えてください。",
+                "この服、いくら？",
+                "What's the price of this?"
               ],
               "keywords": [
                 "いくら (ikura)",
                 "値段 (nedan)",
                 "price",
                 "how much",
-                "cost"
+                "cost",
+                "いくら",
+                "値段",
+                "何円",
+                "いくらですか",
+                "何円ですか"
               ],
               "nextNodeId": "n0_c1_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -17840,17 +17886,29 @@
                 "May I try this on?",
                 "Shichaku shitemo ii desu ka?",
                 "Can I try it on?",
-                "Try on ok?"
+                "Try on ok?",
+                "この服、試着できますか？",
+                "試着は可能ですか？",
+                "試着したいんですけど、大丈夫ですか？",
+                "Can I try this on?",
+                "This shirt, can I try it on?",
+                "試着してみてもいいですか？",
+                "試着してみても大丈夫ですか？",
+                "試着してみるってできますか？"
               ],
               "keywords": [
                 "試着 (shichaku)",
                 "してもいい (shitemo ii)",
                 "ですか (desu ka)",
                 "try on",
-                "fitting"
+                "fitting",
+                "試着",
+                "しちゃく",
+                "試着してみても",
+                "試着できますか"
               ],
               "nextNodeId": "n0_c2_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c2_c1_opt2",
@@ -17866,17 +17924,29 @@
                 "値段はいくらですか？",
                 "Ikura desu ka?",
                 "How much?",
-                "Price please"
+                "Price please",
+                "この服、いくらですか？",
+                "価格は？",
+                "値段は？",
+                "いくらになりますか？",
+                "How much does this cost?",
+                "What's the price?",
+                "What is the price of this?",
+                "この服、値段教えてください。"
               ],
               "keywords": [
                 "いくら (ikura)",
                 "値段 (nedan)",
                 "これ (kore)",
                 "how much",
-                "price"
+                "price",
+                "いくら",
+                "価格",
+                "値段",
+                "cost"
               ],
               "nextNodeId": "n0_c2_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -17904,7 +17974,13 @@
                 "More big size?",
                 "Ookiisaiizu arimasuka?",
                 "大きいのはありますか？",
-                "Larger size please"
+                "Larger size please",
+                "もっとサイズがある？",
+                "サイズが大きいのありますか？",
+                "大きなサイズはありますか？",
+                "サイズアップありますか？",
+                "もっと大きいサイズがある？",
+                "サイズが大きいものありますか？"
               ],
               "keywords": [
                 "大きい",
@@ -17912,10 +17988,12 @@
                 "big",
                 "サイズ",
                 "size",
-                "ありますか"
+                "ありますか",
+                "もっと",
+                "サイズアップ"
               ],
               "nextNodeId": "n0_c2_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c2_c2_opt2",
@@ -17932,7 +18010,11 @@
                 "Try on please",
                 "Shichaku shitemo ii desu ka?",
                 "試着できますか？",
-                "Can I try it?"
+                "Can I try it?",
+                "試着していいですか？",
+                "試着してもらってもいいですか？",
+                "試着してみてもいいですか？",
+                "試着してみてもいい？"
               ],
               "keywords": [
                 "試着",
@@ -17940,10 +18022,14 @@
                 "try on",
                 "てもいいですか",
                 "may I",
-                "着る"
+                "着る",
+                "していい",
+                "できますか",
+                "してもらって",
+                "してみても"
               ],
               "nextNodeId": "n0_c2_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -17971,16 +18057,32 @@
                 "着てみてもいいですか？",
                 "shichaku shitemo ii desu ka?",
                 "Can I try it on?",
-                "Try on please"
+                "Try on please",
+                "しちゃくしてもいい？",
+                "この服、試着できますか？",
+                "試着できますか？",
+                "This can be tried on, right?",
+                "Shichaku shite mo ii desu ka?",
+                "Kore, shichaku shite mo ii desu ka?",
+                "Kono fuku, shichaku dekimasu ka?",
+                "Shichaku dekimasu ka?",
+                "May I try this on?"
               ],
               "keywords": [
                 "試着 (shichaku)",
                 "してもいい (shitemo ii)",
                 "着る (kiru)",
-                "try on"
+                "try on",
+                "試着",
+                "しちゃく",
+                "shichaku",
+                "できますか",
+                "dekiru ka",
+                "Can I",
+                "May I"
               ],
               "nextNodeId": "n0_c3_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c3_c1_opt2",
@@ -17996,16 +18098,32 @@
                 "値段はいくらですか？",
                 "ikura desu ka?",
                 "How much?",
-                "Price please"
+                "Price please",
+                "この服、値段は？",
+                "値段を教えてください。",
+                "How much does this cost?",
+                "Kono fuku no nedan wa?",
+                "Nedan o oshiete kudasai.",
+                "Kono fuku wa nanika desu ka?",
+                "Nanika desu ka?",
+                "What's the price?",
+                "Can you tell me the price?"
               ],
               "keywords": [
                 "いくら (ikura)",
                 "値段 (nedan)",
                 "価格 (kakaku)",
-                "how much"
+                "how much",
+                "いくら",
+                "値段",
+                "nedan",
+                "price",
+                "教えて",
+                "oshiete",
+                "cost"
               ],
               "nextNodeId": "n0_c3_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18033,17 +18151,28 @@
                 "More size please",
                 "おおきいサイズありますか",
                 "Ookiisaiizu arimasuka?",
-                "Is there a bigger size?"
+                "Is there a bigger size?",
+                "もっと大きいサイズはありますか？",
+                "大きいサイズはありますか？",
+                "もっとおおきいさいずはありますか？",
+                "大きいサイズ、ありますか？",
+                "サイズが大きいのありますか？",
+                "ちょっと大きいサイズありますか？",
+                "サイズが大きいものありますか？",
+                "サイズがもっと大きいのありますか？"
               ],
               "keywords": [
                 "大きい",
                 "おおきい",
                 "size",
                 "サイズ",
-                "ありますか"
+                "ありますか",
+                "大きいサイズ",
+                "もう少し",
+                "ちょっと"
               ],
               "nextNodeId": "n0_c3_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c3_c2_opt2",
@@ -18060,17 +18189,32 @@
                 "試着してもいいですか",
                 "Can I try it on?",
                 "Shichaku shitemo ii desu ka?",
-                "Try on please"
+                "Try on please",
+                "この服試着してもいいですか？",
+                "これを試着できますか？",
+                "しちゃくしてもいいですか？",
+                "試着できますか？",
+                "これを試着してもいい？",
+                "この服、試着していい？",
+                "試着していいですか？",
+                "この服、試着してもらってもいいですか？",
+                "試着してもらってもいいですか？",
+                "この服、試着してもいい？",
+                "試着していい？"
               ],
               "keywords": [
                 "試着",
                 "しちゃく",
                 "てもいいですか",
                 "try on",
-                "着る"
+                "着る",
+                "していいですか",
+                "これ",
+                "この服",
+                "できますか"
               ],
               "nextNodeId": "n0_c3_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18233,17 +18377,31 @@
                 "shatsu o sagashite imasu",
                 "Looking for a shirt",
                 "シャツをさがしています",
-                "I want a shirt"
+                "I want a shirt",
+                "シャツをさがしています。",
+                "シャツを探してます。",
+                "Looking for a shirt.",
+                "I want to find a shirt.",
+                "Looking for a shirt now.",
+                "Looking for a shirt, please.",
+                "Looking for a shirt in the store.",
+                "I need to find a shirt.",
+                "Looking for shirts.",
+                "Shirtを探しています。",
+                "Looking for a shirt, thank you."
               ],
               "keywords": [
                 "シャツ",
                 "shatsu",
                 "探す",
                 "sagasu",
-                "looking for"
+                "looking for",
+                "探しています",
+                "shirt",
+                "さがしています"
               ],
               "nextNodeId": "n0_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_opt2",
@@ -18260,17 +18418,32 @@
                 "miteru dake desu",
                 "Just looking",
                 "見てるだけ",
-                "I'm just browsing"
+                "I'm just browsing",
+                "No, I'm just browsing.",
+                "Looking around, thank you.",
+                "I'm just looking.",
+                "I'm not looking to buy.",
+                "I'm just looking for now.",
+                "No, I'm just checking.",
+                "I'm only looking.",
+                "No, I'm just looking around.",
+                "見てるだけです。",
+                "I'm just looking, thank you."
               ],
               "keywords": [
                 "見る",
                 "miru",
                 "だけ",
                 "dake",
-                "just"
+                "just",
+                "見てるだけ",
+                "just looking",
+                "browsing",
+                "no",
+                "checking"
               ],
               "nextNodeId": "n0_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_opt3",
@@ -18287,17 +18460,26 @@
                 "shatsu arimasu ka",
                 "Shirt have?",
                 "シャツ、あります",
-                "Do you have shirt?"
+                "Do you have shirt?",
+                "Shirt available?",
+                "Shirt, do you have?",
+                "Shirt, is there any?",
+                "Shirt, is there one?",
+                "Shirt, do you have it?"
               ],
               "keywords": [
                 "シャツ",
                 "shatsu",
                 "あります",
                 "arimasu",
-                "have/exist"
+                "have/exist",
+                "ありますか",
+                "Shirt",
+                "is there",
+                "do you have"
               ],
               "nextNodeId": "n0_c3",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18325,16 +18507,30 @@
                 "ほかのいろはありますか？",
                 "Hoka no iro wa arimasu ka?",
                 "Other colors?",
-                "Any other colors?"
+                "Any other colors?",
+                "ほかにどんな色がありますか？",
+                "このシャツ、他の色はありますか？",
+                "ほかの色はありますか？",
+                "このシャツ、色は他にありますか？",
+                "色は他にもありますか？",
+                "このシャツ、色は他にもありますか？",
+                "他にも色がありますか？",
+                "このシャツ、色はいくつかありますか？",
+                "色はいくつかありますか？"
               ],
               "keywords": [
                 "他の色 (hoka no iro)",
                 "ありますか (arimasu ka)",
                 "色 (iro)",
-                "other colors"
+                "other colors",
+                "他の色",
+                "ほかのいろ",
+                "色は他にも",
+                "他にも色",
+                "いくつか"
               ],
               "nextNodeId": "n0_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c1_opt2",
@@ -18351,17 +18547,29 @@
                 "Ikura desu ka?",
                 "How much?",
                 "Price?",
-                "値段 (nedan)"
+                "値段 (nedan)",
+                "このシャツ、いくらですか？",
+                "いくらになりますか？",
+                "このシャツ、値段は？",
+                "価格は？",
+                "このシャツ、値段はいくらですか？",
+                "このシャツ、料金は？",
+                "価格はいくらですか？"
               ],
               "keywords": [
                 "いくら (ikura)",
                 "値段 (nedan)",
                 "これ (kore)",
                 "how much",
-                "price"
+                "price",
+                "いくら",
+                "価格",
+                "値段",
+                "料金",
+                "いくらになりますか"
               ],
               "nextNodeId": "n0_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18389,16 +18597,30 @@
                 "Lサイズはありますか？",
                 "Sumimasen, L saizu arimasu ka?",
                 "Do you have L size?",
-                "このシャツのLサイズを探しています"
+                "このシャツのLサイズを探しています",
+                "すみません、このシャツLサイズありますか？",
+                "すみません、Lサイズのシャツありますか？",
+                "すみません、このシャツはLサイズありますか？",
+                "すみません、Lサイズのシャツはありますか？",
+                "すみません、このシャツ Lサイズあります？",
+                "すみません、このシャツはLサイズあります？",
+                "すみません、Lサイズのシャツあります？",
+                "すみません、このシャツ Lサイズありますか？"
               ],
               "keywords": [
                 "Lサイズ (L size)",
                 "ありますか (is there/do you have)",
                 "シャツ (shirt)",
-                "探す (to look for)"
+                "探す (to look for)",
+                "Lサイズ",
+                "シャツ",
+                "ありますか",
+                "すみません",
+                "サイズ",
+                "この"
               ],
               "nextNodeId": "n0_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c2_opt2",
@@ -18414,16 +18636,30 @@
                 "値段を教えてください",
                 "Ikura desu ka?",
                 "How much is this?",
-                "値段はいくらですか？"
+                "値段はいくらですか？",
+                "すみません、いくらですか？",
+                "すみません、これはいくら？",
+                "すみません、いくら？",
+                "いくらですか？",
+                "これはいくら？",
+                "いくら？",
+                "すみません、この値段は？",
+                "この値段は？"
               ],
               "keywords": [
                 "いくら (how much)",
                 "値段 (price)",
                 "これ (this)",
-                "価格 (cost)"
+                "価格 (cost)",
+                "いくら",
+                "これは",
+                "すみません",
+                "値段",
+                "いくらですか",
+                "価格"
               ],
               "nextNodeId": "n0_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18450,17 +18686,31 @@
                 "Osusume wa?",
                 "What is recommended?",
                 "おすすめありますか",
-                "recommendation please"
+                "recommendation please",
+                "おすすめのシャツは？",
+                "何かおすすめありますか？",
+                "おすすめを教えてください。",
+                "おすすめの色は？",
+                "どんなシャツがおすすめ？",
+                "ご提案はありますか？",
+                "おすすめのデザインは？",
+                "おすすめのものがあれば教えてください。",
+                "何かおすすめできますか？",
+                "おすすめのシャツ教えてください。",
+                "ご提案お願いします。"
               ],
               "keywords": [
                 "おすすめ",
                 "osusume",
                 "recommendation",
                 "教えて",
-                "oshiete"
+                "oshiete",
+                "提案",
+                "ご",
+                "ありますか"
               ],
               "nextNodeId": "n0_c3_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c3_opt2",
@@ -18477,7 +18727,17 @@
                 "Aoi shirt",
                 "Blue shirt ga ii desu",
                 "青いシャツを探しています",
-                "I want blue"
+                "I want blue",
+                "青色のシャツがほしいです。",
+                "青いシャツありますか？",
+                "青シャツを探しています。",
+                "blue shirt がほしいです。",
+                "I want a blue shirt.",
+                "青いシャツを見せてください。",
+                "青いシャツはありますか？",
+                "青いシャツをください。",
+                "青シャツが見たいです。",
+                "blue shirt ありますか？"
               ],
               "keywords": [
                 "青い",
@@ -18485,10 +18745,11 @@
                 "blue",
                 "シャツ",
                 "shirt",
-                "見たい"
+                "見たい",
+                "ほしい"
               ],
               "nextNodeId": "n0_c3_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18516,16 +18777,30 @@
                 "あおいのがいいです",
                 "aoi no ga ii desu",
                 "Blue one please",
-                "Blue is good"
+                "Blue is good",
+                "青がいいです。",
+                "あおがいいです。",
+                "I want the blue one.",
+                "Blue is good.",
+                "Blue one, please.",
+                "Blue please.",
+                "Blue is better.",
+                "Blue is preferable."
               ],
               "keywords": [
                 "青い (aoi)",
                 "色 (iro)",
                 "いい (ii)",
-                "こちら (kochira)"
+                "こちら (kochira)",
+                "青い",
+                "いい",
+                "blue",
+                "blue one",
+                "青が",
+                "blue is good"
               ],
               "nextNodeId": "n0_c1_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c1_c1_opt2",
@@ -18541,16 +18816,33 @@
                 "しろのMサイズはありますか？",
                 "shiro no M saizu wa arimasu ka?",
                 "White size M?",
-                "Do you have M size?"
+                "Do you have M size?",
+                "White M size available?",
+                "Do you have white size M?",
+                "Is there a white M?",
+                "White M size?",
+                "M size in white?",
+                "White M available?",
+                "Is there a white M size?",
+                "White M?",
+                "M size white?"
               ],
               "keywords": [
                 "白 (shiro)",
                 "サイズ (saizu)",
                 "ありますか (arimasu ka)",
-                "Mサイズ (M saizu)"
+                "Mサイズ (M saizu)",
+                "Mサイズ",
+                "白",
+                "size M",
+                "white M",
+                "available",
+                "ありますか",
+                "M size",
+                "white size"
               ],
               "nextNodeId": "n0_c1_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18578,16 +18870,29 @@
                 "Lサイズはありますか？",
                 "もっと大きいのはありますか？",
                 "Is there a bigger size?",
-                "Larger size arimasu ka?"
+                "Larger size arimasu ka?",
+                "ちょっと大きいサイズはありますか？",
+                "もうちょっと大きいサイズはありますか？",
+                "もっと大きいサイズはありますか？",
+                "サイズが大きいのはありますか？",
+                "サイズアップはできますか？",
+                "サイズが豊富ですか？",
+                "サイズが合うのはありますか？",
+                "サイズが合うものがありますか？"
               ],
               "keywords": [
                 "大きい (ookii)",
                 "サイズ (saizu)",
                 "ありますか (arimasu ka)",
-                "もう少し (mousukoshi)"
+                "もう少し (mousukoshi)",
+                "サイズ",
+                "大きい",
+                "ありますか",
+                "サイズアップ",
+                "サイズが合う"
               ],
               "nextNodeId": "n0_c1_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c1_c2_opt2",
@@ -18604,16 +18909,27 @@
                 "着てみてもいいですか？",
                 "試着室はどこですか？",
                 "Can I try it on?",
-                "Shichaku dekimasu ka?"
+                "Shichaku dekimasu ka?",
+                "試着はできますか？",
+                "試着は可能ですか？",
+                "試着してみてもいいですか？",
+                "試着してみてもよろしいですか？",
+                "試着してみても大丈夫ですか？"
               ],
               "keywords": [
                 "試着 (shichaku)",
                 "〜てもいいですか (te mo ii desu ka)",
                 "着る (kiru)",
-                "どこ (doko)"
+                "どこ (doko)",
+                "試着",
+                "できますか",
+                "可能",
+                "大丈夫",
+                "よろしい",
+                "してみても"
               ],
               "nextNodeId": "n0_c1_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18642,16 +18958,33 @@
                 "着てみてもいいですか？",
                 "Shichaku shitemo ii desu ka?",
                 "Can I try this on?",
-                "Try on please"
+                "Try on please",
+                "しちゃくしてもいいですか？",
+                "しちゃくしていいですか？",
+                "試着していいですか？",
+                "しちゃくしても大丈夫ですか？",
+                "try it on okay?",
+                "may I try it on?",
+                "may I try this on?",
+                "this is okay to try on?",
+                "try on this?",
+                "しちゃくしてもらってもいいですか？",
+                "しちゃくしてもらっても大丈夫ですか？"
               ],
               "keywords": [
                 "試着 (shichaku)",
                 "〜てもいいですか (te mo ii desu ka)",
                 "try on",
-                "着る (kiru)"
+                "着る (kiru)",
+                "試着",
+                "しちゃく",
+                "try it on",
+                "may I",
+                "いいですか",
+                "大丈夫"
               ],
               "nextNodeId": "n0_c2_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c2_c1_opt2",
@@ -18668,16 +19001,30 @@
                 "これ、いくらですか？",
                 "Ikura desu ka?",
                 "How much is it?",
-                "Price please"
+                "Price please",
+                "これはいくらですか？",
+                "これは何円ですか？",
+                "価格は？",
+                "how much is this?",
+                "how much does this cost?",
+                "what's the price?",
+                "how many yen?",
+                "price?"
               ],
               "keywords": [
                 "いくら (ikura)",
                 "値段 (nedan)",
                 "how much",
-                "価格 (kakaku)"
+                "価格 (kakaku)",
+                "いくら",
+                "価格",
+                "何円",
+                "this",
+                "cost",
+                "price"
               ],
               "nextNodeId": "n0_c2_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18704,16 +19051,23 @@
                 "Mサイズありますか？",
                 "Mサイズはありますか？",
                 "Do you have size M?",
-                "M size arimasu ka?"
+                "M size arimasu ka?",
+                "この服、Mサイズありますか？",
+                "Mサイズで買えますか？",
+                "Mサイズは在庫ありますか？",
+                "このサイズ、Mありますか？"
               ],
               "keywords": [
                 "Mサイズ",
                 "ありますか",
                 "size",
-                "have"
+                "have",
+                "サイズ",
+                "在庫",
+                "買えますか"
               ],
               "nextNodeId": "n0_c2_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c2_c2_opt2",
@@ -18729,16 +19083,23 @@
                 "試着できますか？",
                 "着てみてもいいですか？",
                 "Can I try it on?",
-                "shichaku shitemo ii desu ka?"
+                "shichaku shitemo ii desu ka?",
+                "試着可能ですか？",
+                "試着はできますか？",
+                "試着してみてもいいですか？"
               ],
               "keywords": [
                 "試着",
                 "してもいい",
                 "try on",
-                "can I"
+                "can I",
+                "できますか",
+                "可能",
+                "してみても",
+                "いいですか"
               ],
               "nextNodeId": "n0_c2_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18766,17 +19127,25 @@
                 "Lサイズはありますか？",
                 "Lサイズ、ありますか？",
                 "L size arimasu ka?",
-                "Do you have L size?"
+                "Do you have L size?",
+                "このシャツ、Lサイズはありますか？",
+                "このシャツはLサイズありますか？",
+                "このシャツ、Lサイズありますか？"
               ],
               "keywords": [
                 "Lサイズ",
                 "ありますか",
                 "size",
                 "ある",
-                "L size"
+                "L size",
+                "サイズ",
+                "L",
+                "サイズありますか",
+                "シャツ",
+                "Lサイズありますか"
               ],
               "nextNodeId": "n0_c3_c1_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c3_c1_opt2",
@@ -18792,17 +19161,25 @@
                 "値段はいくらですか？",
                 "ikura desu ka?",
                 "How much?",
-                "値段"
+                "値段",
+                "このシャツはいくらですか？",
+                "このシャツいくらですか？",
+                "このシャツ、いくらですか？"
               ],
               "keywords": [
                 "いくら",
                 "値段",
                 "価格",
                 "price",
-                "how much"
+                "how much",
+                "いくらですか",
+                "いくらですか？",
+                "シャツ",
+                "価格は？",
+                "値段は？"
               ],
               "nextNodeId": "n0_c3_c1_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"
@@ -18830,17 +19207,33 @@
                 "こちらの青をお願いします (Kochira no ao o onegaishimasu)",
                 "Dark blue please",
                 "こいほうをください (Koi hou o kudasai)",
-                "青いシャツ、これにします (Aoi shatsu, kore ni shimasu)"
+                "青いシャツ、これにします (Aoi shatsu, kore ni shimasu)",
+                "濃い青のシャツでお願いします。",
+                "こいあおのしゃつでお願いします。",
+                "濃い色のシャツがいいです。",
+                "こいいろのしゃつがいいです。",
+                "濃い青のシャツがほしいです。",
+                "こいあおのしゃつがほしくて。",
+                "濃い青いシャツ、お願いします。",
+                "こいあおいしゃつ、おねがいします。",
+                "濃い方のシャツでお願いします。",
+                "こいほうのしゃつでお願いします。"
               ],
               "keywords": [
                 "濃い (koi)",
                 "青 (ao)",
                 "こちら (kochira)",
                 "お願いします (onegaishimasu)",
-                "dark"
+                "dark",
+                "濃い",
+                "青い",
+                "シャツ",
+                "こいほう",
+                "こいいろ",
+                "お願いします"
               ],
               "nextNodeId": "n0_c3_c2_c1",
-              "intentEnriched": false
+              "intentEnriched": true
             },
             {
               "id": "n0_c3_c2_opt2",
@@ -18857,17 +19250,33 @@
                 "サイズは何がありますか？ (Saizu wa nani ga arimasu ka?)",
                 "Is there a medium?",
                 "サイズを教えてください (Saizu o oshiete kudasai)",
-                "Mサイズ、ありますか (M saizu, arimasu ka?)"
+                "Mサイズ、ありますか (M saizu, arimasu ka?)",
+                "このシャツのMサイズはありますか？",
+                "このしゃつのえむさいずはありますか？",
+                "Mサイズのこのシャツはありますか？",
+                "えむさいずのこのしゃつはありますか？",
+                "Mサイズでこのシャツはありますか？",
+                "えむさいずでこのしゃつはありますか？",
+                "このデザインのMサイズはありますか？",
+                "このデザインのえむさいずはありますか？",
+                "このシャツ、Mサイズありますか？",
+                "このしゃつ、えむさいずありますか？"
               ],
               "keywords": [
                 "サイズ (saizu)",
                 "ありますか (arimasu ka)",
                 "Mサイズ (emu saizu)",
                 "medium",
-                "size"
+                "size",
+                "Mサイズ",
+                "えむさいず",
+                "これ",
+                "このシャツ",
+                "デザイン",
+                "ありますか"
               ],
               "nextNodeId": "n0_c3_c2_c2",
-              "intentEnriched": false
+              "intentEnriched": true
             }
           ],
           "source": "ollama"

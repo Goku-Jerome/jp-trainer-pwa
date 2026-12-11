@@ -1,132 +1,3518 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T04:00:00Z",
+  "updatedAt": "2026-12-11T13:00:35Z",
   "dialogues": [
     {
       "id": "train-ticket_n5_v1",
       "scenarioId": "train-ticket",
       "jlpt": "N5",
       "variationIndex": 1,
-      "title": "Buying a Shinkansen Ticket to Kyoto",
-      "titleJp": "京都行きの切符を買う",
-      "summary": "A traveler buys one ticket to Kyoto and checks the departure time and platform.",
-      "model": "starter-seed",
-      "reviewModel": null,
-      "generatedAt": "2026-12-10T04:00:00Z",
-      "source": "seed",
+      "title": "Train Ticket Counter Dialogue",
+      "titleJp": "駅の窓口での会話",
+      "summary": "A traveler goes to the ticket counter at Tokyo Station to buy a train ticket to Kyoto and asks about the platform and departure time.",
       "keyVocab": [
-        { "jp": "切符", "reading": "きっぷ", "en": "ticket" },
-        { "jp": "駅", "reading": "えき", "en": "station" },
-        { "jp": "自由席", "reading": "じゆうせき", "en": "unreserved seat" },
-        { "jp": "ホーム", "reading": "ほーむ", "en": "platform" }
+        {
+          "jp": "きっぷ",
+          "reading": "きっぷ",
+          "en": "ticket"
+        },
+        {
+          "jp": "きょうと",
+          "reading": "きょうと",
+          "en": "Kyoto"
+        },
+        {
+          "jp": "じどうしゃ",
+          "reading": "じどうしゃ",
+          "en": "train"
+        },
+        {
+          "jp": "ひつじょう",
+          "reading": "ひつじょう",
+          "en": "platform"
+        },
+        {
+          "jp": "でんし",
+          "reading": "でんし",
+          "en": "departure time"
+        }
       ],
       "turns": [
         {
           "speaker": "partner",
-          "jp": "いらっしゃいませ。どちらまでですか。",
-          "reading": "いらっしゃいませ。どちらまでですか。",
-          "en": "Welcome. Where are you going?",
-          "note": "どちらまで is a polite way to ask 'up to where / which destination?'"
+          "jp": "こんにちは。お手伝いできますか？",
+          "reading": "こんにちは。おてつだいできますか？",
+          "en": "Hello. Can I help you?",
+          "note": "The phrase お手伝いできますか is a polite way to offer assistance."
         },
         {
           "speaker": "learner",
-          "jp": "すみません、京都まで一枚お願いします。",
-          "reading": "すみません、きょうとまでいちまいおねがいします。",
-          "en": "Excuse me, one ticket to Kyoto, please.",
-          "note": "一枚 (いちまい) is the counter for flat objects like tickets and paper."
-        },
-        {
-          "speaker": "partner",
-          "jp": "自由席でよろしいですか。",
-          "reading": "じゆうせきでよろしいですか。",
-          "en": "Is an unreserved seat alright?",
-          "note": null
-        },
-        {
-          "speaker": "learner",
-          "jp": "はい、いいです。次の電車は何時ですか。",
-          "reading": "はい、いいです。つぎのでんしゃはなんじですか。",
-          "en": "Yes, that's fine. What time is the next train?",
+          "jp": "はい、きっぷをかうにきています。",
+          "reading": "はい、きっぷをかうにきています。",
+          "en": "Yes, I came to buy a ticket.",
           "note": null
         },
         {
           "speaker": "partner",
-          "jp": "十時十分です。十六番ホームから出ます。",
-          "reading": "じゅうじじゅっぷんです。じゅうろくばんほーむからでます。",
-          "en": "It's at 10:10. It departs from platform 16.",
-          "note": "番ホーム (ばんほーむ) gives the platform number."
+          "jp": "どこへいらっしゃるんですか？",
+          "reading": "どこへいらっしゃるんですか？",
+          "en": "Where are you going?",
+          "note": "どこへいらっしゃるんですか is a polite way to ask about a destination."
         },
         {
           "speaker": "learner",
-          "jp": "わかりました。ありがとうございます！",
-          "reading": "わかりました。ありがとうございます！",
-          "en": "Got it. Thank you very much!",
+          "jp": "きょうとへいきます。",
+          "reading": "きょうとへいきます。",
+          "en": "I'm going to Kyoto.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "きょうとまでは、じどうしゃでいきますか？",
+          "reading": "きょうとまでは、じどうしゃでいきますか？",
+          "en": "Are you going to Kyoto by train?",
+          "note": "じどうしゃ is the word for 'train' in Japanese."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、じどうしゃでいきます。",
+          "reading": "はい、じどうしゃでいきます。",
+          "en": "Yes, by train.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "きっぷをお買い求めください。",
+          "reading": "きっぷをお買い求めください。",
+          "en": "Please buy the ticket.",
+          "note": "お買い求めください is a polite way to request someone to buy something."
+        },
+        {
+          "speaker": "learner",
+          "jp": "きっぷをください。",
+          "reading": "きっぷをください。",
+          "en": "Please give me the ticket.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、きっぷをこちらにどうぞ。",
+          "reading": "はい、きっぷをこちらにどうぞ。",
+          "en": "Yes, here is your ticket.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。",
+          "reading": "ありがとうございます。",
+          "en": "Thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "でんしは、じゅういちひつじょうです。",
+          "reading": "でんしは、じゅういちひつじょうです。",
+          "en": "The departure time is at platform 11.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "わかりました。ありがとうございます。",
+          "en": "I understand. Thank you.",
           "note": null
         }
-      ]
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:52:17Z",
+      "source": "ollama"
     },
     {
       "id": "restaurant_n5_v1",
       "scenarioId": "restaurant",
       "jlpt": "N5",
       "variationIndex": 1,
-      "title": "Ordering at a Neighborhood Ramen Shop",
-      "titleJp": "ラーメン屋で注文する",
-      "summary": "A traveler asks for a recommendation, orders ramen and tea, and asks for the check.",
-      "model": "starter-seed",
-      "reviewModel": null,
-      "generatedAt": "2026-12-10T04:00:00Z",
-      "source": "seed",
+      "title": "Ramen Shop Dialogue",
+      "titleJp": "ラーメン屋の会話",
+      "summary": "A traveler orders ramen and a drink, and asks to pay the bill at a cozy ramen shop.",
       "keyVocab": [
-        { "jp": "おすすめ", "reading": "おすすめ", "en": "recommendation" },
-        { "jp": "水", "reading": "みず", "en": "water" },
-        { "jp": "お会計", "reading": "おかいけい", "en": "check / bill" },
-        { "jp": "ごちそうさまでした", "reading": "ごちそうさまでした", "en": "thank you for the meal" }
+        {
+          "jp": "ラーメン",
+          "reading": "らーめん",
+          "en": "ramen"
+        },
+        {
+          "jp": "お水",
+          "reading": "おみず",
+          "en": "water"
+        },
+        {
+          "jp": "お願いします",
+          "reading": "おねがいします",
+          "en": "please"
+        },
+        {
+          "jp": "お会計",
+          "reading": "おかいけい",
+          "en": "bill"
+        }
       ],
       "turns": [
         {
           "speaker": "partner",
-          "jp": "いらっしゃいませ！何名様ですか。",
-          "reading": "いらっしゃいませ！なんめいさまですか。",
-          "en": "Welcome! How many people?",
-          "note": "何名様 (なんめいさま) is the polite way staff ask party size."
+          "jp": "いらっしゃいませ。",
+          "reading": "いらせます。",
+          "en": "Welcome.",
+          "note": "This is the standard greeting used in shops in Japan."
         },
         {
           "speaker": "learner",
-          "jp": "一人です。おすすめは何ですか。",
-          "reading": "ひとりです。おすすめはなんですか。",
-          "en": "One person. What do you recommend?",
+          "jp": "ラーメンをください。",
+          "reading": "らーめんをください。",
+          "en": "Please give me ramen.",
           "note": null
         },
         {
           "speaker": "partner",
-          "jp": "しょうゆラーメンがおいしいですよ。",
-          "reading": "しょうゆらーめんがおいしいですよ。",
-          "en": "Our soy sauce ramen is delicious.",
+          "jp": "お水もどうですか？",
+          "reading": "おみずもどうですか？",
+          "en": "Would you like some water as well?",
           "note": null
         },
         {
           "speaker": "learner",
-          "jp": "じゃあ、しょうゆラーメンとお水をください。",
-          "reading": "じゃあ、しょうゆらーめんとおみずをください。",
-          "en": "Then soy sauce ramen and water, please.",
-          "note": "Adding お before 水 (おみず) sounds polite in restaurants."
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
         },
         {
           "speaker": "partner",
-          "jp": "はい、少々お待ちください。",
-          "reading": "はい、しょうしょうおまちください。",
+          "jp": "お待ちください。",
+          "reading": "おまちください。",
+          "en": "Please wait a moment.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ラーメンとお水、ありがとうございます。",
+          "reading": "らーめんとおみず、ありがとうございます。",
+          "en": "Thank you for the ramen and water.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お会計をお願いします。",
+          "reading": "おかいけいをおねがいします。",
+          "en": "Please settle the bill.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、ありがとうございます。",
+          "reading": "はい、ありがとうございます。",
+          "en": "Yes, thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:53:43Z",
+      "source": "ollama"
+    },
+    {
+      "id": "train-ticket_n5_v2",
+      "scenarioId": "train-ticket",
+      "jlpt": "N5",
+      "variationIndex": 2,
+      "title": "Train Ticket Counter Dialogue - Variation #2",
+      "titleJp": "駅の窓口での会話 - バージョン2",
+      "summary": "A traveler buys a train ticket to Kyoto and encounters a minor complication regarding the availability of a specific seat type.",
+      "keyVocab": [
+        {
+          "jp": "ご希望の席は",
+          "reading": "ごきぼうのせきは",
+          "en": "Your preferred seat is"
+        },
+        {
+          "jp": "残念ながら",
+          "reading": "ざんねんながら",
+          "en": "Unfortunately"
+        },
+        {
+          "jp": "指定席",
+          "reading": "しちょうせき",
+          "en": "Reserved seat"
+        },
+        {
+          "jp": "自由席",
+          "reading": "じゆうせき",
+          "en": "Non-reserved seat"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは。お手伝いできますか？",
+          "reading": "こんにちは。おてつだいできますか？",
+          "en": "Hello. Can I help you?",
+          "note": "This is a standard greeting in a service setting."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、京都行きの切符を買いたいです。",
+          "reading": "はい、きょうとゆきのきっぷをかいたいです。",
+          "en": "Yes, I want to buy a ticket to Kyoto.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "京都行きですね。ご希望の席は指定席ですか？",
+          "reading": "きょうとゆきですね。ごきぼうのせきはしちょうせきですか？",
+          "en": "To Kyoto, right? Do you want a reserved seat?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、指定席でお願いします。",
+          "reading": "はい、しちょうせきでおねがいします。",
+          "en": "Yes, please give me a reserved seat.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "残念ながら、指定席はもうありません。",
+          "reading": "ざんねんながら、しちょうせきはもうありません。",
+          "en": "Unfortunately, there are no reserved seats left.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "それでは、自由席でお願いできますか？",
+          "reading": "それでは、じゆうせきでおねがいできますか？",
+          "en": "In that case, may I have a non-reserved seat?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、大丈夫です。自由席をお買い求めください。",
+          "reading": "はい、だいじょうぶです。じゆうせきをおかいもくください。",
+          "en": "Yes, that's fine. Please purchase a non-reserved seat ticket.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。では、切符をください。",
+          "reading": "ありがとうございます。では、きっぷをください。",
+          "en": "Thank you. Then, please give me the ticket.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:52:30Z",
+      "source": "ollama"
+    },
+    {
+      "id": "train-ticket_n4_v1",
+      "scenarioId": "train-ticket",
+      "jlpt": "N4",
+      "variationIndex": 1,
+      "title": "Train Ticket Counter Dialogue",
+      "titleJp": "切符売り場の会話",
+      "summary": "A traveler asks for a train ticket to Kyoto and confirms the platform and departure time at Tokyo Station.",
+      "keyVocab": [
+        {
+          "jp": "京都",
+          "reading": "きょうと",
+          "en": "Kyoto"
+        },
+        {
+          "jp": "切符",
+          "reading": "きっぷ",
+          "en": "ticket"
+        },
+        {
+          "jp": "ホーム",
+          "reading": "ほーむ",
+          "en": "platform"
+        },
+        {
+          "jp": "出発",
+          "reading": "しゅっぱつ",
+          "en": "departure"
+        },
+        {
+          "jp": "お手伝い",
+          "reading": "おてつだい",
+          "en": "help"
+        },
+        {
+          "jp": "確認",
+          "reading": "かくにん",
+          "en": "confirmation"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは。お手伝いできますか？",
+          "reading": "こんにちは。おてつだいできますか？",
+          "en": "Hello. Can I help you?",
+          "note": "This is a standard greeting in service contexts."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、京都へ行く切符を買いたいです。",
+          "reading": "はい、きょうとへいくきっぷをかいたいです。",
+          "en": "Yes, I want to buy a ticket to Kyoto.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "わかりました。京都行きの電車は、どの時間帯に乗車されますか？",
+          "reading": "わかりました。きょうとゆきのでんしゃは、どのじかんたいにのしゃされますか？",
+          "en": "Understood. What time would you like to take the train to Kyoto?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "午前10時頃の電車でお願いします。",
+          "reading": "ごぜんじゅうじごろのでんしゃでおねがいします。",
+          "en": "Please, around 10 a.m. train.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "わかりました。午前10時頃の京都行きの電車は、ホーム17番から出発します。",
+          "reading": "わかりました。ごぜんじゅうじごろのきょうとゆきのでんしゃは、ほーむ17ばんからしゅっぱつします。",
+          "en": "Understood. The train to Kyoto around 10 a.m. departs from platform 17.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。確認しておきます。",
+          "reading": "ありがとうございます。かくにんしておきます。",
+          "en": "Thank you. I will confirm it.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "どういたしまして。お手伝いできてよかったです。",
+          "reading": "どういたしまして。おてつだいできてよかったです。",
+          "en": "You're welcome. I'm glad I could help.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "それでは、よろしくお願いします。",
+          "reading": "それでは、よろしくおねがいします。",
+          "en": "Then, I'll be counting on you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:52:45Z",
+      "source": "ollama"
+    },
+    {
+      "id": "train-ticket_n4_v2",
+      "scenarioId": "train-ticket",
+      "jlpt": "N4",
+      "variationIndex": 2,
+      "title": "Train Ticket Counter Dialogue (Variation #2)",
+      "titleJp": "駅の窓口での会話（変種#2）",
+      "summary": "A traveler buys a train ticket to Kyoto but encounters a minor complication, such as the last ticket being sold out, and asks for an alternative option.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "すみません",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "京都へ",
+          "reading": "きょうとへ",
+          "en": "To Kyoto"
+        },
+        {
+          "jp": "売り切れました",
+          "reading": "うりきれました",
+          "en": "Sold out"
+        },
+        {
+          "jp": "おすすめの列車",
+          "reading": "おすすめのれっしゃ",
+          "en": "Recommended train"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "すみません。お手伝いできますか？",
+          "reading": "すみません。おてつだいできますか？",
+          "en": "Excuse me. Can I help you?",
+          "note": "「すみません」is a common way to get someone's attention politely."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、京都へ向かう切符を買いたいです。",
+          "reading": "はい、きょうとへむかうきっぷをかいたいです。",
+          "en": "Yes, I want to buy a ticket to Kyoto.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "京都へお越しいただきたいですね。今、お手配できますか？",
+          "reading": "きょうとへおこしいただきたいですね。いま、おてあわせできますか？",
+          "en": "You want to go to Kyoto, right? Can I arrange it now?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "申し訳ありません。今、京都行きの切符が売り切れてしまいました。",
+          "reading": "もうしわけありません。いま、きょうと行きのきっぷがうりきれてしまいました。",
+          "en": "I'm sorry, but the tickets to Kyoto are sold out now.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "そうなんですか？他の列車はありますか？",
+          "reading": "そうなんですか？ほかのれっしゃはありますか？",
+          "en": "Is that true? Are there other trains available?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、少し遅く出発する列車がございます。おすすめします。",
+          "reading": "はい、すこしおそくでんしゅつするれっしゃがございます。おすすめします。",
+          "en": "Yes, there is a train that departs a bit later. I recommend it.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。その列車の切符をください。",
+          "reading": "わかりました。そのれっしゃのきっぷをください。",
+          "en": "I see. Please give me the ticket for that train.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:52:59Z",
+      "source": "ollama"
+    },
+    {
+      "id": "train-ticket_n3_v1",
+      "scenarioId": "train-ticket",
+      "jlpt": "N3",
+      "variationIndex": 1,
+      "title": "Train Ticket Counter at Tokyo Station",
+      "titleJp": "東京駅の切符売り場",
+      "summary": "A traveler asks for a train ticket to Kyoto and confirms the platform and departure time at Tokyo Station.",
+      "keyVocab": [
+        {
+          "jp": "京都へ",
+          "reading": "きょうとへ",
+          "en": "To Kyoto"
+        },
+        {
+          "jp": "特急",
+          "reading": "とっきゅう",
+          "en": "Limited express train"
+        },
+        {
+          "jp": "どのホームから出発しますか",
+          "reading": "どのホームからでっぱつしますか",
+          "en": "Which platform does the train depart from?"
+        },
+        {
+          "jp": "お手数ですが",
+          "reading": "おてずうですが",
+          "en": "I'm sorry for the trouble"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは。お手数ですが、京都へ向かう切符を購入したいです。",
+          "reading": "こんにちは。おてずうですが、きょうとへむかうきっぷをこうにゅうしたいです。",
+          "en": "Hello. I'm sorry for the trouble, but I would like to buy a ticket to Kyoto.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お手数をおかけしますが、ご希望の時間と列車の種類をお知らせいただけますか。",
+          "reading": "はい、おてずうをおかけしますが、ごきぼうのじかんとれっしゃのしゅるいをおしらせいただけますか。",
+          "en": "Yes, I'm sorry for the inconvenience, but could you please tell me your preferred time and type of train?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、午前10時頃の特急をご利用予定です。",
+          "reading": "はい、ごぜん10じごろのとっきゅうをごりようよていです。",
+          "en": "Yes, I plan to take a limited express train around 10 a.m.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "了解しました。特急の京都行きは、10時ちょうどに東京駅を出発します。",
+          "reading": "りょうかいしました。とっきゅうのきょうとゆきは、10じちょうどにとうきょうえきをでっぱつします。",
+          "en": "Understood. The limited express train to Kyoto departs Tokyo Station exactly at 10 a.m.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "どのホームから出発しますか。",
+          "reading": "どのホームからでっぱつしますか。",
+          "en": "Which platform does the train depart from?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "10番ホームから出発しますか。",
+          "reading": "10ばんホームからでっぱつしますか。",
+          "en": "Does it depart from platform 10?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、10番ホームから出発します。お手数ですが、切符を購入してください。",
+          "reading": "はい、10ばんホームからでっぱつします。おてずうですが、きっぷをこうにゅうしてください。",
+          "en": "Yes, it departs from platform 10. I'm sorry for the trouble, but please purchase your ticket.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。切符を購入いたします。",
+          "reading": "ありがとうございます。きっぷをこうにゅういたします。",
+          "en": "Thank you. I will purchase the ticket.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:53:15Z",
+      "source": "ollama"
+    },
+    {
+      "id": "train-ticket_n3_v2",
+      "scenarioId": "train-ticket",
+      "jlpt": "N3",
+      "variationIndex": 2,
+      "title": "Train Ticket Counter Dialogue (Variation #2)",
+      "titleJp": "駅の窓口での会話（変種#2）",
+      "summary": "A traveler asks for a train ticket to Kyoto but finds that the last available ticket is sold out. The clerk offers an alternative option and helps the traveler choose.",
+      "keyVocab": [
+        {
+          "jp": "Sold out",
+          "reading": "sold out",
+          "en": "Sold out"
+        },
+        {
+          "jp": "おすすめします",
+          "reading": "osusume shimasu",
+          "en": "I recommend"
+        },
+        {
+          "jp": "別の列車",
+          "reading": "betsu no ressha",
+          "en": "Another train"
+        },
+        {
+          "jp": "確認してください",
+          "reading": "kakunin shite kudasai",
+          "en": "Please confirm"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "おはようございます。お手伝いできれば幸いです。",
+          "reading": "ohayō gozaimasu. ote-dai mi de kureba kōi desu.",
+          "en": "Good morning. It would be my pleasure to assist you.",
+          "note": "Polite greeting commonly used in service contexts."
+        },
+        {
+          "speaker": "learner",
+          "jp": "京都へ行く切符を買いたいのですが、よろしいでしょうか？",
+          "reading": "Kyōto e iku kippu o kaitai no ga, yoroshii deshou ka?",
+          "en": "I would like to buy a ticket to Kyoto. Is that okay?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。ただ、今お手元に余裕があるお席は残りわずかです。",
+          "reading": "mochā no de wa, ima ote-mata ni yūyō ga aru osaki wa nokori wazuka desu.",
+          "en": "Of course. However, there are only a few seats left available now.",
+          "note": "Used to inform the customer of limited availability."
+        },
+        {
+          "speaker": "learner",
+          "jp": "残りわずかですか？それでは、もう少し時間をいただけますか？",
+          "reading": "nokori wazuka desu ka? sore de wa, mō chotto jikan o itadakemasu ka?",
+          "en": "Only a few left? In that case, may I have a little more time?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "申し訳ありませんが、今現在はすべての席が埋まっております。",
+          "reading": "mōshiwake arimasen ga, ima genzai wa subete no osaki ga umatte orimasu.",
+          "en": "I'm sorry, but all the seats are currently occupied.",
+          "note": "Used to inform the customer that there are no available seats."
+        },
+        {
+          "speaker": "learner",
+          "jp": "その場合は、別の列車をご利用いただけますか？",
+          "reading": "sono kara wa, betsu no ressha o go-rui yō itadakemasu ka?",
+          "en": "In that case, may I use another train?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、お手伝いいたします。おすすめは、15時30分発の列車です。",
+          "reading": "hai, ote-dai mi itadakimasu. osusume wa, 15 ji 30 fun hassha no ressha desu.",
+          "en": "Yes, I can assist you. I recommend the train departing at 15:30.",
+          "note": "Used to recommend an alternative option."
+        },
+        {
+          "speaker": "learner",
+          "jp": "15時30分発の列車なら、よろしくお願いいたします。",
+          "reading": "15 ji 30 fun hassha no ressha nara, yoroshiku onegaishimasu.",
+          "en": "If it's the 15:30 train, I would appreciate it.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:53:33Z",
+      "source": "ollama"
+    },
+    {
+      "id": "restaurant_n5_v2",
+      "scenarioId": "restaurant",
+      "jlpt": "N5",
+      "variationIndex": 2,
+      "title": "Ramen Shop Dialogue with Minor Complication",
+      "titleJp": "ラーメン店の会話（小さな問題あり）",
+      "summary": "A traveler orders ramen and a drink, but there is a small complication with the drink. The staff helps clarify and offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "ラーメン",
+          "reading": "らーめん",
+          "en": "ramen"
+        },
+        {
+          "jp": "お水",
+          "reading": "おみず",
+          "en": "water"
+        },
+        {
+          "jp": "ありません",
+          "reading": "ありません",
+          "en": "is not available"
+        },
+        {
+          "jp": "おすすめ",
+          "reading": "おすすめ",
+          "en": "recommendation"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ！",
+          "reading": "いらせますます！",
+          "en": "Welcome!",
+          "note": "This is a common greeting in Japanese shops."
+        },
+        {
+          "speaker": "learner",
+          "jp": "ラーメンをください。",
+          "reading": "らーめんをください。",
+          "en": "Please give me ramen.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、ラーメンは大丈夫です。お水はありますか？",
+          "reading": "はい、らーめんはだいじょうぶです。おみずはありますか？",
+          "en": "Yes, ramen is available. Would you like water?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お水をください。",
+          "reading": "はい、おみずをください。",
+          "en": "Yes, please give me water.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "すみません、お水はもうありません。",
+          "reading": "すみません、おみずはもうありません。",
+          "en": "Sorry, water is not available anymore.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "それなら、お茶をください。",
+          "reading": "それなら、おちゃをください。",
+          "en": "In that case, please give me tea.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、お茶をお持ちします。おすすめのラーメンはありますか？",
+          "reading": "はい、おちゃをお持ちします。おすすめのらーめんはありますか？",
+          "en": "Yes, I'll bring you tea. Would you like a recommended ramen?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:53:55Z",
+      "source": "ollama"
+    },
+    {
+      "id": "restaurant_n4_v1",
+      "scenarioId": "restaurant",
+      "jlpt": "N4",
+      "variationIndex": 1,
+      "title": "Ramen Shop Dialogue",
+      "titleJp": "ラーメン屋の会話",
+      "summary": "A traveler orders ramen and a drink, and asks to pay the bill at a busy neighborhood ramen shop.",
+      "keyVocab": [
+        {
+          "jp": "ラーメン",
+          "reading": "らーめん",
+          "en": "ramen"
+        },
+        {
+          "jp": "お水",
+          "reading": "おみず",
+          "en": "water"
+        },
+        {
+          "jp": "お願いします",
+          "reading": "おねがいします",
+          "en": "please"
+        },
+        {
+          "jp": "支払い",
+          "reading": "しはらい",
+          "en": "payment"
+        },
+        {
+          "jp": "いただきます",
+          "reading": "いだきます",
+          "en": "I will have it"
+        },
+        {
+          "jp": "お会計",
+          "reading": "おかいけい",
+          "en": "bill"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ！",
+          "reading": "いらっしゃいませ！",
+          "en": "Welcome!",
+          "note": "This is a standard greeting in Japanese shops."
+        },
+        {
+          "speaker": "learner",
+          "jp": "ラーメンをいただきます。",
+          "reading": "らーめんをいだきます。",
+          "en": "I will have ramen.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お水もお飲みになりますか？",
+          "reading": "おみずもおのみになりますか？",
+          "en": "Would you like some water as well?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "わかりました。すぐお持ちします。",
+          "reading": "わかりました。すぐおもちします。",
+          "en": "Understood. I'll bring it right away.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ごちそうさまでした。",
+          "reading": "ごちそうさまでした。",
+          "en": "Thank you for the meal.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お会計をお願いします。",
+          "reading": "おかいけいをおねがいします。",
+          "en": "Please, the bill.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、よろしくお願いします。",
+          "reading": "はい、よろしくおねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:54:07Z",
+      "source": "ollama"
+    },
+    {
+      "id": "restaurant_n4_v2",
+      "scenarioId": "restaurant",
+      "jlpt": "N4",
+      "variationIndex": 2,
+      "title": "Ramen Shop Dialogue with Minor Complication",
+      "titleJp": "ラーメン屋の会話（小さな問題あり）",
+      "summary": "A traveler orders ramen and a drink, but there is a minor complication with the drink being out of stock. The staff recommends an alternative and helps with the payment.",
+      "keyVocab": [
+        {
+          "jp": "ラーメン",
+          "reading": "らーめん",
+          "en": "ramen"
+        },
+        {
+          "jp": "お水",
+          "reading": "おみず",
+          "en": "water"
+        },
+        {
+          "jp": "おすすめ",
+          "reading": "おすすめ",
+          "en": "recommendation"
+        },
+        {
+          "jp": "売り切れ",
+          "reading": "うりきれ",
+          "en": "sold out"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ！",
+          "reading": "いらせますます！",
+          "en": "Welcome!",
+          "note": "This is a common greeting in Japanese shops."
+        },
+        {
+          "speaker": "learner",
+          "jp": "ラーメンを注文したいです。",
+          "reading": "らーめんをちゅうもんしたいです。",
+          "en": "I would like to order ramen.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、何種類のラーメンをお選びになりますか？",
+          "reading": "はい、なんしゅるいのらーめんをおえらびになりますか？",
+          "en": "Yes, which type of ramen would you like?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "豚骨ラーメンでお願いします。",
+          "reading": "とんこつらーめんでおねがいします。",
+          "en": "Please give me tonkotsu ramen.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、お水をお持ちしますか？",
+          "reading": "はい、おみずをおもちしますか？",
+          "en": "Would you like some water with that?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お水が売り切れてしまいました。ごめんなさい。",
+          "reading": "おみずがうりきれてしまいました。ごめんなさい。",
+          "en": "We are out of water. Sorry.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "じゃあ、おすすめの飲み物はありますか？",
+          "reading": "じゃあ、おすすめののみものはありますか？",
+          "en": "Then, do you have any recommended drinks?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、梅ジュースがおすすめです。どうぞ。",
+          "reading": "はい、うめじゅーすがおすすめです。どうぞ。",
+          "en": "Yes, umeboshi juice is recommended. Please have some.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。支払いは現金でお願いできますか？",
+          "reading": "ありがとうございます。しはらいはげんきんでおねがいできますか？",
+          "en": "Thank you. Can I pay in cash?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、もちろんです。",
+          "reading": "はい、もちろんです。",
+          "en": "Yes, of course.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。お会計をお願いします。",
+          "reading": "ありがとうございます。おかいきつをおねがいします。",
+          "en": "Thank you. Please bring the bill.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、お待ちください。",
+          "reading": "はい、おまちください。",
           "en": "Yes, please wait a moment.",
           "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:54:24Z",
+      "source": "ollama"
+    },
+    {
+      "id": "restaurant_n3_v1",
+      "scenarioId": "restaurant",
+      "jlpt": "N3",
+      "variationIndex": 1,
+      "title": "Ramen Shop Dialogue",
+      "titleJp": "ラーメン屋の会話",
+      "summary": "A traveler orders ramen and a drink, and asks to pay the bill at a cozy ramen shop.",
+      "keyVocab": [
+        {
+          "jp": "いらっしゃいませ",
+          "reading": "irasshaimase",
+          "en": "Welcome"
+        },
+        {
+          "jp": "おすすめはですか？",
+          "reading": "osusume wa desu ka?",
+          "en": "What do you recommend?"
+        },
+        {
+          "jp": "ラーメンとお茶をください",
+          "reading": "raamen to ocha o kudasai",
+          "en": "Please give me ramen and tea"
+        },
+        {
+          "jp": "お会計をお願いします",
+          "reading": "okaikai o onegaishimasu",
+          "en": "Please bring the bill"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ！",
+          "reading": "irasshaimase!",
+          "en": "Welcome!",
+          "note": "This is the standard greeting in a restaurant."
         },
         {
           "speaker": "learner",
-          "jp": "ごちそうさまでした。お会計をお願いします。",
-          "reading": "ごちそうさまでした。おかいけいをおねがいします。",
-          "en": "Thank you for the meal. The check, please.",
-          "note": "Always handy when leaving a casual restaurant."
+          "jp": "ラーメンを注文したいのですが、おすすめはありますか？",
+          "reading": "raamen o chumon shitai no ga, osusume wa arimasu ka?",
+          "en": "I would like to order ramen, but do you have any recommendations?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、おすすめは豚骨ラーメンです。ぜひお試しください！",
+          "reading": "hai, osusume wa tonkotsu raamen desu. zehi otsukuri kudasai!",
+          "en": "Yes, the recommended one is tonkotsu ramen. Please try it!",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "豚骨ラーメンとお茶をください。",
+          "reading": "tonkotsu raamen to ocha o kudasai.",
+          "en": "Please give me tonkotsu ramen and tea.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、すぐお持ちします。",
+          "reading": "hai, sugu omochi shimasu.",
+          "en": "Yes, I'll bring it right away.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ごちそうさまでした。",
+          "reading": "gochisousama deshita.",
+          "en": "Thank you for the meal.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お会計をお願いします。",
+          "reading": "okaikai o onegaishimasu.",
+          "en": "Please bring the bill.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お会計をお願いします。",
+          "reading": "hai, okaikai o onegaishimasu.",
+          "en": "Yes, please bring the bill.",
+          "note": null
         }
-      ]
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:54:37Z",
+      "source": "ollama"
+    },
+    {
+      "id": "restaurant_n3_v2",
+      "scenarioId": "restaurant",
+      "jlpt": "N3",
+      "variationIndex": 2,
+      "title": "Ramen Shop Dialogue with Minor Complication",
+      "titleJp": "ラーメン屋の会話（小さな問題あり）",
+      "summary": "A traveler orders ramen and a drink, but there is a minor complication with the drink. The staff helps clarify and offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "おすすめ",
+          "reading": "おすすめ",
+          "en": "recommended"
+        },
+        {
+          "jp": "残念",
+          "reading": "ざんねん",
+          "en": "a pity"
+        },
+        {
+          "jp": "ご迷惑",
+          "reading": "ごめいわく",
+          "en": "inconvenience"
+        },
+        {
+          "jp": "ご希望",
+          "reading": "ごきぼう",
+          "en": "your request"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。お席はいかがでしょうか？",
+          "reading": "irasshaimase. oseki wa ikaga deshou ka?",
+          "en": "Welcome. How would you like to sit?",
+          "note": "This is a common greeting in restaurants. 'いらっしゃいませ' is a polite welcome."
+        },
+        {
+          "speaker": "learner",
+          "jp": "カウンターでお願いします。",
+          "reading": "kountera de onegaishimasu.",
+          "en": "I would like to sit at the counter.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "わかりました。まずは何をご注文になりますか？",
+          "reading": "wakarimashita. mazu wa nanigo chuumon ni narimasu ka?",
+          "en": "Understood. What would you like to order first?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ラーメンと、お茶をください。",
+          "reading": "raamen to, ocha o kudasai.",
+          "en": "Please give me ramen and tea.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "残念ですが、お茶は現在ありません。おすすめはコーヒーです。",
+          "reading": "zan'nen da kedo, ocha wa genzai nai masu. osusume wa ko-hi desu.",
+          "en": "We are sorry, but we currently don't have tea. We recommend coffee instead.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "コーヒーでお願いします。",
+          "reading": "ko-hi de onegaishimasu.",
+          "en": "I'll have coffee, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ご希望に沿って、コーヒーをお持ちします。",
+          "reading": "gokibou ni sugu, ko-hi o omochi shimasu.",
+          "en": "We will bring you coffee as per your request.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。お会計をお願いします。",
+          "reading": "arigatou gozaimasu. o-kaikei o onegaishimasu.",
+          "en": "Thank you. Please bring the bill.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:54:50Z",
+      "source": "ollama"
+    },
+    {
+      "id": "hotel_n5_v1",
+      "scenarioId": "hotel",
+      "jlpt": "N5",
+      "variationIndex": 1,
+      "title": "Hotel Check-In Dialogue",
+      "titleJp": "ホテルチェックインの会話",
+      "summary": "A traveler checks in at a business hotel using a reservation. The interaction is smooth and follows standard procedures.",
+      "keyVocab": [
+        {
+          "jp": "予約番号",
+          "reading": "よやくばんごう",
+          "en": "Reservation number"
+        },
+        {
+          "jp": "チェックイン",
+          "reading": "チェックイン",
+          "en": "Check-in"
+        },
+        {
+          "jp": "お名前は？",
+          "reading": "おなまえは？",
+          "en": "What is your name?"
+        },
+        {
+          "jp": "部屋番号",
+          "reading": "へやばんごう",
+          "en": "Room number"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは、お世話になっております。チェックインでしょうか？",
+          "reading": "こんにちは、おせわになっております。チェックインでしょうか？",
+          "en": "Hello, this is the front desk. Are you checking in?",
+          "note": "The phrase 「お世話になっております」 is a polite way to greet someone and is commonly used in service industries."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、チェックインしたいです。予約番号は12345です。",
+          "reading": "はい、チェックインしたいです。よやくばんごうは12345です。",
+          "en": "Yes, I would like to check in. My reservation number is 12345.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お名前は？",
+          "reading": "おなまえは？",
+          "en": "What is your name?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "田中太郎です。",
+          "reading": "たなかたろうです。",
+          "en": "My name is Tanaka Taro.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ありがとうございます。お部屋は301号室です。",
+          "reading": "ありがとうございます。おへやは301ごしつです。",
+          "en": "Thank you. Your room is 301.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "わかりました。ありがとうございます。",
+          "en": "Understood. Thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "チェックインが完了しました。お部屋までお越しください。",
+          "reading": "チェックインがかんせいしました。おへやまでおこしください。",
+          "en": "Check-in is complete. Please go to your room.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、ありがとうございます。",
+          "reading": "はい、ありがとうございます。",
+          "en": "Yes, thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:55:03Z",
+      "source": "ollama"
+    },
+    {
+      "id": "hotel_n5_v2",
+      "scenarioId": "hotel",
+      "jlpt": "N5",
+      "variationIndex": 2,
+      "title": "Hotel Check-In (Variation #2)",
+      "titleJp": "チェックイン（バリエーション#2）",
+      "summary": "A traveler checks in at a business hotel and encounters a minor complication with the room type.",
+      "keyVocab": [
+        {
+          "jp": "予約番号",
+          "reading": "よやくばんごう",
+          "en": "Reservation number"
+        },
+        {
+          "jp": "お名前は",
+          "reading": "おなまえは",
+          "en": "What is your name?"
+        },
+        {
+          "jp": "お部屋は",
+          "reading": "おへやは",
+          "en": "Your room is"
+        },
+        {
+          "jp": "ご希望に沿えません",
+          "reading": "ごきぼうにあえません",
+          "en": "We cannot accommodate your request"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "おはようございます。ホテルのチェックインをお手伝いいたします。お名前と予約番号をお願いします。",
+          "reading": "おはようございます。ホテルのチェックインをおてつだいいたします。おなまえとよやくばんごうをおねがいします。",
+          "en": "Good morning. I will assist you with your check-in. Please tell me your name and reservation number.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、田中太郎です。予約番号は12345です。",
+          "reading": "はい、たなかたろうです。よやくばんごうは12345です。",
+          "en": "Yes, my name is Tanaka Taro. My reservation number is 12345.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お名前は田中太郎様、予約番号12345ですね。お部屋は、ご予約の通り、シングルルームをお用意しました。",
+          "reading": "おなまえはたなかたろうさま、よやくばんごう12345ですね。おへやは、ごよやくのとおり、しんぐるるーみをおようびしました。",
+          "en": "Your name is Mr. Tanaka Taro, and your reservation number is 12345. As per your reservation, we have prepared a single room for you.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。ただ、シングルルームではなく、ダブルルームをお願いできますか？",
+          "reading": "ありがとうございます。ただ、しんぐるるーみではなく、だぶるるーみをおねがいできますか？",
+          "en": "Thank you. However, may I request a double room instead?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "申し訳ありませんが、ご希望のダブルルームはもう満室です。シングルルームでよろしいでしょうか？",
+          "reading": "もうしわけありませんが、ごきぼうのだぶるるーみはもうまんしつです。しんぐるるーみでよろしいでしょうか？",
+          "en": "I'm sorry, but the double room you requested is already fully booked. Would you be okay with a single room instead?",
+          "note": "In Japan, it's common to apologize even for simple situations. The phrase 「ご希望に沿えません」 is used when a request cannot be fulfilled."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、シングルルームで構いません。ありがとうございます。",
+          "reading": "はい、しんぐるるーみでかまいません。ありがとうございます。",
+          "en": "Yes, a single room is fine. Thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "了解しました。お部屋は301号室です。チェックインありがとうございます。",
+          "reading": "りょうかいしました。おへやは301ごしつです。チェックインありがとうございます。",
+          "en": "Understood. Your room is 301. Thank you for checking in.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。お手数をおかけしました。",
+          "reading": "ありがとうございます。おてすずをおかけしました。",
+          "en": "Thank you. I'm sorry for the trouble.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:55:21Z",
+      "source": "ollama"
+    },
+    {
+      "id": "hotel_n4_v1",
+      "scenarioId": "hotel",
+      "jlpt": "N4",
+      "variationIndex": 1,
+      "title": "Hotel Check-In",
+      "titleJp": "チェックイン",
+      "summary": "A traveler checks in at a business hotel using their reservation and confirms a hotel detail.",
+      "keyVocab": [
+        {
+          "jp": "予約番号",
+          "reading": "よやくばんごう",
+          "en": "Reservation number"
+        },
+        {
+          "jp": "チェックイン",
+          "reading": "チェックイン",
+          "en": "Check-in"
+        },
+        {
+          "jp": "部屋番号",
+          "reading": "へやばんごう",
+          "en": "Room number"
+        },
+        {
+          "jp": "確認していただけますか",
+          "reading": "かくにんしていただけますか",
+          "en": "Can you confirm it?"
+        },
+        {
+          "jp": "ご案内いたします",
+          "reading": "ごあんないいたします",
+          "en": "I will show you the way"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは、お手伝いできますか？",
+          "reading": "こんにちは、おてつだいできますか？",
+          "en": "Hello, can I help you?",
+          "note": "This is a standard greeting in service contexts."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、チェックインしたいのですが。",
+          "reading": "はい、チェックインしたいのですが。",
+          "en": "Yes, I would like to check in.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ご予約番号をお願いします。",
+          "reading": "ごよやくばんごうをお願いします。",
+          "en": "Please give me your reservation number.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "予約番号は 12345678 です。",
+          "reading": "よやくばんごうは 12345678 です。",
+          "en": "The reservation number is 12345678.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お待ちください。確認いたします。",
+          "reading": "おまちください。かくにんいたします。",
+          "en": "Please wait. I will confirm it.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "部屋番号は 201 になりますか？",
+          "reading": "へやばんごうは 201 になりますか？",
+          "en": "Is the room number 201?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、その通りです。ご案内いたします。",
+          "reading": "はい、そのとおりです。ごあんないいたします。",
+          "en": "Yes, that's correct. I will show you the way.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。",
+          "reading": "ありがとうございます。",
+          "en": "Thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:55:34Z",
+      "source": "ollama"
+    },
+    {
+      "id": "hotel_n4_v2",
+      "scenarioId": "hotel",
+      "jlpt": "N4",
+      "variationIndex": 2,
+      "title": "Hotel Check-In (Variation #2)",
+      "titleJp": "チェックイン（バリエーション#2）",
+      "summary": "A traveler checks in at a business hotel and encounters a minor complication regarding their room type.",
+      "keyVocab": [
+        {
+          "jp": "予約番号",
+          "reading": "よやくばんごう",
+          "en": "Reservation number"
+        },
+        {
+          "jp": "部屋タイプ",
+          "reading": "へやたいぷ",
+          "en": "Room type"
+        },
+        {
+          "jp": "ご希望に沿えません",
+          "reading": "ごきぼうにあえません",
+          "en": "We cannot accommodate your request"
+        },
+        {
+          "jp": "お手数ですが",
+          "reading": "おてすうですが",
+          "en": "I'm sorry for the inconvenience"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは、お手数ですが、チェックインをお願いします。",
+          "reading": "こんにちは、おてすうですが、チェックインをおねがいします。",
+          "en": "Hello, I'm sorry for the inconvenience, but could you please check in?",
+          "note": "「お手数ですが」is a polite way to ask for something that may be a bit of a bother."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、よろしくお願いします。予約番号は12345です。",
+          "reading": "はい、よろしくおねがいします。よやくばんごうは12345です。",
+          "en": "Yes, please. My reservation number is 12345.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お待ちください。システムを確認いたします。",
+          "reading": "おまちください。システムをかくにんいたします。",
+          "en": "Please wait a moment while I check the system.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、よろしくお願いします。",
+          "reading": "はい、よろしくおねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ご予約ありがとうございます。ただいま、ご希望の部屋タイプが空いていません。",
+          "reading": "ごよやくありがとうございます。ただいま、ごきぼうのへやたいぷがあいていません。",
+          "en": "Thank you for your reservation. However, the room type you requested is currently unavailable.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "お手数ですが、他の部屋タイプはありますか？",
+          "reading": "おてすうですが、ほかのへやたいぷはありますか？",
+          "en": "I'm sorry for the inconvenience, but is there another room type available?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、シングルルームはまだ空いております。",
+          "reading": "はい、しんぐるるーみはまだあいております。",
+          "en": "Yes, a single room is still available.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "では、シングルルームに変更していただけますか？",
+          "reading": "では、しんぐるるーみにへんこうしていただけますか？",
+          "en": "Then, could you change it to a single room?",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:55:48Z",
+      "source": "ollama"
+    },
+    {
+      "id": "hotel_n3_v1",
+      "scenarioId": "hotel",
+      "jlpt": "N3",
+      "variationIndex": 1,
+      "title": "Hotel Check-In Dialogue",
+      "titleJp": "チェックインの会話",
+      "summary": "A standard check-in conversation at a business hotel, where the guest confirms their reservation and confirms a hotel detail.",
+      "keyVocab": [
+        {
+          "jp": "予約番号",
+          "reading": "よやくばんごう",
+          "en": "Reservation number"
+        },
+        {
+          "jp": "チェックイン",
+          "reading": "チェックイン",
+          "en": "Check-in"
+        },
+        {
+          "jp": "お名前は",
+          "reading": "おなまえは",
+          "en": "What is your name?"
+        },
+        {
+          "jp": "部屋の詳細",
+          "reading": "へやのし細かい",
+          "en": "Room details"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "おはようございます。ホテルのチェックインをお手伝いいたします。お名前は、どうぞ？",
+          "reading": "おはようございます。ホテルのチェックインをおてつだいいたします。おなまえは、どうぞ？",
+          "en": "Good morning. I will assist you with your check-in. Could you please tell me your name?",
+          "note": "Using お手伝いいたします is a polite way to offer assistance."
+        },
+        {
+          "speaker": "learner",
+          "jp": "田中太郎です。",
+          "reading": "たなかたろうです。",
+          "en": "My name is Tanaka Taro.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "よろしくお願いいたします。予約番号をお教えいただけますか？",
+          "reading": "よろしくおねがいいたします。よやくばんごうをおおしめいただけますか？",
+          "en": "Thank you. Could you please tell me your reservation number?",
+          "note": "Using お教えいただけますか is a polite way to ask for information."
+        },
+        {
+          "speaker": "learner",
+          "jp": "予約番号は123456です。",
+          "reading": "よやくばんごうは123456です。",
+          "en": "My reservation number is 123456.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ありがとうございます。お部屋の詳細を確認いたします。少々お待ちください。",
+          "reading": "ありがとうございます。おへやのし細かいをかくにんいたします。すこしもおまちください。",
+          "en": "Thank you. I will confirm the room details. Please wait a moment.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、よろしくお願いいたします。",
+          "reading": "はい、よろしくおねがいいたします。",
+          "en": "Yes, thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "確認が完了しました。お部屋は12階のスーペリアルームです。チェックインは15時から可能です。",
+          "reading": "かくにんがかんりょうしました。おへやは12かいのすぴえりあるーむです。チェックインは15じから可能です。",
+          "en": "The confirmation is complete. Your room is a Superior Room on the 12th floor. Check-in is possible from 3 PM.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。確認していただけましたか？",
+          "reading": "ありがとうございます。かくにんしていただけましたか？",
+          "en": "Thank you. Have you confirmed it?",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:56:04Z",
+      "source": "ollama"
+    },
+    {
+      "id": "hotel_n3_v2",
+      "scenarioId": "hotel",
+      "jlpt": "N3",
+      "variationIndex": 2,
+      "title": "Hotel Check-In with Minor Complication",
+      "titleJp": "チェックイン時の小さな問題",
+      "summary": "A traveler checks in at a business hotel, but there is a minor complication regarding the room type. The receptionist helps clarify and offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "予約番号",
+          "reading": "よやくばんごう",
+          "en": "reservation number"
+        },
+        {
+          "jp": "確認いたします",
+          "reading": "かくにんいたします",
+          "en": "I will confirm"
+        },
+        {
+          "jp": "ご希望の部屋タイプ",
+          "reading": "ごきぼうのぶやタイプ",
+          "en": "your requested room type"
+        },
+        {
+          "jp": "ご案内いたします",
+          "reading": "ごあんないいたします",
+          "en": "I will show you"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "おはようございます。チェックインでしょうか？",
+          "reading": "おはようございます。チェックインでしょうか？",
+          "en": "Good morning. Are you checking in?",
+          "note": "Greeting is polite and standard in hotels."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、チェックインをしたいです。予約番号は123456です。",
+          "reading": "はい、チェックインをしたいです。よやくばんごうは123456です。",
+          "en": "Yes, I would like to check in. My reservation number is 123456.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お待ちください。確認いたします。",
+          "reading": "おまちください。かくにんいたします。",
+          "en": "Please wait a moment. I will confirm.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ご希望の部屋タイプは、スーペリアルームでしょうか？",
+          "reading": "ごきぼうのぶやタイプは、すぴえりあるーむでしょうか？",
+          "en": "Is your requested room type the Superior Room?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "申し訳ありません、スーペリアルームは満室です。スタンダードルームに変更していただけますか？",
+          "reading": "もうしわけありません、すぴえりあるーむはまんしつです。すたんだーどあるーむにへんこうしていただけますか？",
+          "en": "I'm sorry, the Superior Room is fully booked. Would you like to change to a Standard Room instead?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、スタンダードルームでお願いします。",
+          "reading": "はい、すたんだーどあるーむでおねがいします。",
+          "en": "Yes, please change to the Standard Room.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ご案内いたします。お部屋は12階の201号室です。",
+          "reading": "ごあんないいたします。おぶやは12かいの201ごうしつです。",
+          "en": "I will show you to your room. Your room is 201 on the 12th floor.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。お手数をおかけしました。",
+          "reading": "ありがとうございます。おてすずをおかけしました。",
+          "en": "Thank you. I'm sorry for the trouble.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:56:19Z",
+      "source": "ollama"
+    },
+    {
+      "id": "konbini_n5_v1",
+      "scenarioId": "konbini",
+      "jlpt": "N5",
+      "variationIndex": 1,
+      "title": "Convenience Store Checkout Dialogue",
+      "titleJp": "コンビニレジでの会話",
+      "summary": "A traveler completes a checkout at a konbini, discussing warming food, a bag, and payment.",
+      "keyVocab": [
+        {
+          "jp": "はい、お願いします。",
+          "reading": "hai, onegaishimasu.",
+          "en": "Yes, please."
+        },
+        {
+          "jp": "温かいご飯がありますか？",
+          "reading": "atatakai gohan ga arimasu ka?",
+          "en": "Do you have warm food?"
+        },
+        {
+          "jp": "レジ袋は、無料です。",
+          "reading": "rezu fukuro wa, muryō desu.",
+          "en": "The shopping bag is free."
+        },
+        {
+          "jp": "お支払いは、現金でお願いします。",
+          "reading": "oshūhairesu wa, genkin de onegaishimasu.",
+          "en": "Please pay in cash."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは。お買いもの、お待ちですか？",
+          "reading": "konnichiwa. o kaimono, omachi desu ka?",
+          "en": "Hello. Are you ready to check out?",
+          "note": "「お待ちですか？」is a polite way to ask if someone is ready to proceed."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "hai, onegaishimasu.",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "温かいご飯がありますか？",
+          "reading": "atatakai gohan ga arimasu ka?",
+          "en": "Do you have warm food?",
+          "note": "「温かいご飯」means warm food, commonly found in konbini."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、あります。お好みでどうぞ。",
+          "reading": "hai, arimasu. o konomi de dōzo.",
+          "en": "Yes, we have it. Please choose your favorite.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "レジ袋は、無料です。",
+          "reading": "rezu fukuro wa, muryō desu.",
+          "en": "The shopping bag is free.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "wakarimashita. arigatō gozaimasu.",
+          "en": "I understand. Thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お支払いは、現金でお願いします。",
+          "reading": "oshūhairesu wa, genkin de onegaishimasu.",
+          "en": "Please pay in cash.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お待ちください。",
+          "reading": "hai, omachi kudasai.",
+          "en": "Yes, please wait.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:56:32Z",
+      "source": "ollama"
+    },
+    {
+      "id": "konbini_n5_v2",
+      "scenarioId": "konbini",
+      "jlpt": "N5",
+      "variationIndex": 2,
+      "title": "Convenience Store Checkout Dialogue (Variation #2)",
+      "titleJp": "コンビニチェックアウト会話（変種#2）",
+      "summary": "A traveler checks out items at a konbini, with a minor complication regarding a sold-out item and a payment method change.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "おつり",
+          "reading": "otsuri",
+          "en": "Change (money)"
+        },
+        {
+          "jp": "ありません",
+          "reading": "arimasen",
+          "en": "There is not"
+        },
+        {
+          "jp": "カードで支払っていただけますか",
+          "reading": "kādo de shiharai te itadakemasu ka",
+          "en": "Can you pay with a card?"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "すみません、お手伝いできますか？",
+          "reading": "sumimasen, ote托管i dekimasu ka?",
+          "en": "Excuse me, can I help you?",
+          "note": "「お手伝い」(ote托管i) is a polite way to say 'help.'"
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お会計をお願いします。",
+          "reading": "hai, owa kei o onegaishimasu.",
+          "en": "Yes, please do the checkout.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、こちらの商品は温かいですか？",
+          "reading": "hai, kochira no shouhin wa atatakai desu ka?",
+          "en": "Yes, is this item warm?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、温かいです。",
+          "reading": "hai, atatakai desu.",
+          "en": "Yes, it's warm.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "すみません、この商品はもうありません。",
+          "reading": "sumimasen, kono shouhin wa mō arimasen.",
+          "en": "Excuse me, this item is no longer available.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "あ、残念です。他の商品はありますか？",
+          "reading": "a, zannen desu. Hoka no shouhin wa arimasu ka?",
+          "en": "Oh, that's a pity. Do you have other items?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、こちらのカレーライスはまだあります。",
+          "reading": "hai, kochira no karee raisu wa mada arimasu.",
+          "en": "Yes, this curry rice is still available.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "カードで支払っていただけますか？",
+          "reading": "kādo de shiharai te itadakemasu ka?",
+          "en": "Can I pay with a card?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、もちろんです。おつりは必要ですか？",
+          "reading": "hai, mōchā no desu. Otsuri wa hitsuyō desu ka?",
+          "en": "Yes, of course. Do you need change?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "いいえ、ありがとうございます。",
+          "reading": "iie, arigatō gozaimasu.",
+          "en": "No, thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:56:47Z",
+      "source": "ollama"
+    },
+    {
+      "id": "konbini_n4_v1",
+      "scenarioId": "konbini",
+      "jlpt": "N4",
+      "variationIndex": 1,
+      "title": "Convenience Store Checkout Dialogue",
+      "titleJp": "コンビニのレジでの会話",
+      "summary": "A traveler completes a purchase at a konbini, asking about warming food, using a bag, and paying.",
+      "keyVocab": [
+        {
+          "jp": "温かい",
+          "reading": "あたたかい",
+          "en": "warm"
+        },
+        {
+          "jp": "袋",
+          "reading": "ふくろ",
+          "en": "bag"
+        },
+        {
+          "jp": "お支払い",
+          "reading": "おしはらい",
+          "en": "payment"
+        },
+        {
+          "jp": "レジ",
+          "reading": "れじ",
+          "en": "checkout"
+        },
+        {
+          "jp": "いただきます",
+          "reading": "いだきます",
+          "en": "Thank you for the purchase"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。",
+          "reading": "いらせんませ。",
+          "en": "Welcome.",
+          "note": "This is the standard greeting at a konbini."
+        },
+        {
+          "speaker": "learner",
+          "jp": "こんにちは。レジをお願いできますか？",
+          "reading": "こんにちは。れじをおねがいできますか？",
+          "en": "Hello. May I use the checkout?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、もちろんです。何をお買い求めになりますか？",
+          "reading": "はい、もちろんです。なにをおかいもくになりますか？",
+          "en": "Yes, of course. What would you like to purchase?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "温かいご飯がほしいです。ありますか？",
+          "reading": "あたたかいごはんがほしくてす。ありますか？",
+          "en": "I would like some warm food. Do you have any?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、あります。こちらをご覧ください。",
+          "reading": "はい、あります。こちらをごらんください。",
+          "en": "Yes, we do. Please take a look here.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "この袋、使ってもいいですか？",
+          "reading": "このふくろ、つかってもいいですか？",
+          "en": "May I use this bag?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。お支払いは現金で結構です。",
+          "reading": "もちろんです。おしはらいはげんきんでもかまいません。",
+          "en": "Of course. Cash is fine for payment.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。いただきます。",
+          "reading": "ありがとうございます。いだきます。",
+          "en": "Thank you. I'll take it.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:57:00Z",
+      "source": "ollama"
+    },
+    {
+      "id": "konbini_n4_v2",
+      "scenarioId": "konbini",
+      "jlpt": "N4",
+      "variationIndex": 2,
+      "title": "Convenience Store Checkout - Variation #2",
+      "titleJp": "コンビニのレジ - バリエーション#2",
+      "summary": "A traveler is checking out at a konbini and asks about warming food, a bag, and payment. A minor complication arises when the requested item is sold out, and the clerk offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "温かい",
+          "reading": "あたたかい",
+          "en": "warm"
+        },
+        {
+          "jp": "売れ切れ",
+          "reading": "うれきれ",
+          "en": "sold out"
+        },
+        {
+          "jp": "レジ",
+          "reading": "れじ",
+          "en": "checkout register"
+        },
+        {
+          "jp": "おすすめ",
+          "reading": "おすすめ",
+          "en": "recommendation"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは、お待ち合わせは大丈夫ですか？",
+          "reading": "こんにちは、おまちあわせはだいじょうぶですか？",
+          "en": "Hello, are you ready to check out?",
+          "note": "This is a common greeting at a konbini register."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "温かいご飯がお好きですか？",
+          "reading": "あたたかいごはんがおすきですか？",
+          "en": "Do you like warm food?",
+          "note": "This is a common way to ask about preferences at a konbini."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、温かいご飯が好きです。",
+          "reading": "はい、あたたかいごはんがすきです。",
+          "en": "Yes, I like warm food.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "すみません、この温かいご飯は売れ切れです。",
+          "reading": "すみません、このあたたかいごはんはうれきれです。",
+          "en": "Sorry, this warm food is sold out.",
+          "note": "This is a common way to inform a customer of a sold-out item."
+        },
+        {
+          "speaker": "learner",
+          "jp": "そうですか…。他のもの、おすすめありますか？",
+          "reading": "そうですか…。ほかのもの、おすすめありますか？",
+          "en": "Oh… Is there anything else you recommend?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、このカレーライスは人気があります。",
+          "reading": "はい、このかれーらいすはにんきがあります。",
+          "en": "Yes, this curry rice is popular.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。カレーライスをください。",
+          "reading": "ありがとうございます。かれーらいすをください。",
+          "en": "Thank you. Please give me the curry rice.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:57:13Z",
+      "source": "ollama"
+    },
+    {
+      "id": "konbini_n3_v1",
+      "scenarioId": "konbini",
+      "jlpt": "N3",
+      "variationIndex": 1,
+      "title": "Convenience Store Checkout Dialogue",
+      "titleJp": "コンビニのレジでの会話",
+      "summary": "A traveler completes a purchase at a konbini, discussing warming food, a bag, and payment.",
+      "keyVocab": [
+        {
+          "jp": "温めますか？",
+          "reading": "あたためますか？",
+          "en": "Would you like to heat it up?"
+        },
+        {
+          "jp": "レジ袋は、いただきますか？",
+          "reading": "れじぶくろは、いただきますか？",
+          "en": "Would you like a plastic bag?"
+        },
+        {
+          "jp": "お支払いは、現金でお願いします。",
+          "reading": "おしはらいは、げんきんでおねがいします。",
+          "en": "Please pay in cash."
+        },
+        {
+          "jp": "ありがとうございます。",
+          "reading": "ありがとうごさいます。",
+          "en": "Thank you."
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。",
+          "reading": "いらっしゃいませ。",
+          "en": "Welcome.",
+          "note": "This is the standard greeting at a konbini."
+        },
+        {
+          "speaker": "learner",
+          "jp": "こんにちは。レジをお願いします。",
+          "reading": "こんにちは。れじをおねがいします。",
+          "en": "Hello. May I have the checkout please?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、こちらです。温めますか？",
+          "reading": "はい、こっちです。あたためますか？",
+          "en": "Yes, this way. Would you like to heat it up?",
+          "note": "「温めますか？」is a common question when purchasing ready-to-eat food."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "はい、おねがいします。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "レジ袋は、いただきますか？",
+          "reading": "れじぶくろは、いただきますか？",
+          "en": "Would you like a plastic bag?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、いただきます。",
+          "reading": "はい、いただきます。",
+          "en": "Yes, please.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お支払いは、現金でお願いします。",
+          "reading": "おしはらいは、げんきんでおねがいします。",
+          "en": "Please pay in cash.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。",
+          "reading": "ありがとうごさいます。",
+          "en": "Thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:57:26Z",
+      "source": "ollama"
+    },
+    {
+      "id": "konbini_n3_v2",
+      "scenarioId": "konbini",
+      "jlpt": "N3",
+      "variationIndex": 2,
+      "title": "Convenience Store Checkout Dialogue (Variation #2)",
+      "titleJp": "コンビニのレジでの会話（バリエーション#2）",
+      "summary": "A traveler checks out items at a konbini, with a minor complication involving a sold-out item and a recommendation from the clerk.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "お手伝いできますか",
+          "reading": "o-tetsudai dekimasu ka",
+          "en": "Can I help you?"
+        },
+        {
+          "jp": "おすすめはこれです",
+          "reading": "osusume wa kore desu",
+          "en": "This is our recommendation"
+        },
+        {
+          "jp": "売り切れました",
+          "reading": "urikomemashita",
+          "en": "It's sold out"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "すみません、お手伝いできますか？",
+          "reading": "sumimasen, o-tetsudai dekimasu ka?",
+          "en": "Excuse me, can I help you?",
+          "note": "「すみません」is a common way to get attention politely."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、レジをお願いします。",
+          "reading": "hai, reji o onegaishimasu.",
+          "en": "Yes, please proceed to the checkout.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "こちら、お買い物はお持ちですか？",
+          "reading": "kochira, omachiaji wa omotte masu ka?",
+          "en": "Do you have your items with you?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、こちらです。",
+          "reading": "hai, kochira desu.",
+          "en": "Yes, here they are.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お手数ですが、商品の確認をお願いします。",
+          "reading": "o-tezukuri desu ga, shouhin no kakinin o onegaishimasu.",
+          "en": "Please allow me to check the items.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、よろしくお願いします。",
+          "reading": "hai, yoroshiku onegaishimasu.",
+          "en": "Yes, please do.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "すみません、この商品は売り切れました。",
+          "reading": "sumimasen, kono shouhin wa urikomemashita.",
+          "en": "Excuse me, this item is sold out.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "あ、大変です。他の商品はありますか？",
+          "reading": "a, taihen desu. hoka no shouhin wa arimasu ka?",
+          "en": "Oh, that's a problem. Do you have any other items?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "おすすめはこれです。温かいご飯が好きですか？",
+          "reading": "osusume wa kore desu. atatakai gohan ga suki desu ka?",
+          "en": "This is our recommendation. Do you like warm meals?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、温かいご飯が大好きです。",
+          "reading": "hai, atatakai gohan ga daisuki desu.",
+          "en": "Yes, I really like warm meals.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "では、こちらのラーメンをご案内します。",
+          "reading": "dewa, kochira no raamen o goan'in shimasu.",
+          "en": "Then, I'll recommend this ramen.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。お会計をお願いします。",
+          "reading": "arigatou gozaimasu. o-kaikei o onegaishimasu.",
+          "en": "Thank you. Please proceed with the payment.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:57:44Z",
+      "source": "ollama"
+    },
+    {
+      "id": "directions_n5_v1",
+      "scenarioId": "directions",
+      "jlpt": "N5",
+      "variationIndex": 1,
+      "title": "Asking Directions to the Station Exit",
+      "titleJp": "駅出口への道順を尋ねる",
+      "summary": "A traveler asks a local for directions to the station exit, and the local provides clear instructions.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "すみません",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "出口",
+          "reading": "しゅつロ",
+          "en": "Exit"
+        },
+        {
+          "jp": "右",
+          "reading": "みぎ",
+          "en": "Right"
+        },
+        {
+          "jp": "左",
+          "reading": "ひだり",
+          "en": "Left"
+        },
+        {
+          "jp": "直進",
+          "reading": "ちょくしん",
+          "en": "Go straight"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは！お手伝いできますか？",
+          "reading": "こんにちは！おてつだいできますか？",
+          "en": "Hello! Can I help you?",
+          "note": "Using お手伝いできますか？ is a polite way to offer help."
+        },
+        {
+          "speaker": "learner",
+          "jp": "すみません、駅の出口へどう行けばいいですか？",
+          "reading": "すみません、えきのしゅつロへどういければいいですか？",
+          "en": "Excuse me, how do I get to the station exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、そこから右に進んでください。",
+          "reading": "はい、そこからみぎにすすんでください。",
+          "en": "Yes, go right from there.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "右に進んでください、わかりました。",
+          "reading": "みぎにすすんでください、わかりました。",
+          "en": "Go right, I understand.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "その先、角を左に曲がってください。",
+          "reading": "そのさき、かどをひだりにまがってください。",
+          "en": "After that, turn left at the corner.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "角を左に曲がってください、わかりました。",
+          "reading": "かどをひだりにまがってください、わかりました。",
+          "en": "Turn left at the corner, I understand.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "その先、直進して、エレベーターが見えます。",
+          "reading": "そのさき、ちょくしんして、エレベーターがみえます。",
+          "en": "Go straight ahead, and you'll see the elevator.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "直進して、エレベーターが見えます、わかりました。ありがとうございます！",
+          "reading": "ちょくしんして、エレベーターがみえます、わかりました。ありがとうございます！",
+          "en": "Go straight, I'll see the elevator. I understand. Thank you!",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:57:57Z",
+      "source": "ollama"
+    },
+    {
+      "id": "directions_n5_v2",
+      "scenarioId": "directions",
+      "jlpt": "N5",
+      "variationIndex": 2,
+      "title": "Asking Directions to the Station Exit with a Minor Complication",
+      "titleJp": "駅出口への道順を尋ねる（小規模な困難あり）",
+      "summary": "A traveler asks for directions to the station exit, but there is a minor complication, such as a closed path. The local provides an alternative route.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "出口",
+          "reading": "guchū",
+          "en": "exit"
+        },
+        {
+          "jp": "閉じています",
+          "reading": "tojite imasu",
+          "en": "is closed"
+        },
+        {
+          "jp": "別の道",
+          "reading": "motto mo michi",
+          "en": "another way"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは！どうしましたか？",
+          "reading": "Konnichiwa! Dō shimashita ka?",
+          "en": "Hello! What can I do for you?",
+          "note": "This is a common greeting and opening question in Japan."
+        },
+        {
+          "speaker": "learner",
+          "jp": "すみません、駅の出口へどう行けばいいですか？",
+          "reading": "Sumimasen, eki no guchū e dō ikeba ii desu ka?",
+          "en": "Excuse me, how do I get to the station exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "あ、あの出口は今閉じています。別の道があります。",
+          "reading": "A, ano guchū wa ima tojite imasu. Motto mo michi ga arimasu.",
+          "en": "Oh, that exit is closed now. There is another way.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "別の道？どこへ行けばいいですか？",
+          "reading": "Motto mo michi? Doko e ikeba ii desu ka?",
+          "en": "Another way? Which way should I go?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "右に曲がって、2つ目の角を左に曲がってください。",
+          "reading": "Migi ni magatte, nihonme no kado o hidari ni magatte kudasai.",
+          "en": "Turn right, then at the second corner, turn left.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "Wakarimashita. Arigatō gozaimasu.",
+          "en": "I see. Thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "どうぞ、お気をつけてください。",
+          "reading": "Dōzo, o kizukete kudasai.",
+          "en": "Please be careful.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、ありがとうございます。",
+          "reading": "Hai, arigatō gozaimasu.",
+          "en": "Yes, thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:58:11Z",
+      "source": "ollama"
+    },
+    {
+      "id": "directions_n4_v1",
+      "scenarioId": "directions",
+      "jlpt": "N4",
+      "variationIndex": 1,
+      "title": "Asking Directions at Shinjuku Station",
+      "titleJp": "新宿駅で道を尋ねる",
+      "summary": "A traveler asks a local for directions to the station exit and a nearby landmark.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "出口",
+          "reading": "guchū",
+          "en": "Exit"
+        },
+        {
+          "jp": "渋谷",
+          "reading": "Shibuya",
+          "en": "Shibuya"
+        },
+        {
+          "jp": "わかりました",
+          "reading": "wakarimashita",
+          "en": "I understand"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは！",
+          "reading": "Konnichiwa!",
+          "en": "Hello!",
+          "note": "A common greeting used in Japan."
+        },
+        {
+          "speaker": "learner",
+          "jp": "すみません、渋谷駅の出口へどう行けばいいですか？",
+          "reading": "Sumimasen, Shibuya eki no guchū e dō ikereba ii desu ka?",
+          "en": "Excuse me, how do I get to the exit for Shibuya Station?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "渋谷駅はこの駅からもう少し歩くとありますよ。",
+          "reading": "Shibuya eki wa kono eki kara mō chotto ayuku to arimasu yo.",
+          "en": "Shibuya Station is a bit further from this station.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。どの出口から出たらいいですか？",
+          "reading": "Wakarimashita. Dono guchū kara detara ii desu ka?",
+          "en": "I understand. Which exit should I take?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "2番出口から出ると、渋谷駅へすぐ行けます。",
+          "reading": "Nihon guchū kara deru to, Shibuya eki e sugu ike masu.",
+          "en": "If you exit from the 2nd exit, you can go directly to Shibuya Station.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。2番出口へ向かいます。",
+          "reading": "Arigatō gozaimasu. Nihon guchū e mukai masu.",
+          "en": "Thank you. I will head to the 2nd exit.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お気をつけてくださいね。",
+          "reading": "Oki wo tsukete kudasai ne.",
+          "en": "Please be careful.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、ありがとうございます。",
+          "reading": "Hai, arigatō gozaimasu.",
+          "en": "Yes, thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:58:24Z",
+      "source": "ollama"
+    },
+    {
+      "id": "directions_n4_v2",
+      "scenarioId": "directions",
+      "jlpt": "N4",
+      "variationIndex": 2,
+      "title": "Asking Directions with a Minor Complication",
+      "titleJp": "ちょっとした問題がある方向の尋ね方",
+      "summary": "A traveler asks for directions to a specific exit, but the local mentions it is closed for repairs and offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "閉じています",
+          "reading": "tojite imasu",
+          "en": "It is closed"
+        },
+        {
+          "jp": "修理中です",
+          "reading": "shūri chū desu",
+          "en": "It is under repair"
+        },
+        {
+          "jp": "別の出口",
+          "reading": "betsu no deguchi",
+          "en": "Another exit"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは！お手伝いできますか？",
+          "reading": "konnichiwa! otehai dekimasu ka?",
+          "en": "Hello! Can I help you?",
+          "note": "A common way to start a conversation politely in Japan."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、すみません。西口の出口にどう行けばいいですか？",
+          "reading": "hai, sumimasen. nishi-guchi no deguchi ni dō ikereba ii desu ka?",
+          "en": "Yes, excuse me. How do I get to the Nishi-guchi exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "西口の出口は今、修理中です。閉じています。",
+          "reading": "nishi-guchi no deguchi wa ima, shūri chū desu. tojite imasu.",
+          "en": "The Nishi-guchi exit is currently under repair. It is closed.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "あ、そうなんですか。じゃあ、別の出口はどこですか？",
+          "reading": "a, sō nan desu ka. jā, betsu no deguchi wa doko desu ka?",
+          "en": "Oh, really? Then, where is another exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "東口の出口が開いています。その辺りにあります。",
+          "reading": "higashi-guchi no deguchi ga aite imasu. sono chikara ni arimasu.",
+          "en": "The Higashi-guchi exit is open. It is in that area.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。東口の出口までどう行けばいいですか？",
+          "reading": "arigatō gozaimasu. higashi-guchi no deguchi made dō ikereba ii desu ka?",
+          "en": "Thank you. How do I get to the Higashi-guchi exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "この通りをまっすぐ進んで、角を右に曲がってください。",
+          "reading": "kono dōri o massugu susunde, kado o migi ni magatte kudasai.",
+          "en": "Go straight down this street, and turn right at the corner.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます！",
+          "reading": "wakarimashita. arigatō gozaimasu!",
+          "en": "I understand. Thank you!",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:58:39Z",
+      "source": "ollama"
+    },
+    {
+      "id": "directions_n3_v1",
+      "scenarioId": "directions",
+      "jlpt": "N3",
+      "variationIndex": 1,
+      "title": "Asking Directions at Shinjuku Station",
+      "titleJp": "新宿駅での道順の尋ね方",
+      "summary": "A traveler asks a local for directions to the station exit and receives a clear response.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "出口",
+          "reading": "guchū",
+          "en": "Exit"
+        },
+        {
+          "jp": "東口",
+          "reading": "higashiguchi",
+          "en": "East Exit"
+        },
+        {
+          "jp": "教えていただけますか",
+          "reading": "oshiete itadakemasu ka",
+          "en": "Could you tell me?"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "こんにちは！お手伝いできますか？",
+          "reading": "konnichiwa! ote daими dekimasu ka?",
+          "en": "Hello! Can I help you?",
+          "note": "The phrase お手伝いできますか is a polite way to offer assistance."
+        },
+        {
+          "speaker": "learner",
+          "jp": "すみません、東口の出口にどう行けばいいですか？",
+          "reading": "sumimasen, higashiguchi no guchū ni dō ikereba ii desu ka?",
+          "en": "Excuse me, how do I get to the East Exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "あそこからまっすぐ進んでください。右に曲がると、出口が見えます。",
+          "reading": "asoko kara massugu susunde kudasai. migi ni magaru to, guchū ga mieru.",
+          "en": "Go straight from there. If you turn right, you'll see the exit.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。右に曲がるんですか？",
+          "reading": "arigatō gozaimasu. migi ni magaru ndesu ka?",
+          "en": "Thank you. Do I turn right?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、右に曲がるとすぐに見えます。",
+          "reading": "hai, migi ni magaru to sōkai ni mieru.",
+          "en": "Yes, if you turn right, you'll see it right away.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "wakarimashita. arigatō gozaimasu.",
+          "en": "I see. Thank you.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "どういたしまして。お気をつけてください。",
+          "reading": "dō itashimashite. oki ga tsukete kudasai.",
+          "en": "You're welcome. Please be careful.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、ありがとうございます。",
+          "reading": "hai, arigatō gozaimasu.",
+          "en": "Yes, thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:58:52Z",
+      "source": "ollama"
+    },
+    {
+      "id": "directions_n3_v2",
+      "scenarioId": "directions",
+      "jlpt": "N3",
+      "variationIndex": 2,
+      "title": "Asking Directions with a Minor Complication",
+      "titleJp": "ちょっとした問題を含む道のりの尋ね方",
+      "summary": "A traveler asks for directions to the station exit, but there is a minor complication with the route being temporarily closed, requiring a recommendation.",
+      "keyVocab": [
+        {
+          "jp": "すみません",
+          "reading": "sumimasen",
+          "en": "Excuse me"
+        },
+        {
+          "jp": "出口",
+          "reading": "guchū",
+          "en": "Exit"
+        },
+        {
+          "jp": "一時的に閉鎖",
+          "reading": "ichiji-teki ni heisō",
+          "en": "Temporarily closed"
+        },
+        {
+          "jp": "おすすめ",
+          "reading": "osusume",
+          "en": "Recommendation"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "すみません、お手伝いできますか？",
+          "reading": "sumimasen, oteadeni dekimasu ka?",
+          "en": "Excuse me, can I help you?",
+          "note": "The phrase すみません is a common way to get someone's attention politely."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、すみません。東口の出口にどう行けばいいですか？",
+          "reading": "hai, sumimasen. Higashi-guchi no guchū ni dō ikereba ii desu ka?",
+          "en": "Yes, excuse me. How do I get to the East Exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "東口は今、一時的に閉鎖されています。西口がおすすめです。",
+          "reading": "Higashi-guchi wa ima, ichiji-teki ni heisō sareteimasu. Nishi-guchi ga osusume desu.",
+          "en": "The East Exit is temporarily closed. I recommend the West Exit instead.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "西口はどのあたりですか？",
+          "reading": "Nishi-guchi wa dono atari desu ka?",
+          "en": "Where is the West Exit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "駅の反対側にあります。エスカレーターの近くにあります。",
+          "reading": "Eki no hantai-gyō ni arimasu. Esukareetā no chikaku ni arimasu.",
+          "en": "It is on the opposite side of the station. It is near the escalator.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "エスカレーターの近くにありますか？",
+          "reading": "Esukareetā no chikaku ni arimasu ka?",
+          "en": "Is it near the escalator?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、エスカレーターのすぐそばです。西口の出口は、駅の北側にあります。",
+          "reading": "hai, esukareetā no sugu soba desu. Nishi-guchi no guchū wa, eki no kita-gyō ni arimasu.",
+          "en": "Yes, it is right next to the escalator. The West Exit is on the north side of the station.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。西口の出口にいきます。",
+          "reading": "arigatō gozaimasu. Nishi-guchi no guchū ni ikimasu.",
+          "en": "Thank you. I will go to the West Exit.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:59:08Z",
+      "source": "ollama"
+    },
+    {
+      "id": "shopping_n5_v1",
+      "scenarioId": "shopping",
+      "jlpt": "N5",
+      "variationIndex": 1,
+      "title": "Clothing Shop Dialogue",
+      "titleJp": "服屋の会話",
+      "summary": "A traveler comes into a casual clothing store in Shibuya and has a smooth conversation with the clerk about sizes, trying on clothes, and buying something.",
+      "keyVocab": [
+        {
+          "jp": "サイズ",
+          "reading": "さいず",
+          "en": "size"
+        },
+        {
+          "jp": "試着",
+          "reading": "しつつき",
+          "en": "trying on"
+        },
+        {
+          "jp": "お手入れ",
+          "reading": "おてあめ",
+          "en": "care"
+        },
+        {
+          "jp": "買います",
+          "reading": "かいます",
+          "en": "I will buy"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。",
+          "reading": "いらせんます。",
+          "en": "Welcome.",
+          "note": "This is a common greeting in shops."
+        },
+        {
+          "speaker": "learner",
+          "jp": "すみません。このシャツ、サイズを教えてください。",
+          "reading": "すみません。このシャツ、さいずをおしえてください。",
+          "en": "Excuse me. Could you tell me the size of this shirt?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。サイズはS、M、Lです。",
+          "reading": "もちろんです。さいずはエス、エム、エルです。",
+          "en": "Of course. The sizes are S, M, and L.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "Mサイズでお願いします。",
+          "reading": "エムさいずでおねがいします。",
+          "en": "Please give me the M size.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "こちらがMサイズです。試着してみてください。",
+          "reading": "こちらがエムさいずです。しつつきしてみてください。",
+          "en": "This is the M size. Please try it on.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。試着室はどこですか？",
+          "reading": "ありがとうございます。しつつきしつはどこですか？",
+          "en": "Thank you. Where is the fitting room?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "試着室はあちらのドアのとなりです。",
+          "reading": "しつつきしつはあちらのドアのとなりです。",
+          "en": "The fitting room is next to that door.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "買います。ありがとうございます。",
+          "reading": "かいます。ありがとうございます。",
+          "en": "I will buy it. Thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:59:19Z",
+      "source": "ollama"
+    },
+    {
+      "id": "shopping_n5_v2",
+      "scenarioId": "shopping",
+      "jlpt": "N5",
+      "variationIndex": 2,
+      "title": "Clothing Shop Dialogue - Size and Recommendation",
+      "titleJp": "服屋の会話 - サイズとおすすめ",
+      "summary": "A traveler asks about sizes and gets a recommendation, but there's a minor complication with the size being unavailable. The clerk offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "サイズ",
+          "reading": "さいず",
+          "en": "size"
+        },
+        {
+          "jp": "おすすめ",
+          "reading": "おすすめ",
+          "en": "recommendation"
+        },
+        {
+          "jp": "残念",
+          "reading": "ざんねん",
+          "en": "a pity"
+        },
+        {
+          "jp": "別の",
+          "reading": "べつの",
+          "en": "another"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。お探しの服はありますか？",
+          "reading": "いらせんまし。おさがしのふくはありますか？",
+          "en": "Welcome. Are you looking for any clothes?",
+          "note": "「いらっしゃいませ」is a common greeting in shops."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、ジャケットを探しています。サイズはLですか？",
+          "reading": "はい、じゃっけつをおさがしています。サイズはエルですか？",
+          "en": "Yes, I'm looking for a jacket. Is the size L okay?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、Lサイズはあります。おすすめのジャケットがありますよ。",
+          "reading": "はい、エルサイズはあります。おすすめのじゃっけつがありますよ。",
+          "en": "Yes, we have size L. I have a recommended jacket for you.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "いいですね。試着できますか？",
+          "reading": "いいですね。しつつきできますか？",
+          "en": "That sounds good. Can I try it on?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。こちらへどうぞ。",
+          "reading": "もちろんです。こちらへどうぞ。",
+          "en": "Of course. Please this way.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "試着してみましたが、Lサイズは少し大きいです。",
+          "reading": "しつつきしてみましたが、エルサイズは少し大きいです。",
+          "en": "I tried it on, but size L is a bit big.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "残念です。Mサイズはもう売れてしまいました。",
+          "reading": "ざんねんです。エムサイズはもううりてしまいました。",
+          "en": "That's a pity. Size M is already sold out.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "それなら、別のジャケットをおすすめできますか？",
+          "reading": "それなら、べつのじゃっけつをおすすめできますか？",
+          "en": "In that case, can you recommend another jacket?",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:59:32Z",
+      "source": "ollama"
+    },
+    {
+      "id": "shopping_n4_v1",
+      "scenarioId": "shopping",
+      "jlpt": "N4",
+      "variationIndex": 1,
+      "title": "Clothing Shop Dialogue",
+      "titleJp": "服屋の会話",
+      "summary": "A traveler visits a casual clothing store in Shibuya and has a smooth conversation with the clerk about sizes, trying on clothes, and purchasing.",
+      "keyVocab": [
+        {
+          "jp": "サイズが合いますか？",
+          "reading": "サイズがあいますか？",
+          "en": "Does this size fit?"
+        },
+        {
+          "jp": "試着できますか？",
+          "reading": "試着できますか？",
+          "en": "Can I try it on?"
+        },
+        {
+          "jp": "お手入れは簡単です",
+          "reading": "おて入れはたんかんです",
+          "en": "It's easy to care for"
+        },
+        {
+          "jp": "購入します",
+          "reading": "こうにゅうします",
+          "en": "I will purchase it"
+        },
+        {
+          "jp": "お会計は、こちらでお願いします",
+          "reading": "おかいけいは、こっちでおねがいします",
+          "en": "The checkout is over here, please"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。お探しの服はありますか？",
+          "reading": "いらっしゃいませ。おさがしのふくはありますか？",
+          "en": "Welcome. Are you looking for any clothes?",
+          "note": "The greeting 'いらっしゃいませ' is standard in Japanese stores."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、この服が気になります。サイズが合いますか？",
+          "reading": "はい、このふくがきになります。サイズがあいますか？",
+          "en": "Yes, I like this one. Does this size fit?",
+          "note": "Using 'サイズが合いますか？' is a polite way to ask about size."
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。試着できますか？",
+          "reading": "もちろんです。試着できますか？",
+          "en": "Of course. Can you try it on?",
+          "note": "'試着できますか？' is a common request to try on clothes."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、試着室はどこですか？",
+          "reading": "はい、試着室はどこですか？",
+          "en": "Yes, where is the fitting room?",
+          "note": "Asking for the fitting room location is a natural step after requesting to try on clothes."
+        },
+        {
+          "speaker": "partner",
+          "jp": "試着室は、こちらの右側にあります。",
+          "reading": "試着室は、こちらのうしろがわにあります。",
+          "en": "The fitting room is on the right side over here.",
+          "note": "Pointing directions is a common part of customer service in Japan."
+        },
+        {
+          "speaker": "learner",
+          "jp": "ありがとうございます。お手入れは簡単ですか？",
+          "reading": "ありがとうございます。おて入れはたんかんですか？",
+          "en": "Thank you. Is it easy to care for?",
+          "note": "Asking about care instructions is a practical question for clothing."
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、お手入れは簡単です。",
+          "reading": "はい、おて入れはたんかんです。",
+          "en": "Yes, it's easy to care for.",
+          "note": "The phrase 'お手入れは簡単です' is a polite way to confirm care instructions."
+        },
+        {
+          "speaker": "learner",
+          "jp": "購入します。お会計は、こちらでお願いします。",
+          "reading": "こうにゅうします。おかいけいは、こっちでおねがいします。",
+          "en": "I will purchase it. The checkout is over here, please.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T12:59:49Z",
+      "source": "ollama"
+    },
+    {
+      "id": "shopping_n4_v2",
+      "scenarioId": "shopping",
+      "jlpt": "N4",
+      "variationIndex": 2,
+      "title": "Clothing Shop Dialogue - Variation #2",
+      "titleJp": "服屋の会話 - バリエーション#2",
+      "summary": "A customer comes into a casual clothing store in Shibuya and asks about a shirt. The clerk helps them try it on, but there is a minor complication when the size is unavailable. The customer then chooses an alternative size and decides to buy the item.",
+      "keyVocab": [
+        {
+          "jp": "サイズがありません",
+          "reading": "saizu ga arimasen",
+          "en": "The size is not available"
+        },
+        {
+          "jp": "試着できますか",
+          "reading": "shikyaku dekimasu ka",
+          "en": "Can I try it on?"
+        },
+        {
+          "jp": "おすすめはありますか",
+          "reading": "osusume wa arimasu ka",
+          "en": "Do you have any recommendations?"
+        },
+        {
+          "jp": "決まりました",
+          "reading": "kimarimashita",
+          "en": "I've decided"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。お探しの服はありますか？",
+          "reading": "irasshaimase. o sagashino fuku wa arimasu ka?",
+          "en": "Welcome. Are you looking for any clothing?",
+          "note": "This is a standard greeting in retail settings in Japan."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、このシャツを試着できますか？",
+          "reading": "hai, kono shatsu o shikyaku dekimasu ka?",
+          "en": "Yes, can I try this shirt on?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。サイズがお分かりですか？",
+          "reading": "mochi dekimasu. saizu ga o wakari masu ka?",
+          "en": "Of course. Do you know your size?",
+          "note": "It's common to ask about size before trying on clothes in Japan."
+        },
+        {
+          "speaker": "learner",
+          "jp": "サイズはMです。でも、このサイズはありますか？",
+          "reading": "saizu wa M desu. demo, kono saizu wa arimasu ka?",
+          "en": "My size is M. But, do you have this size?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "申し訳ありませんが、Mサイズは現在売り切れています。",
+          "reading": "moushiwake arimasen ga, M saizu wa genzai urikire te imasu.",
+          "en": "I'm sorry, but the M size is currently sold out.",
+          "note": "This is a common way to inform a customer that an item is unavailable."
+        },
+        {
+          "speaker": "learner",
+          "jp": "そうですか…。では、Lサイズはありますか？",
+          "reading": "sou desu ka… demo, L saizu wa arimasu ka?",
+          "en": "Oh… Then, do you have the L size?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "はい、Lサイズはあります。こちらをご覧ください。",
+          "reading": "hai, L saizu wa arimasu. kochira o gomonsuru kudasai.",
+          "en": "Yes, we have the L size. Please take a look here.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "決まりました。これを買います。",
+          "reading": "kimarimashita. kore o kaimasu.",
+          "en": "I've decided. I'll buy this.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:00:05Z",
+      "source": "ollama"
+    },
+    {
+      "id": "shopping_n3_v1",
+      "scenarioId": "shopping",
+      "jlpt": "N3",
+      "variationIndex": 1,
+      "title": "Clothing Shop Dialogue",
+      "titleJp": "服屋の会話",
+      "summary": "A traveler asks about sizes and prices, tries on a shirt, and decides to buy it.",
+      "keyVocab": [
+        {
+          "jp": "サイズが合うでしょうか",
+          "reading": "saizu ga awa no deshou ka",
+          "en": "Will this size fit?"
+        },
+        {
+          "jp": "試着できますか",
+          "reading": "shikyaku dekimasu ka",
+          "en": "Can I try it on?"
+        },
+        {
+          "jp": "このシャツ、気に入りました",
+          "reading": "kono shatsu, ki ni nirimashita",
+          "en": "I really like this shirt."
+        },
+        {
+          "jp": "お買い上げになりますか",
+          "reading": "okaiage ni narimasu ka",
+          "en": "Would you like to purchase it?"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。お探しの服はありますか？",
+          "reading": "irasshaimase. o sagashino fuku wa arimasu ka?",
+          "en": "Welcome. Are you looking for any clothes?",
+          "note": "This is a standard greeting in a shop. いらっしゃいませ is a polite welcome."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、シャツを探しています。サイズが合うでしょうか？",
+          "reading": "hai, shatsu o sagashite imasu. saizu ga awa no deshou ka?",
+          "en": "Yes, I'm looking for a shirt. Will this size fit?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。こちらのシャツ、いかがでしょうか？",
+          "reading": "mochi koro n desu. kochira no shatsu, ikaga deshou ka?",
+          "en": "Of course. How about this shirt?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "試着できますか？",
+          "reading": "shikyaku dekimasu ka?",
+          "en": "Can I try it on?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。試着室はあちらです。",
+          "reading": "mochi koro n desu. shikyaku shitsu wa achira desu.",
+          "en": "Of course. The fitting room is over there.",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "このシャツ、気に入りました。",
+          "reading": "kono shatsu, ki ni nirimashita.",
+          "en": "I really like this shirt.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "お買い上げになりますか？",
+          "reading": "okaiage ni narimasu ka?",
+          "en": "Would you like to purchase it?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、お願いします。",
+          "reading": "hai, onegaishimasu.",
+          "en": "Yes, please.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:00:18Z",
+      "source": "ollama"
+    },
+    {
+      "id": "shopping_n3_v2",
+      "scenarioId": "shopping",
+      "jlpt": "N3",
+      "variationIndex": 2,
+      "title": "Clothing Shop Dialogue - Variation #2",
+      "titleJp": "服屋の会話 - バリエーション#2",
+      "summary": "A traveler asks about a shirt, tries it on, and faces a minor complication with the size. The clerk offers an alternative.",
+      "keyVocab": [
+        {
+          "jp": "サイズがありません",
+          "reading": "saizu ga arimasen",
+          "en": "That size is not available"
+        },
+        {
+          "jp": "試着できますか",
+          "reading": "shikyaku dekimasu ka",
+          "en": "Can I try it on?"
+        },
+        {
+          "jp": "おすすめのサイズは",
+          "reading": "osusume no saizu wa",
+          "en": "The recommended size is"
+        },
+        {
+          "jp": "他の色がありますか",
+          "reading": "hoka no iro ga arimasu ka",
+          "en": "Do you have it in another color?"
+        }
+      ],
+      "turns": [
+        {
+          "speaker": "partner",
+          "jp": "いらっしゃいませ。お探しの服はありますか？",
+          "reading": "irasshaimase. o sagashino fuku wa arimasu ka?",
+          "en": "Welcome. Are you looking for any clothes?",
+          "note": "This is a standard greeting in a shop."
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、このシャツを試着できますか？",
+          "reading": "hai, kono shatsu o shikyaku dekimasu ka?",
+          "en": "Yes, can I try this shirt on?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。こちらのサイズはいかがですか？",
+          "reading": "mochiyo ni desu. kochira no saizu wa ikaga desu ka?",
+          "en": "Of course. How about this size?",
+          "note": "The clerk is offering a size recommendation."
+        },
+        {
+          "speaker": "learner",
+          "jp": "サイズがありません。他のサイズはありますか？",
+          "reading": "saizu ga arimasen. hoka no saizu wa arimasu ka?",
+          "en": "That size is not available. Do you have another size?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "申し訳ありません。このサイズは在庫切れです。おすすめのサイズはMサイズです。",
+          "reading": "moushiwake arimasen. kono saizu wa zoku kire desu. osusume no saizu wa M saizu desu.",
+          "en": "I'm sorry. This size is out of stock. The recommended size is M.",
+          "note": "This shows a common complication in retail: size not available."
+        },
+        {
+          "speaker": "learner",
+          "jp": "Mサイズで試着できますか？",
+          "reading": "M saizu de shikyaku dekimasu ka?",
+          "en": "Can I try it on in size M?",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "もちろんです。こちらへどうぞ。",
+          "reading": "mochiyo ni desu. kochira e douzo.",
+          "en": "Of course. Please this way.",
+          "note": "The clerk is guiding the customer to the fitting room."
+        },
+        {
+          "speaker": "learner",
+          "jp": "試着してみましたが、少し大きい気がします。",
+          "reading": "shikyaku shite mimashita ga, sukoshi ookii ki ga shimasu.",
+          "en": "I tried it on, but it feels a bit big.",
+          "note": null
+        },
+        {
+          "speaker": "partner",
+          "jp": "ごめんなさい。Sサイズはありますか？",
+          "reading": "gomen nasai. S saizu wa arimasu ka?",
+          "en": "I'm sorry. Do you have size S?",
+          "note": null
+        },
+        {
+          "speaker": "learner",
+          "jp": "はい、Sサイズはあります。ありがとうございます。",
+          "reading": "hai, S saizu wa arimasu. arigatou gozaimasu.",
+          "en": "Yes, size S is available. Thank you.",
+          "note": null
+        }
+      ],
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:00:35Z",
+      "source": "ollama"
     }
   ]
 }

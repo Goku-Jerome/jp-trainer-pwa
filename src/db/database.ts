@@ -14,6 +14,7 @@ import type {
   AdaptiveProfile,
   DailyCohort,
   FuriganaMode,
+  JlptLevel,
   RepoUpdateSettings,
   VocabItem,
 } from '../types/curriculum';
@@ -41,6 +42,29 @@ export interface CachedDeckRecord {
   sha: string;
   items: VocabItem[];
   updatedAt: string;
+}
+
+export interface CompletedConversationRecord {
+  id?: number;
+  scenarioId: string;
+  mode: 'live' | 'branching' | 'guided' | 'samples';
+  jlpt?: JlptLevel;
+  title: string;
+  turnsCount: number;
+  mistakeChoices?: number;
+  completedAt: Date;
+}
+
+export interface CompletedLessonRecord {
+  id?: number;
+  lessonId: string;
+  topicId: string;
+  title: string;
+  jlpt: JlptLevel;
+  source: 'ollama' | 'precomputed';
+  model?: string;
+  turnsCount: number;
+  completedAt: Date;
 }
 
 export interface UserSettings {
@@ -74,6 +98,8 @@ class TrainerDatabase extends Dexie {
   reviewLogs!: Table<ReviewLogRecord, number>;
   settings!: Table<UserSettings, string>;
   cachedDecks!: Table<CachedDeckRecord, string>;
+  completedConversations!: Table<CompletedConversationRecord, number>;
+  completedLessons!: Table<CompletedLessonRecord, number>;
 
   constructor() {
     super('jp-trainer-db');
@@ -87,6 +113,14 @@ class TrainerDatabase extends Dexie {
       reviewLogs: '++id, itemId, reviewedAt',
       settings: 'id',
       cachedDecks: 'deckId',
+    });
+    this.version(3).stores({
+      cardStates: 'itemId, deckId, due',
+      reviewLogs: '++id, itemId, reviewedAt',
+      settings: 'id',
+      cachedDecks: 'deckId',
+      completedConversations: '++id, scenarioId, mode, completedAt',
+      completedLessons: '++id, lessonId, topicId, jlpt, completedAt',
     });
   }
 }
@@ -121,6 +155,28 @@ export async function updateUserSettings(
     const next: UserSettings = { ...current, ...patch, id: 'user' };
     await db.settings.put(next);
     return next;
+  });
+}
+
+export async function recordCompletedConversation(
+  entry: Omit<CompletedConversationRecord, 'id' | 'completedAt'> & {
+    completedAt?: Date;
+  },
+): Promise<number> {
+  return db.completedConversations.add({
+    ...entry,
+    completedAt: entry.completedAt ?? new Date(),
+  });
+}
+
+export async function recordCompletedLesson(
+  entry: Omit<CompletedLessonRecord, 'id' | 'completedAt'> & {
+    completedAt?: Date;
+  },
+): Promise<number> {
+  return db.completedLessons.add({
+    ...entry,
+    completedAt: entry.completedAt ?? new Date(),
   });
 }
 

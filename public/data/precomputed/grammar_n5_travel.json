@@ -1,7 +1,7 @@
 {
   "version": 1,
   "deckId": "n5_travel",
-  "updatedAt": "2026-12-10T04:00:00Z",
+  "updatedAt": "2026-12-11T13:31:36Z",
   "entries": {
     "n5_travel_001": {
       "itemId": "n5_travel_001",
@@ -42,6 +42,966 @@
       "reviewModel": null,
       "generatedAt": "2026-12-10T04:00:00Z",
       "source": "seed"
+    },
+    "n5_jlpt_0001": {
+      "itemId": "n5_jlpt_0001",
+      "markdown": "### Meaning & usage  \n**ああ** (ああ) is an interjection expressing **surprise, realization, or exclamation**. It is **informal** and often used in casual conversations. Travelers might use it when reacting to unexpected news (e.g., \"Oh! There’s a delay!\" (ああ、遅延がありますね！)). It can also convey **relief** or **disappointment**, depending on context.  \n\n### Typical patterns  \n- **Standalone** (e.g., ああ！)  \n- Used with **verbs** or **nouns** for emphasis (e.g., ああ、見つかった！(Ah, I found it!))  \n- Often paired with **particles** like に or が for clarification (e.g., ああ、これにしました！(Ah, I’ll go with this!))  \n\n### More examples  \n1. **ああ、駅がここですか？** (Ah, is this the station?)  \n2. **ああ、予約が間違っていました！** (Oh no, the reservation was wrong!)  \n\n### Common mistake  \nLearners often confuse **ああ** (ah) with **ああ** (aa), which is a **different interjection** used for **emphasis** (e.g., ああ、そうだったのか！(Ah, that’s how it was!)). **ああ** (ah) is **shorter** and used for **brief reactions**, while **ああ** (aa) is **longer** and used for **stronger emphasis**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:00:47Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0002": {
+      "itemId": "n5_jlpt_0002",
+      "markdown": "### Meaning & usage  \n**会う (あう)** means \"to meet\" (someone) or \"to see\" (a person). It is a **plain form** verb, used in casual contexts. Travelers might use it when talking about meeting friends, guides, or locals. It does **not** imply politeness, so for formal situations, use **会います (あいます)**. The nuance is about **intentional meetings**, not just \"seeing\" something visually.  \n\n### Typical patterns  \n- **～と会う**: \"to meet someone\" (e.g., 友達と会う (ともだちとあう) = \"to meet a friend\").  \n- **～に会う**: \"to meet [someone] at [time/place]\" (e.g., 明日、駅で会う (あした、えきであう) = \"to meet tomorrow at the station\").  \n- **会える (あえる)**: potential form meaning \"can meet\" (e.g., 会えるか？ (あえるか？) = \"Can I meet you?\").  \n\n### More examples  \n- **彼と空港で会いました。** (かのうとくうこうであいました。) → \"I met him at the airport.\"  \n- **この観光地で友達に会えるかな？** (このかんこうちでともだちにあえるかな？) → \"Can I meet my friend at this tourist spot?\"  \n\n### Common mistake  \nLearners often confuse **会う (あう)** with **見る (みる)** (\"to see\"). **会う** is **only for meeting people**, not for seeing objects or landscapes. For example:  \n- ❌ *昨日、東京をみました。* (Incorrect: \"I saw Tokyo yesterday.\")  \n- ✅ *昨日、東京で友達に会いました。* (Correct: \"I met my friend in Tokyo yesterday.\")",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:01:05Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0003": {
+      "itemId": "n5_jlpt_0003",
+      "markdown": "### Meaning & usage  \n**青 (あお)** means \"blue\" and is a neutral, common adjective in Japanese. It is used in both casual and formal contexts, making it suitable for travelers. Travelers might use it to describe the sky (青い空 (あおいそら)), clothing (青いシャツ (あおいシャツ)), or transportation (青いタクシー (あおいタクシー)). It is not inherently polite or impolite, so it fits naturally in most situations.  \n\n### Typical patterns  \n- **Adjective form**: 青い (あおい) + noun (e.g., 青い空 (あおいそら)).  \n- **Particles**: Used with **が** (subject marker) or **を** (object marker) in sentences like 「空は青ですか？」(Is the sky blue?) or 「青い服を買いました」(I bought a blue shirt).  \n- **Questions**: 「～は～ですか？」(What color is this? e.g., これは青ですか？(What color is this?)).  \n\n### More examples  \n1. **空は青です。(あおいそらはあおです。)**  \n   *The sky is blue.*  \n2. **このシャツは青いです。(このシャツはあおいです。)**  \n   *This shirt is blue.*  \n\n### Common mistake  \nA frequent error is confusing **青 (あお)** with other colors like **赤 (あか)** (red) or **黄 (き)** (yellow). Learners may also mistakenly use **青** as a noun without the **い** (e.g., saying 「青は好きです」instead of 「青い色が好きです」). Always add **い** when describing things with **青**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:01:20Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0004": {
+      "itemId": "n5_jlpt_0004",
+      "markdown": "### Meaning & usage  \n**青い (あおい)** is an **i-adjective** meaning \"blue.\" It is **neutral in politeness** and can be used in both casual and formal contexts. Travelers might use it to describe natural elements (e.g., \"青い空\" (あおいそら) = \"blue sky\") or objects (e.g., \"青い服\" (あおいふく) = \"blue clothes\"). It is commonly used in **descriptive phrases** and **comparisons** (e.g., \"青くてきれい\" (あおくてきれい) = \"blue and beautiful\").  \n\n### Typical patterns  \n- **[Noun] + が/は + 青い** (e.g., \"空が青い\" (そらがあおい) = \"The sky is blue\").  \n- **[Noun] + に + 青い** (e.g., \"青い服を買う\" (あおいふくをかう) = \"Buy blue clothes\").  \n- **[Noun] + が + 青くて + [adjective]** (e.g., \"青くてきれい\" (あおくてきれい) = \"Blue and beautiful\").  \n\n### More examples  \n- **青い空が綺麗です** (あおいそらがきれいです) = \"The blue sky is beautiful.\"  \n- **青い服が好きです** (あおいふくがすきです) = \"I like blue clothes.\"  \n\n### Common mistake  \nA frequent error is **confusing 青い (あおい)** with **藍 (あい)**, a kanji meaning \"indigo\" or \"blue\" in specific contexts (e.g., traditional dyes). While both can mean \"blue,\" **藍 is not used in everyday speech** and is rarely encountered at N5 level. Learners should focus on **青い** for general use.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:01:37Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0005": {
+      "itemId": "n5_jlpt_0005",
+      "markdown": "### Meaning & usage  \n**赤 (あか)** means \"red\" and is a **color adjective** (i-adjective). It is **neutral in politeness** and can be used in both formal and informal contexts. Travelers often use it to describe objects, like **赤い信号 (あかいしんごう)** (\"red traffic light\") or **赤い服 (あかいふく)** (\"red clothes\"). It is commonly used in everyday situations, such as identifying signs, clothing, or natural elements (e.g., **赤い花 (あかいはな)**, \"red flower\").  \n\n### Typical patterns  \n- **〜いです** (formal): e.g., **これは赤いです (これはあかいです)** (\"This is red\").  \n- **〜い** (informal): e.g., **これは赤い (これはあか)** (\"This is red\").  \n- Combined with nouns: **赤い＋Noun** (e.g., **赤い車 (あかいくるま)**, \"red car\").  \n- Used with **が** to describe subjects: **赤い花が好きです (あかいはながすきです)** (\"I like red flowers\").  \n\n### More examples  \n1. **あの赤いバスは東京駅へ行きます (あのあかいバスはとうきょうえきへいきます)**.  \n   *That red bus goes to Tokyo Station.*  \n\n2. **彼のシャツは赤いです (かれのシャツはあかいです)**.  \n   *His shirt is red.*  \n\n### Common mistake  \nA frequent error is **confusing 赤 with other similar words**, such as **赤黒 (あかぐろ)** (\"black and red\") or **赤い vs. 赤い (same spelling but different usage)**. Learners may also incorrectly use **は** instead of **が** when describing subjects, e.g., **赤い花は好きです (あかいはなはすきです)** (incorrect) vs. **赤い花が好きです (あかいはながすきです)** (correct).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:01:56Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0006": {
+      "itemId": "n5_jlpt_0006",
+      "markdown": "### Meaning & usage  \n**赤い (あかい)** is an **i-adjective** meaning \"red.\" It is **neutral in politeness** and widely used in both casual and formal contexts. Travelers might use it to describe **signs, clothing, or transportation** (e.g., \"red traffic light\" → 赤い信号 (あかいしんごう)). It is straightforward and commonly used in everyday conversation.  \n\n### Typical patterns  \n- **Basic form**: 赤い (あかい) → \"is red\" (e.g., そのリンゴは赤い (そのりんごはあかい) → \"That apple is red\").  \n- **Negation**: 赤くない (あかくない) → \"is not red\" (e.g., その服は赤くない (そのふくはあかくない) → \"That shirt is not red\").  \n- **Exaggeration**: 赤すぎる (あかすぎる) → \"too red\" (e.g., 赤すぎる服は目立つ (あかすぎるふくはめだってく) → \"A too-red shirt stands out\").  \n\n### More examples  \n- 駅の案内表示は赤いです。(えきのあんないひょうじはあかいです。) → \"The station's information sign is red.\"  \n- 彼のシャツは赤いです。(かれのシャツはあかいです。) → \"His shirt is red.\"  \n\n### Common mistake  \nA frequent error is **confusing 赤い (あかい) with other color adjectives** like **青い (あおい, blue)** or **黒い (くろい, black)**. Learners may also **incorrectly use です/ます** in casual speech (e.g., そのリンゴは赤いです → そのリンゴは赤い). Always use です/ます only in formal contexts.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:02:12Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0007": {
+      "itemId": "n5_jlpt_0007",
+      "markdown": "### Meaning & usage  \n**明るい (あかるい)** means \"bright\" (e.g., sunny weather) or \"cheerful\" (e.g., a happy personality). It is a **neutral, plain-form adjective** (used in informal contexts) and **polite-form** (明るいです) for formal speech. Travelers might use it to describe weather (e.g., \"明るい天気\" (あかるいてんき) = \"sunny weather\") or to compliment someone’s upbeat attitude (e.g., \"明るい性格\" (あかるいせいかく) = \"cheerful personality\").  \n\n### Typical patterns  \n- **[Noun] + です/ます** for polite speech: e.g., 天気が明るいです (てんきがあかるいです) = \"The weather is bright.\"  \n- **[Adjective] + に** to describe a state: e.g., 明るい気持ち (あかるいきもち) = \"a bright/cheerful mood.\"  \n- **[Person] + は明るい** to describe someone’s personality: e.g., 彼は明るい (かれはあかるい) = \"He is cheerful.\"  \n\n### More examples  \n1. 今日の天気はとても明るいです (きょうのてんきはとくにあかるいです) = \"Today’s weather is very bright/sunny.\"  \n2. その人は明るい笑顔で話しました (そのひとはあかるいえがおではなしました) = \"That person spoke with a cheerful smile.\"  \n\n### Common mistake  \nA frequent error is using **明るい** to describe **physical brightness** (e.g., a light bulb or room). This is incorrect; **明るい** refers to **mood or weather**, not literal light. For physical brightness, use **明るい** in contexts like **明るい部屋** (あかるいへや) = \"bright room\" (acceptable in some cases, but often replaced by **明るい** in modern usage). Always check context!",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:02:29Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0008": {
+      "itemId": "n5_jlpt_0008",
+      "markdown": "### Meaning & usage  \n**秋 (あき)** means \"autumn\" or \"fall\" (the season between summer and winter). It is a **noun** used in both **formal and informal contexts**. Travelers might use it to describe seasonal activities, like **紅葉 (こうよう, maple leaf viewing)** or **秋祭 (あきまつり, autumn festivals)**. It is **neutral in politeness** and commonly appears in phrases like **秋の終わり (あきの終わり, end of autumn)**.  \n\n### Typical patterns  \n- **に** (time): e.g., **秋に (あきに, in autumn)**  \n- **が** (subject): e.g., **秋が好き (あきがすき, I like autumn)**  \n- **の** (possessive/attributive): e.g., **秋の風 (あきのかぜ, autumn wind)**  \n\n### More examples  \n- **秋に東京へ旅行に行きます。** (あきにとうきょうへりょこうにいきます。I will travel to Tokyo in autumn.)  \n- **秋の夜は涼しくて、星が見えます。** (あきのよわはすずしくて、ほしがみえます。Autumn nights are cool and the stars are visible.)  \n\n### Common mistake  \nA frequent error is confusing **秋 (あき)** with **朝 (あさ, morning)** due to their similar kana readings. Always check the **context** and **kanji** to avoid misusing the word.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:02:42Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0009": {
+      "itemId": "n5_jlpt_0009",
+      "markdown": "### Meaning & Usage  \n**開く (あく)** means \"to open\" (literal or metaphorical) and is commonly used in **neutral/plain** contexts. Travelers might use it for actions like opening doors (ドアを開く), windows (窓を開く), or even figuratively (e.g., 開業する (かいぎょうする) = \"to start a business\"). It’s often used in **present/future** tense, but can also appear in **past** tense (開いた) for events like a shop opening (店が開いた).  \n\n### Typical Patterns  \n- **[Object] + を + 開く**: e.g., ドアを開く (to open the door).  \n- **[Subject] + が + 開く**: e.g., 門が開く (the gate opens).  \n- **Potential form**: 開ける (あける) = \"can open\" (used for things like cans or containers).  \n- **Te-form**: 開いて (あいて) = \"to open (and continue)\" in clauses: e.g., 門が開いて、中が見えた (The gate opened, and I saw inside).  \n\n### More Examples  \n- 部屋のドアが開きました。(へやのドアがあきました。) → *The room door opened.*  \n- 窓を開けてください。(まどをあけてください。) → *Please open the window.*  \n\n### Common Mistake  \nLearners often confuse **開く (あく)** with **開ける (あける)**. **開く** refers to the action of opening (e.g., 門が開く), while **開ける** focuses on the result (e.g., ボトルを開ける = \"to open a bottle\"). Use **開く** for general opening, and **開ける** for specific objects like containers.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:02:57Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0010": {
+      "itemId": "n5_jlpt_0010",
+      "markdown": "### Meaning & usage  \n**開ける (あける)** means *to open* (transitive verb). It is neutral in politeness and commonly used in daily life. Travelers might use it for actions like *opening a hotel door* (ドアを開ける (どあをあける)) or *unsealing a bottle* (ボトルを開ける (ぼとりをあける)). It is often paired with objects that can be physically opened (e.g., 部屋 (へや), 箱 (ばこ)).  \n\n### Typical patterns  \n- **[Object] を 開ける** (e.g., 部屋を開ける (へやをあける) — *to open the room*)  \n- **[Object] を 開けてみる** (e.g., ドアを開けてみる (どあをあけてみる) — *to try opening the door*)  \n- **開ける (て-form)** used in sequences (e.g., 開けて、中を見てください (あけて、なかをみてください) — *Open it and check inside*).  \n\n### More examples  \n- 部屋のドアを開けてください。(へやのどあをあけてください。) — *Please open the room’s door.*  \n- ビールのボトルを開けて、飲んでください。(びーるのぼとりをあけて、のんでください。) — *Open the beer bottle and drink it.*  \n\n### Common mistake  \nLearners often confuse **開ける (あける)** (transitive) with **開く (あく)** (intransitive). For example:  \n- *The door opened* (ドアが開いた (どあがあいた)) uses **開く** (intransitive).  \n- *I opened the door* (ドアを開けた (どあをあけた)) uses **開ける** (transitive).  \nAlways check if the subject *does the action* (transitive) or *is acted upon* (intransitive).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:03:12Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0011": {
+      "itemId": "n5_jlpt_0011",
+      "markdown": "### Meaning & usage  \n**上げる (あげる)** means \"to raise, to lift\" and is a **transitive verb** (requires an object). It’s used in **plain form** (N5 level) and is **neutral in politeness**. Travelers might use it for actions like raising a hand (to signal), lifting luggage, or pointing something upward. The nuance focuses on **upward movement** or **increasing something** (e.g., \"to raise a flag\").  \n\n### Typical patterns  \n- **Object particle を**: ～を上げる (e.g., 手を上げる (てをあげる) = \"to raise one’s hand\").  \n- **Direction particle に**: ～を～に上げる (e.g., ハンカチを頭に上げる (はんかちをあたまにあげる) = \"to raise a handkerchief to one’s head\").  \n- **Te-form あげて**: Used in sequences (e.g., 電話をかけてから手を上げて待つ (でんわをかけてからてをあげてまつ) = \"to call and then raise one’s hand to wait\").  \n\n### More examples  \n- **手を上げてください** (てをあげてください) = \"Please raise your hand.\"  \n- **スーツケースを上げました** (すーつけーすをあげました) = \"I lifted the suitcase.\"  \n\n### Common mistake  \nA frequent error is confusing **上げる** with **下げる (さげる)**, which means \"to lower.\" For example, saying *窓を下げた* (まどをさげた) instead of *窓を開けた* (まどをあけた) for \"opened the window\" (though *開ける* is different). Always check whether the action involves **upward** (上げる) or **downward** (下げる) movement.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:03:26Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0012": {
+      "itemId": "n5_jlpt_0012",
+      "markdown": "### Meaning & usage  \n**朝 (あさ)** means \"morning\" and is a **noun** used in daily and travel contexts. It is **neutral in politeness**, making it suitable for both formal and informal speech. Travelers often use it to describe schedules, like **朝早く (あさはやく)** (\"early morning\") or **朝ご飯 (あさごはん)** (\"breakfast\"). It can also indicate time, such as **朝に (あさに)** (\"in the morning\").  \n\n### Typical patterns  \n- **に** (ni): Indicates time, e.g., **朝に (あさに)** (\"in the morning\").  \n- **から** (kara): Shows duration, e.g., **朝から (あさから)** (\"from the morning onwards\").  \n- **ご飯 (ごはん)** (gohan): Combined with 朝 to form **朝ご飯 (あさごはん)** (\"breakfast\").  \n\n### More examples  \n- **朝に起きます (あさに起きまます)**: I get up in the morning.  \n- **朝ご飯を食べます (あさごはんをたべます)**: I eat breakfast.  \n\n### Common mistake  \nA frequent error is **confusing 朝 with other time markers**, such as **夜 (よる)** (\"night\") or **午前 (ごぜん)** (\"morning\" in formal contexts). Learners might also incorrectly use **で (de)** instead of **に (ni)** when indicating time, e.g., **朝で起きます (あさで起きまます)** (incorrect) instead of **朝に起きます (あさに起きまます)** (correct).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:03:41Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0013": {
+      "itemId": "n5_jlpt_0013",
+      "markdown": "### Meaning & usage  \n**朝御飯 (あさごはん)** means \"breakfast\" and is a **polite, formal** term. The kanji **御飯 (ごはん)** in **朝御飯** adds formality compared to the casual **朝食 (ちょうしょく)**. Travelers might use it in polite contexts, such as ordering at a restaurant or discussing meals with locals. It’s commonly used in Japan, especially in traditional or formal settings.  \n\n### Typical patterns  \n- **～を食べる (～をたべる)**: \"to eat [something]\" (e.g., 朝御飯を食べる).  \n- **～にいく (～にいく)**: \"to go to [a place]\" (e.g., 朝御飯にいく).  \n- **～が好き (～がすき)**: \"like [something]\" (e.g., 朝御飯が好き).  \n\n### More examples  \n- **ホテルで朝御飯を食べる (ホテルであさごはんをたべる)**: \"I eat breakfast at the hotel.\"  \n- **朝御飯にいく予定です (あさごはんにいくよていです)**: \"I plan to go to breakfast.\"  \n\n### Common mistake  \nA frequent error is confusing **朝御飯 (あさごはん)** with **朝食 (ちょうしょく)**. While both mean \"breakfast,\" **朝御飯** is **more formal and specific to meals**, while **朝食** is a general term. Overusing **朝御飯** in casual contexts (e.g., with friends) may sound overly polite or unnatural.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:03:54Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0014": {
+      "itemId": "n5_jlpt_0014",
+      "markdown": "### Meaning & usage  \n**明後日 (あさって)** means \"the day after tomorrow\" and is used in both formal and informal contexts. It’s commonly used by travelers to refer to future plans, such as flights, meetings, or activities. The term is neutral in politeness, so it works in most situations.  \n\n### Typical patterns  \n- **[Time] + に** (e.g., 明後日**に**出発する) – to indicate a specific day.  \n- **[Time] + は** (e.g., 明後日**は**休日です) – to contrast with other days.  \n- Combined with **～に** (e.g., 会議**に**出席する) or **～の** (e.g., 明後日**の**予定).  \n\n### More examples  \n- **明後日 (あさって)は東京 (とうきょう)へ出発 (しゅっぱつ)します。**  \n  *I will depart for Tokyo the day after tomorrow.*  \n- **明後日 (あさって)の朝 (あさ)に観光 (かんこう)します。**  \n  *We will go sightseeing the day after tomorrow’s morning.*  \n\n### Common mistake  \nA frequent error is confusing **明後日 (あさって)** with **後日 (こうじつ)**, which means \"later\" (not a specific day). Learners might incorrectly use **後日** when referring to a specific future day, leading to misunderstandings. Always use **明後日** for \"the day after tomorrow\" and **後日** for vague future references.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:04:09Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0015": {
+      "itemId": "n5_jlpt_0015",
+      "markdown": "### Meaning & usage  \n**足 (あし)** means \"foot\" or \"leg.\" It is a **neutral** word used in **everyday conversation** and **travel contexts** (e.g., describing injuries, transportation, or body parts). Travelers might say **足が痛い (あしがいたい)** (\"my foot hurts\") or **足を洗う (あしをあらう)** (\"to wash one’s feet\"). It is **not formal** and is used in both polite and casual speech.  \n\n### Typical patterns  \n- **が** for subject: **足が痛い (あしがいたい)** (\"my foot hurts\").  \n- **を** for object: **足を踏む (あしをふむ)** (\"to step on someone’s foot\").  \n- **に** for location: **足に傷がある (あしにきずがある)** (\"there’s a wound on my foot\").  \n\n### More examples  \n- **足が痛くて歩けません。** (あしがいたくてあるくことができません。)  \n  *My foot hurts, so I can’t walk.*  \n- **電車で足を踏まれました。** (でんしゃであしをふまれました。)  \n  *I was stepped on by someone on the train.*  \n\n### Common mistake  \nA frequent error is confusing **足 (あし)** with **脚 (あし)**. While both mean \"leg,\" **脚** is **more formal** and used in **technical or written contexts** (e.g., **脚の筋肉 (あしのきんにく)** = \"leg muscles\"). In **casual speech**, **足** is the correct choice.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:04:26Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0016": {
+      "itemId": "n5_jlpt_0016",
+      "markdown": "### Meaning & usage  \n**明日 (あした)** is a **noun** meaning \"tomorrow.\" It is **neutral in politeness** and can be used in both formal and informal contexts. Travelers often use it when discussing schedules, like booking tickets or planning activities (e.g., *明日は東京へ行きますか？* — \"Are you going to Tokyo tomorrow?\"). It is commonly used in **everyday conversation** and does not require changes for formality.  \n\n### Typical patterns  \n- **～に** (to indicate time): *明日に会議があります* (There is a meeting tomorrow).  \n- **～は** (as a topic marker): *明日は雨が降るかもしれません* (It might rain tomorrow).  \n- **Questions**: *明日はどこへ行きますか？* (Where are you going tomorrow?).  \n\n### More examples  \n1. **明日は東京へ飛行機で行きます** (あしたはとうきょうへひこうきでいきます) — \"I will go to Tokyo by plane tomorrow.\"  \n2. **明日は会議がありますから、早く寝ましょう** (あしたはかいぎがありますから、はやくねましょう) — \"Since there is a meeting tomorrow, let’s go to bed early.\"  \n\n### Common mistake  \nA frequent error is **confusing あした with きょう (today)** or **あさって (the day after tomorrow)**. Learners may also mistakenly use **で** instead of **に** when indicating the time of an event (e.g., *会議は明日で* ❌ vs. *会議は明日に* ✅). Always use **に** with あした to mark time.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:04:39Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0017": {
+      "itemId": "n5_jlpt_0017",
+      "markdown": "### Meaning & usage  \n**あそこ** (あそこ) means \"there, over there, that place\" and is used to refer to something not near the speaker or listener. It has a **neutral politeness level**, making it suitable for both casual and formal contexts. Travelers often use it to point out distant landmarks, directions, or locations (e.g., *あそこが駅です* (あそこがえきです) — \"That over there is the station\").  \n\n### Typical patterns  \n- **Particles**: Used with **に** (to/at), **が** (subject), or **は** (topic marker).  \n- **Sentence patterns**:  \n  - *～があります* (there is/are) — *あそこにレストランがあります* (あそこにれすとらんがあります) — \"There is a restaurant over there.\"  \n  - *～に行きます* (go to) — *あそこに行きましょう* (あそこにいきましょう) — \"Let’s go over there.\"  \n\n### More examples  \n1. *あそこが私のホテルです* (あそこがわたしのホテルです) — \"That over there is my hotel.\"  \n2. *あそこは危ないから近づかないで* (あそこはあぶないからちかづかないで) — \"Don’t get close to that place over there because it’s dangerous.\"  \n\n### Common mistake  \nA frequent error is confusing **あそこ** with **そこ** (そこ) (\"there, this place\") or **こちら** (こちら) (\"this way, here\"). **あそこ** emphasizes **distance** (far from both speaker and listener), while **そこ** refers to something closer to the listener. For example, if a restaurant is near the listener, say *そこがレストランです* (そこがれすとらんです) — \"That (near you) is the restaurant.\"",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:04:53Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0018": {
+      "itemId": "n5_jlpt_0018",
+      "markdown": "### Meaning & Usage  \n**遊ぶ (あそぶ)** means \"to play,\" \"to spend time pleasantly,\" or \"to hang out.\" It is a **plain form** verb (dictionary form), commonly used in **casual conversations**. Travelers might use it to describe activities like visiting parks, playing games, or relaxing with friends. For example, *「子供たちは遊園地で遊んでいます」* (Children are playing at the amusement park). Note that it can also imply leisurely activities, not just physical play.  \n\n### Typical Patterns  \n- **～に遊ぶ** (to play at/in a place): *「テーマパークで遊ぶ」* (to play at the theme park).  \n- **～と遊ぶ** (to play with someone): *「友達と遊ぶ」* (to play with friends).  \n- **遊ぶ＋てみる** (to try playing): *「新しいゲームを遊んでみた」* (I tried playing a new game).  \n\n### More Examples  \n- **「週末は家族と公園で遊ぶ予定です。」** (This weekend, I plan to play with my family at the park.)  \n- **「猫と遊ぶのが好きです。」** (I like to play with cats.)  \n\n### Common Mistake  \nA frequent error is confusing **遊ぶ (あそぶ)** with **遊戯 (ゆうぎ)**, which means \"game\" or \"game show.\" While both relate to play, **遊ぶ** is much broader, covering leisure activities, while **遊戯** is specific to games or contests. Avoid using **遊戯** unless referring to structured games like board games or competitions.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:05:08Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0019": {
+      "itemId": "n5_jlpt_0019",
+      "markdown": "### Meaning & usage  \n**暖かい (あたたかい)** means \"warm\" and is used to describe temperature (e.g., weather, food, or clothing) or emotional warmth (e.g., a kind person). It is a **neutral politeness level** adjective, suitable for both casual and formal contexts. Travelers might use it when describing weather (e.g., \"今日は暖かいです\" (Today is warm)) or when asking for warm clothing (\"暖かい服が必要ですか？\" (Do you need warm clothes?)).  \n\n### Typical patterns  \n- **[Noun] + が + 暖かい** (e.g., \"この部屋が暖かい\" (This room is warm)).  \n- **[Noun] + で + 暖かい** (e.g., \"このコーヒーで暖かい\" (This coffee is warm)).  \n- **[Verb] + てください** (e.g., \"暖かくしてください\" (Please be warm — used in requests)).  \n- **[Noun] + すぎる** (e.g., \"暖かすぎる\" (Too warm)).  \n\n### More examples  \n1. **今日は暖かいです (きょうはあたたかいです)** — \"It’s warm today.\"  \n2. **この毛布はとても暖かいです (このもうふはとてもあたたかいです)** — \"This blanket is very warm.\"  \n\n### Common mistake  \nA frequent error is confusing **暖かい (あたたかい)** with **暖める (あたためる)**, which means \"to warm up\" (a verb). Use **暖かい** for describing temperature or feelings, and **暖める** for actions like heating food or warming hands.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:05:21Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0020": {
+      "itemId": "n5_jlpt_0020",
+      "markdown": "### Meaning & usage  \n**頭 (あたま)** means \"head\" (literal) or \"top/beginning\" (figurative). It is a neutral, common noun used in everyday speech. Travelers might use it in phrases like **頭が痛い (かしいがいたい)** (\"headache\") or **頭から足まで (あたまからあしまで)** (\"from head to toe\"). It is not inherently polite or formal, but can be used in polite contexts with appropriate verbs (e.g., **頭が痛いです (かしいがいたいです)**).  \n\n### Typical patterns  \n- **[頭]が...** (subject marker): e.g., **頭が痛い (かしいがいたい)** (\"my head hurts\").  \n- **[頭]を...** (object marker): e.g., **頭を下げる (あたまをさげる)** (\"to bow\").  \n- **[頭]から...** (starting point): e.g., **頭から足まで (あたまからあしまで)** (\"from head to toe\").  \n\n### More examples  \n- **彼の頭はとても大きいです。** (かれのあたまはとてもおおきいです。) — \"His head is very big.\"  \n- **この服は頭から足まで黒いです。** (このふくはあたまからあしまでくろいです。) — \"This outfit is black from head to toe.\"  \n\n### Common mistake  \nA frequent error is confusing **頭 (あたま)** with **首 (くび)** (\"neck\") or **顔 (かお)** (\"face\"). Learners may also mistakenly use **に** instead of **が** in sentences like **頭が痛い** (correct) vs. **頭に痛い** (incorrect). Always use **が** for stating a condition or state.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:05:36Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0021": {
+      "itemId": "n5_jlpt_0021",
+      "markdown": "### Meaning & usage  \n**新しい (あたらしい)** means \"new\" and is an **i-adjective** (plain form: あたらしい, polite: あたらしいです). It is **neutral in politeness** and commonly used in casual and formal speech. Travelers use it to describe **new items** (e.g., \"新しいホテル\" (しんしゅうてき ホテル, new hotel)) or **recent changes** (e.g., \"新しい駅\" (しんしゅうてき えき, new station)).  \n\n### Typical patterns  \n- **[新しい] + [noun]**: e.g., 新しいバッグ (しんしゅうてき バッグ, new bag).  \n- **[新しい] + です/ます**: e.g., これは新しいです (これは しんしゅうてき です, This is new).  \n- **[新しい] + ない**: e.g., これは新しいない (This is not new).  \n\n### More examples  \n- あの新しい駅はどこですか？ (あの しんしゅうてき えきは どこですか？)  \n  *Where is that new station?*  \n- 新しいバッグがほしいです。 (しんしゅうてき バッグが ほしかいです。)  \n  *I want a new bag.*  \n\n### Common mistake  \nLearners often confuse **新しい (あたらしい)** with **新し (しんし)**, a **stem form** of the adjective used in classical Japanese or in fixed phrases (e.g., 新しい vs. 新し). However, **新し** is rarely used in modern conversation, so **新しい** is the correct form for everyday usage.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:05:53Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0022": {
+      "itemId": "n5_jlpt_0022",
+      "markdown": "### Meaning & Usage  \n**あちら (あちら)** means \"that way\" or \"over there\" and is used politely. It’s commonly used by travelers to point directions or refer to distant objects. The politeness level is neutral (standard Japanese), not overly formal. For example, a tourist might say *あちらへ行ってください* (Please go that way) to guide someone.  \n\n### Typical Patterns  \n- **Particles**: Often used with **へ** (toward) or **に** (to), e.g., *あちらへ* (to that direction), *あちらに* (to that place).  \n- **Sentence structure**: Can be the subject or object, e.g., *あちらが駅です* (That over there is the station).  \n\n### More Examples  \n- **あちらへ行ってください** (あちらへ いって ください) — *Please go that way*.  \n- **あちらがレストランです** (あちらが レストランです) — *That over there is the restaurant*.  \n\n### Common Mistake  \nA frequent error is confusing **あちら** with **こちら** (this way). **あちら** refers to \"that\" (distant), while **こちら** refers to \"this\" (near the speaker). Mixing them can cause confusion in directions or references.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:06:06Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0023": {
+      "itemId": "n5_jlpt_0023",
+      "markdown": "### Meaning & usage  \n**熱い (あつい)** means \"hot\" for physical objects (e.g., food, drinks, weather). It is **neutral in politeness** and commonly used by travelers to describe **hot soup (熱いスープ), bathwater (熱いお湯), or spicy food**. Nuance: It can also imply **passion or intensity** (e.g., 熱い恋 (あついこい) = \"passionate love\"), but this is less common for N5 learners.  \n\n### Typical patterns  \n- **[Noun]が熱い** (The [object] is hot): e.g., コーヒーが熱い (ko-hi ga atsui, \"The coffee is hot\").  \n- **[Verb]に熱い** (to be hot [in a situation]): e.g., 夏は熱い (natsu wa atsui, \"Summer is hot\").  \n- **とても熱い** (very hot): e.g., とても熱いお風呂 (totemo atsui o-furo, \"Very hot bath\").  \n\n### More examples  \n- お茶が熱いので、ちょっと待ってください。(O-cha ga atsui node, chotto matte kudasai.)  \n  → \"The tea is hot, so please wait a moment.\"  \n- お風呂の水が熱いです。(O-furo no mizu ga atsui desu.)  \n  → \"The bathwater is hot.\"  \n\n### Common mistake  \nLearners often confuse **熱い (atsui)** with **暖かい (atatakai)**, which means \"warm.\" For example, saying *\"このお湯は暖かいです\"* (kono o-yu wa atatakai desu, \"This water is warm\") is correct, but using **熱い** for \"warm\" would sound unnatural. Always use **熱い** for **extreme heat** and **暖かい** for **mild warmth**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:06:22Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0024": {
+      "itemId": "n5_jlpt_0024",
+      "markdown": "### Meaning & usage  \n**厚い (あつい)** is a **na-adjective** (noun-modifying adjective) primarily meaning **\"thick\"** (e.g., thick soup, thick book) or **\"deep\"** (e.g., deep feelings). It can also carry a **nuanced meaning of \"kind\" or \"warm-hearted\"** when describing people (e.g., 厚い心 (あついこころ) = \"kind heart\"). The politeness level is neutral, suitable for both casual and formal contexts. Travelers might use it to describe **food textures** (e.g., 厚い味噌汁 (あついみそしる) = \"thick miso soup\") or **emotional depth** (e.g., 厚い友情 (あついゆうじょう) = \"deep friendship\").  \n\n### Typical patterns  \n- **Noun + が + 厚い**: Describes a subject’s thickness or depth (e.g., その本は厚い (そのほんはあつい) = \"That book is thick\").  \n- **Noun + に + 厚い**: Used for abstract qualities like kindness (e.g., 彼は厚い人 (かれはあついひと) = \"He is a kind person\").  \n- **Adverb + 厚い**: For emphasis (e.g., とても厚い (とてもあつい) = \"Very thick\").  \n\n### More examples  \n1. **このスープはとても厚いです。** (このすうぷはとてもあついです。)  \n   *This soup is very thick.*  \n2. **彼女の心はとても厚いです。** (かれのこころはとてもあついです。)  \n   *Her heart is very kind.*  \n\n### Common mistake  \nLearners often confuse **厚い (あつい)** with **熱い (あつい)** (\"hot\" or \"warm\"). While both share the same kana reading, their meanings are unrelated. For example, **熱いスープ** (あついすうぷ) = \"hot soup,\" whereas **厚いスープ** (あついすうぷ) = \"thick soup.\" Always check context to avoid mixing these homonyms.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:06:42Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0025": {
+      "itemId": "n5_jlpt_0025",
+      "markdown": "### Meaning & usage  \n**あっち** (あっち) means \"over there\" and is used to point to something distant from the speaker. It is **casual** and **impolite**, so travelers should avoid using it in formal situations (e.g., with strangers or in service contexts). Common in everyday speech, such as asking directions in markets or train stations.  \n\n### Typical patterns  \n- **に** (to/at): e.g., *あっちにあります* (It’s over there).  \n- **が** (subject): e.g., *あっちが駅です* (That over there is the station).  \n- **へ** (toward): e.g., *あっちへ行きます* (Going over there).  \n\n### More examples  \n- *あっちにトイレがありますか？* (あっちにトイレがありますか？) — *Is there a toilet over there?*  \n- *あっちがホテルです。* (あっちがホテルです。) — *That over there is the hotel.*  \n\n### Common mistake  \nLearners often confuse **あっち** with **こっち** (this side) or **そっち** (that side), leading to miscommunication. For example, saying *あっちが駅です* when pointing to *そっち* (that side) could confuse the listener. Always confirm the direction visually or with additional context.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:06:54Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0026": {
+      "itemId": "n5_jlpt_0026",
+      "markdown": "### Meaning & usage  \n**後 (あと)** primarily means *afterwards, later, or in the future*. It is a **neutral** word (used in both formal and informal contexts). Travelers often use it to refer to **time after an event** (e.g., *after the train arrives*) or **remaining quantity** (e.g., *the rest of the money*). It can also express **future plans** (*in the future*) or **since then** (*since the meeting*).  \n\n### Typical patterns  \n- **～の後** (after something): e.g., 電車の後 (after the train).  \n- **～に後** (later): e.g., 1時間後 (1 hour later).  \n- **～から後** (from then on): e.g., 会議から後 (after the meeting).  \n- **あとで** (later): e.g., あとで電話します (I’ll call you later).  \n\n### More examples  \n- 並ぶのを待ってください。電車が来る**後**に並びます。(Please wait in line. You’ll queue **after** the train arrives.)  \n- 旅行の**後**、日本語をもっと勉強します。(**After** the trip, I’ll study Japanese more.)  \n\n### Common mistake  \nLearners often confuse **後 (あと)** with the **particle あと** (which means *after* in time expressions). For example, saying *1時間あと* instead of *1時間後* (1 hour later). Always use **後** as a **noun** with particles like **に** or **が**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:07:07Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0027": {
+      "itemId": "n5_jlpt_0027",
+      "markdown": "### Meaning & usage  \n**あなた** (あなた) means \"you\" and is a direct, informal pronoun. It is **neutral in politeness level** (neither formal nor extremely polite) and is commonly used in **casual conversations** with friends, family, or in service contexts (e.g., a shop employee addressing a customer). Travelers may use it in **short, direct interactions** like asking for directions or confirming details, but avoid it in formal settings where honorifics (e.g., **ご** or **様**) are preferred.  \n\n### Typical patterns  \n- **あなたに** (to/for you): e.g., *この本はあなたにあげます* (I'll give you this book).  \n- **あなたが** (you are/you): e.g., *あなたが好き* (I like you).  \n- **あなたと** (with you): e.g., *あなたと話すのが好き* (I like talking with you).  \n- **あなたは** (you are): e.g., *あなたはどこに住んでいますか？* (Where do you live?).  \n\n### More examples  \n1. *あなたはどこへ行くの？* (あなたは どこ へ いく の？) — *Where are you going?*  \n2. *この切符はあなたに合っていますか？* (この きっぷ は あなた に あって います か？) — *Does this ticket fit you?*  \n\n### Common mistake  \nA frequent error is **using あなた in formal situations** (e.g., with strangers, in business settings, or with elders). This can sound **rude or overly direct**. Instead, use **敬語 (keigo)** or **title-based forms** (e.g., *先生* (sensei) or *様* (sama)) to maintain politeness.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:07:24Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0028": {
+      "itemId": "n5_jlpt_0028",
+      "markdown": "### Meaning & usage  \n**兄 (あに)** means \"older brother\" and is used in **humble form** when referring to one's own older brother (e.g., in self-introductions or when discussing family). It is **polite** but not overly formal, suitable for everyday conversation. Travelers might use it when introducing family members in Japan, though it is less common in casual interactions with strangers.  \n\n### Typical patterns  \n- **兄がいます** (I have an older brother) — used to state possession.  \n- **兄と** (with my older brother) — used with particles like と (with) or が (subject).  \n- **兄は…** (My older brother is…) — common in descriptions.  \n\n### More examples  \n1. **私の兄は東京に住んでいます** (Watashi no **あに** wa **とうきょう** ni **すんでいます**).  \n   *My older brother lives in Tokyo.*  \n2. **兄と一緒に行きます** (**あに** to **いっしょ** ni **いきます**).  \n   *I will go with my older brother.*  \n\n### Common mistake  \nLearners often confuse **兄 (あに)** with **弟 (おとうと)** (younger brother) or forget to use the humble form when referring to their own family. For example, saying **彼の兄** (his older brother) is correct, but **私の兄** (my older brother) is already in humble form and should not be altered.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:07:37Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0029": {
+      "itemId": "n5_jlpt_0029",
+      "markdown": "### Meaning & usage  \n**姉 (あね)** means \"(my) older sister\" and is **neutral in politeness**. It is **commonly used in everyday speech** and by travelers when discussing family members. The term is **not inherently humble**, but in formal contexts, お姉さん (おねえさん) is more polite. Travelers might use 姉 to refer to their own older sister in casual conversations.  \n\n### Typical patterns  \n- **Subject marker が**: 姉**が**います (I have an older sister).  \n- **Object marker を**: 姉**を**見ました (I saw my older sister).  \n- **Directional particle に**: 姉**に**会いたい (I want to meet my older sister).  \n- **With と**: 姉**と**遊ぶ (to play with my older sister).  \n\n### More examples  \n1. 私の姉は東京に住んでいます。(Watashi no **姉 (あね)** wa Tōkyō ni **住んでいます (すんでいます)**.)  \n   *My older sister lives in Tokyo.*  \n\n2. 姉と今夜映画を見に行きます。(**姉 (あね)** to kon'ya **映画 (えいが)** wo **見 (み)** ni **行きます (いきます)**.)  \n   *I'm going to see a movie with my older sister tonight.*  \n\n### Common mistake  \n**Mixing 姉 (あね) with ねえさん (ねえさん)**: Learners may confuse 姉 (a neutral term for \"older sister\") with ねえさん (a **polite or affectionate** term for \"older sister\" or \"older brother/sister,\" often used in casual speech). Use 姉 for general references and ねえさん for more familiar or affectionate contexts.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:08:01Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0030": {
+      "itemId": "n5_jlpt_0030",
+      "markdown": "### Meaning & usage  \n**アパート (apartment)** refers to a rental apartment in Japan, typically a multi-unit building where each unit is individually rented. It is **neutral in politeness** and commonly used in both casual and formal contexts. Travelers might use it when asking about accommodations (e.g., *「アパートに住んでいますか？」* — \"Do you live in an apartment?\") or describing locations (e.g., *「駅から近いアパートを探しています」* — \"I’m looking for an apartment near the station\").  \n\n### Typical patterns  \n- **に/で**: Indicates location (*アパートに住む* — \"to live in an apartment\"; *アパートで生活する* — \"to live life in an apartment\").  \n- **が**: Used to describe the apartment itself (*アパートが好き* — \"I like living in an apartment\").  \n- **を**: Rare, but used in contexts like *アパートを借りる* (to rent an apartment).  \n\n### More examples  \n1. **このアパートは静かですか？** (Kono apāto wa shizuka desu ka?) — *Is this apartment quiet?*  \n2. **彼は東京のアパートで一人暮らしをしています。** (Kare wa Tōkyō no apāto de hitori kurashi o shite imasu.) — *He lives alone in an apartment in Tokyo.*  \n\n### Common mistake  \nA frequent error is confusing **アパート** with **マンション (mansion)**. While both mean \"apartment,\" **マンション** typically refers to a **condominium** (owned by residents, often with shared amenities), whereas **アパート** is usually **rented** and managed by a landlord. Use **マンション** for upscale, owner-occupied buildings and **アパート** for standard rental units.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:08:15Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0031": {
+      "itemId": "n5_jlpt_0031",
+      "markdown": "### Meaning & usage  \n**あの (ano)** is a demonstrative pronoun meaning **\"that over there\"** or **\"like that, that way\"**. It’s **informal** and used in casual speech. Travelers often use it to **point out distant objects** (e.g., *あのレストラン (ano resutoran) – \"that restaurant over there\"*) or to **hesitate** (e.g., *あの… (ano…)* – \"um…\"). It’s neutral in politeness but can sound abrupt if overused.  \n\n### Typical patterns  \n- **あの + noun**: *あの駅 (ano eki)* – \"that station\"  \n- **あの + は/が**: *あの本は (ano hon wa)* – \"that book (is…)\"  \n- **あの + ～ように**: *あのようにしてください (ano yō ni shite kudasai)* – \"do it like that\"  \n- **あの…** (hesitation): *あの…、すみません (ano…, sumimasen)* – \"Excuse me…\"  \n\n### More examples  \n- *あの、どこですか？ (Ano, doko desu ka?)* – \"Excuse me, where is [it]?\"  \n- *あの服、好きですか？ (Ano fuku, suki desu ka?)* – \"Do you like that outfit?\"  \n\n### Common mistake  \nLearners often confuse **あの (ano)** with **その (sono)** (\"that\" for closer objects) or **これ (kore)** (\"this\"). Overusing **あの** for hesitation can make speech sound **unclear or overly apologetic**. Use it sparingly and pair with polite verbs (*ください*, *できますか?*) for smoother interactions.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:08:34Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0032": {
+      "itemId": "n5_jlpt_0032",
+      "markdown": "### Meaning & usage  \n**浴びる (あびる)** means \"to bathe, to shower\" and is commonly used in **casual contexts** (plain form). It’s **neutral in politeness**, so it can be used in both daily conversations and travel situations. Travelers might use it when talking about **hotel showers**, **public baths (onsen)**, or **rain** (e.g., 雨に浴びる = \"to be caught in the rain\"). The nuance often implies **full-body immersion** (like in a bath) rather than just washing.  \n\n---\n\n### Typical patterns  \n- **Verb + に/で**: Used with particles to specify **location** or **method** (e.g., シャワーを浴びる (to take a shower), お風呂に浴びる (to bathe in the bathtub)).  \n- **Te-form**: 浴びている (e.g., 今、シャワーを浴びている = \"I’m taking a shower now\").  \n- **With nouns**: Often paired with **bath-related nouns** (お風呂, シャワー, 温泉).  \n\n---\n\n### More examples  \n1. **シャワーを浴びました。(シャワーをあびました。)**  \n   *I took a shower.*  \n2. **温泉に浴びたいです。(おんせんにあびたいです。)**  \n   *I want to bathe in a hot spring.*  \n\n---\n\n### Common mistake  \nA frequent error is **confusing 浴びる with 入る (いる)**, which means \"to enter.\" For example, saying *お風呂に入る* (to enter the bath) instead of *お風呂に浴びる* (to bathe in the bath). While both are grammatically correct, **浴びる emphasizes the act of bathing**, while **入る focuses on the action of entering**. Use **浴びる** when describing the **experience of bathing**, and **入る** when referring to **entering a space**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:08:59Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0033": {
+      "itemId": "n5_jlpt_0033",
+      "markdown": "### Meaning & usage  \n**危ない (あぶない)** means \"dangerous\" or \"critical\" and is used to describe situations or objects that pose a risk. It is **casual** in tone, making it common in informal speech (e.g., among friends or in travel contexts). Travelers might use it to warn others about unsafe areas, like \"危ない場所に近づかないで\" (Don’t go near the dangerous area). It can also describe critical conditions, such as \"彼の状態は危ない\" (His condition is critical).  \n\n### Typical patterns  \n- **Noun + が/は + 危ない**: Used to describe a subject (e.g., \"この道は危ない\" (This road is dangerous)).  \n- **～すぎる**: Emphasizes extreme danger (e.g., \"危ないすぎる\" (Too dangerous)).  \n- **～に注意する**: Warns about danger (e.g., \"危ないことに注意する\" (Be careful of the danger)).  \n\n### More examples  \n- **この橋は危ないよ。(このはしはあぶないよ。)** → \"This bridge is dangerous.\"  \n- **病院に急いでいる。(びょういんにせっそくしている。)** → \"We’re rushing to the hospital because his condition is critical.\"  \n\n### Common mistake  \nA frequent error is confusing **危ない (あぶない)** with **危険 (きけん)**. While both mean \"dangerous,\" **危険** is **formal** and often used in written or official contexts (e.g., \"危険な作業\" (dangerous work)). **危ない** is **spoken** and more casual, so using **危険** in informal speech may sound stiff.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:09:15Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0034": {
+      "itemId": "n5_jlpt_0034",
+      "markdown": "### Meaning & usage  \n**甘い (あまい)** primarily means *sweet* (in taste) or *generous* (in attitude). It is a **neutral** adjective, commonly used in everyday speech. Travelers might use it to describe **food** (e.g., 甘い (あまい) お菓子 (おかし) = sweet candy) or **people** (e.g., 甘い (あまい) 人 (ひと) = generous person). The word is **not** used for \"sweet\" in abstract contexts (e.g., \"sweet music\")—that would use 甘い (あまい) is reserved for literal or behavioral meanings.  \n\n### Typical patterns  \n- **Adjective + noun**: 甘い (あまい) + noun (e.g., 甘い (あまい) お菓子 (おかし)).  \n- **Negative form**: 甘くない (あまくない) (e.g., 甘くない (あまくない) お酒 (さけ) = not sweet wine).  \n- **Te-form**: 甘くて (あまくて) (e.g., 甘くて (あまくて) おいしい (おいしい) = sweet and delicious).  \n\n### More examples  \n1. **甘い (あまい) お菓子 (おかし) は、とてもおいしい (おいしい) です。**  \n   - *Sweet candy is very delicious.*  \n2. **彼 (かれ) は、甘い (あまい) 人 (ひと) です。**  \n   - *He is a generous person.*  \n\n### Common mistake  \nA frequent error is using **甘い (あまい)** to describe **non-food** sweetness (e.g., \"sweet music\" or \"sweet memories\"). This is incorrect—**甘い (あまい)** is only used for **literal sweetness** (food) or **generosity** (behavior). For abstract \"sweetness,\" use **甘い (あまい)** is not appropriate; instead, use **優しい (やさしい)** (kind) or **心地よい (こころよい)** (pleasant).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:09:36Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0035": {
+      "itemId": "n5_jlpt_0035",
+      "markdown": "### Meaning & usage  \n**余り (あまり)** means \"not very\" (as an adverb) or \"surplus\" (as a noun). It is neutral in politeness and commonly used in everyday speech. Travelers might say **あまり時間がありません** (not much time) or **あまりお金がありません** (not much money). As a noun, **余り** refers to \"surplus\" (e.g., **余り物** (あまりもの) = surplus items).  \n\n### Typical patterns  \n- **あまり＋adjective**: e.g., **あまり美味しくありません** (not very tasty).  \n- **あまり＋ない**: e.g., **あまり分かりません** (not very clear).  \n- **あまり＋noun＋が/を**: e.g., **あまり時間がありません** (not much time), **余りの物がありません** (no surplus items).  \n\n### More examples  \n- **あまりお金がありません** (あまり かねが ありません) → *I don’t have much money.*  \n- **ホテルにタオルの余りがあります** (ホテル に タオル の あまり が あります) → *The hotel has a surplus of towels.*  \n\n### Common mistake  \nLearners often confuse **あまり** with **あまりに**. **あまりに** is a particle used for emphasis (e.g., **あまりにも大きい** (あまりにも おおきい) = *too big*), while **あまり** alone means \"not very\" or \"surplus.\" Using **あまり** where **あまりに** is needed (or vice versa) creates unnatural sentences.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:09:53Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0036": {
+      "itemId": "n5_jlpt_0036",
+      "markdown": "### Meaning & usage  \n**雨 (あめ)** means \"rain\" and is a **noun**. It is **neutral in politeness** and commonly used in both casual and formal contexts. Travelers often use it to discuss weather (e.g., \"It’s raining today\" — 今日は雨が降っています), check forecasts, or describe experiences like getting wet (\"I got soaked in the rain\" — 雨に濡れました).  \n\n### Typical patterns  \n- **が** (subject marker): 雨が降っています (It is raining).  \n- **で** (cause/reason): 雨で道が滑っています (The road is slippery because of the rain).  \n- **に** (direction/agent): 雨に濡れました (I got wet in the rain).  \n\n### More examples  \n1. **今日は雨が降っています** (Kyou wa ame ga fute imasu) — \"It is raining today.\"  \n2. **傘 (かさ)を忘れましたので、雨に濡れました** (Kasa o wasuremashita node, ame ni nuremashita) — \"I forgot my umbrella, so I got wet in the rain.\"  \n\n### Common mistake  \nA frequent error is using **に** instead of **が** when stating the subject of the sentence. For example, saying **雨に降っています** (ame ni fute imasu) instead of the correct **雨が降っています** (ame ga fute imasu). Always use **が** to mark the subject (雨) in such cases.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:10:07Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0037": {
+      "itemId": "n5_jlpt_0037",
+      "markdown": "### Meaning & usage  \n飴 (あめ) means **(hard) candy** and is a common snack in Japan. It is **neutral in politeness** and widely used by travelers, often purchased from vending machines, convenience stores, or street vendors. It is also a popular gift item.  \n\n### Typical patterns  \n- **を** (object marker): 飴を食べる (to eat candy).  \n- **で** (location/tool): 飴を買う (to buy candy).  \n- **に** (exchange): お金に変える (to exchange money for candy).  \n\n### More examples  \n- 駅の自動販売機で飴を買いました。(I bought candy from the vending machine at the station.)  \n- 子供は飴を食べました。(The child ate candy.)  \n\n### Common mistake  \nA frequent error is confusing **飴 (あめ)** with **甘い (ama-i)**, which means \"sweet\" (in taste or character). While both relate to sweetness, **飴** is a specific item, not an adjective. Learners may mistakenly say *\"この飴は甘いです\"* (This candy is sweet) without issue, but using **甘い** incorrectly in other contexts (e.g., *\"彼は甘い人です\"* (He is a sweet person)) is a common mistake.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:10:22Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0038": {
+      "itemId": "n5_jlpt_0038",
+      "markdown": "### Meaning & usage  \n**洗う (あらう)** means \"to wash\" and is a **transitive verb** (requires an object). It is **neutral in politeness** (plain form) but can be used in casual or formal contexts depending on the situation. Travelers might use it when discussing washing clothes, hands, or dishes. For example, in a hotel, you might say *シャツを洗います (I will wash my shirt)*.  \n\n### Typical patterns  \n- **洗う (to wash)**: Used with **を** for the object (e.g., *手を洗う (to wash hands)*).  \n- **洗った (washed)**: Past tense (e.g., *服を洗った (I washed my clothes)*).  \n- **洗うのが好き (like to wash)**: Expressing preference (e.g., *髪を洗うのが好きです (I like washing my hair)*).  \n\n### More examples  \n1. *タオルを洗います (I will wash the towel).*  \n   → **(Tao-ru o ara-imasu)**: *I will wash the towel.*  \n2. *トイレに手を洗ってください (Please wash your hands in the restroom).*  \n   → **(Toire ni te o ara-te kudasai)**: *Please wash your hands in the restroom.*  \n\n### Common mistake  \nA frequent error is **using the wrong particle**. Since **洗う** is a transitive verb, it **must** take **を** for the object (e.g., *服を洗う*), not **に** or **が**. For example, *服に洗う* (incorrect) or *服が洗う* (incorrect) are both wrong. Always use **を** when specifying what is being washed.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:10:39Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0039": {
+      "itemId": "n5_jlpt_0039",
+      "markdown": "### Meaning & Usage  \n**在る (ある)** means \"to be\" (for inanimate objects) or \"to have\" (for possession). It is a **plain form** verb, used in **casual speech**. Travelers often use it to describe locations (e.g., \"There is a hotel here\") or to state possession (e.g., \"I have a passport\"). It is **not polite**, so in formal contexts, **あります (arimasu)** is used instead.  \n\n### Typical Patterns  \n- **～に** (location): e.g., *駅にあります* (The station is here).  \n- **～が** (subject marker for existence): e.g., *本がありません* (There is no book).  \n- **～と** (listing items): e.g., *ペンとノートがあります* (I have a pen and notebook).  \n- **～を持っている** (possessing something): e.g., *パスポートを持っています* (I have a passport).  \n\n### More Examples  \n- *ホテルにプールがあります* (ホテルにプールがあります) — *There is a pool at the hotel.*  \n- *駅が近くにあります* (駅が近くにあります) — *The station is nearby.*  \n\n### Common Mistake  \nLearners often confuse **ある** with **いる (いる)**, which is used for **living things** (e.g., people, animals). For example, *猫がいます* (There is a cat) uses **いる**, not **ある**. Always check if the subject is inanimate (use **ある**) or animate (use **いる**).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:10:52Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0040": {
+      "itemId": "n5_jlpt_0040",
+      "markdown": "### Meaning & usage  \n**有る (ある)** means \"to be\" (for existence) or \"to have\" (for possession). It is a **neutral, plain form** verb, commonly used in informal speech. Travelers use it to describe availability (e.g., \"There is a fridge in the room\" → 部屋に冷蔵庫があります (へやにれいぞうこがあります)), or to state ownership (e.g., \"I have a map\" → 地図があります (ちずがあります)). It differs from **いる** (to be, for living things).  \n\n---\n\n### Typical patterns  \n- **[Noun] が ある** → \"There is/are [something]\" (existence):  \n  - 本がありません (ほんがありません) → \"There is no book.\"  \n- **[Noun] に ある** → \"Located at [place]\":  \n  - 鍵がここにあります (かぎがここにあります) → \"The key is here.\"  \n- **[Noun] が [Noun] に ある** → \"There is [something] in [place]\":  \n  - レストランにメニューがあります (レストランにメニューがあります) → \"There is a menu at the restaurant.\"  \n\n---\n\n### More examples  \n- 部屋に冷蔵庫があります (へやにれいぞうこがあります) → \"There is a fridge in the room.\"  \n- 電話がありません (でんわがありません) → \"There is no phone.\"  \n\n---\n\n### Common mistake  \nA frequent error is **confusing ある with いる**. For example, saying **本がいます (ほんがいます)** instead of **本がありません (ほんがありません)**. **ある** is for **inanimate objects**, while **いる** is for **living things** (e.g., 人がいます (ひとがいます) → \"There is a person\"). Always check whether the subject is alive or not.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:11:09Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0041": {
+      "itemId": "n5_jlpt_0041",
+      "markdown": "### Meaning & Usage  \n**歩く (あるく)** means \"to walk\" and is a **neutral politeness level** verb (used in both casual and formal contexts). Travelers often use it to describe movement on foot, such as walking to destinations or during sightseeing. It is a **regular verb** (Group 1), so it follows standard conjugation patterns (e.g., 歩きます (あるきます) for polite form).  \n\n### Typical Patterns  \n- **に** for direction: *公園に歩いていきます* (I’ll walk to the park).  \n- **て-form** for connecting actions: *歩いてから電車に乗ります* (Walk then take the train).  \n- **～てみる** for trying something: *歩いてみましょう* (Let’s try walking).  \n\n### More Examples  \n- **毎日、駅まで歩いています** (まいにち、えきまで あるいています) — *I walk to the station every day.*  \n- **歩いて観光するのも楽しいです** (あるいて かんこうするのも よろしいです) — *Walking for sightseeing is fun.*  \n\n### Common Mistake  \nA frequent error is **confusing 歩く (あるく) with 駅 (えき)**, which means \"station.\" Learners might mistakenly write 駅 (えき) when they mean to use 歩く (あるく), especially in sentences like *駅まで歩いてください* (Walk to the station). Always double-check the kanji and context!",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:11:24Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0042": {
+      "itemId": "n5_jlpt_0042",
+      "markdown": "### Meaning & Usage  \n**あれ (あれ)** is a **demonstrative pronoun** meaning **\"that one (over there)\"**. It’s **informal** and used to point at something **distant** from the speaker. Travelers might use it in casual settings, like in shops or when giving directions, but should avoid it in formal situations. It’s neutral in politeness level (similar to これ (this) and それ (that)), so it’s safe for everyday conversations.  \n\n### Typical Patterns  \n- **Particles**: Often used with **が** (subject) or **を** (object).  \n  - あれが (that one is)  \n  - あれを (that one)  \n- **Sentence patterns**:  \n  - **あれは…ですか？** (Is that…?)  \n  - **あれをください** (Please give me that).  \n\n### More Examples  \n- **あれがほしいです** (あれが ほしかいです).  \n  *I want that one (over there).*  \n- **あれはどこですか？** (あれは どこですか？).  \n  *Where is that building?*  \n\n### Common Mistake  \nA frequent error is **confusing あれ with これ** (this) or **それ** (that). Learners might use あれ when pointing at something **close**, but it’s reserved for **distant** objects. Always check the **distance** and **context** to choose the correct demonstrative.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:11:38Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0043": {
+      "itemId": "n5_jlpt_0043",
+      "markdown": "### Meaning & usage  \n**いい** (いい) means \"good\" and is **casual** in tone. It’s commonly used by travelers for **everyday praise** (e.g., \"This food is good\" → これはおいしいです (kore wa oishii desu)), **expressing satisfaction** (e.g., \"This hotel is good\" → これはいいホテルです (kore wa ii hoteru desu)), or **comparing options** (e.g., \"This is better\" → これはもっといいです (kore wa motto ii desu)). **よい** (よい) is the **formal** counterpart, used in written or polite contexts (e.g., これはよいホテルです (kore wa yoi hoteru desu)).  \n\n### Typical patterns  \n- **～は～です/ます** (e.g., これはいいです (kore wa ii desu))  \n- **～が～です/ます** (e.g., これはいいホテルです (kore wa ii hoteru desu))  \n- **～に～する** (e.g., いい選択をしました (ii sentaku o shimashita) → \"You made a good choice\")  \n- **～がいい** (e.g., これはいいです (kore wa ii desu) → \"This is good\")  \n\n### More examples  \n- そのレストランはとても**いい**です。(Sono resutoran wa totemo ii desu.) → \"That restaurant is very good.\"  \n- このタクシーは**いい**運転手です。(Kono takushi wa ii untenshu desu.) → \"This taxi driver is good.\"  \n\n### Common mistake  \nLearners often confuse **いい** (いい) and **よい** (よい). While **いい** is **casual** and used in most spoken contexts, **よい** is **formal** and appears in written or polite speech. Using **よい** in casual conversations (e.g., これはよいです (kore wa yoi desu)) sounds overly stiff and unnatural.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:12:01Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0044": {
+      "itemId": "n5_jlpt_0044",
+      "markdown": "### Meaning & usage  \n**いいえ** (いいえ) means \"no\" or \"not at all\" and is used in **casual, informal contexts**. It is **polite enough for everyday conversations** (e.g., declining an offer or correcting a misunderstanding). Travelers might use it when refusing something (e.g., \"いいえ、ありがとうございます\" (No, thank you)) or clarifying a statement.  \n\n### Typical patterns  \n- **Standalone**: Used directly as a response (e.g., \"いいえ\" (No)).  \n- **With particles**: Rarely used with particles, but can follow verbs or adjectives in statements (e.g., \"いいえ、間違っています\" (No, that’s wrong)).  \n\n### More examples  \n1. **いいえ、それ不要です** (いいえ、それふようです) — \"No, that’s not needed.\"  \n2. **いいえ、ありがとうございます** (いいえ、ありがとうがります) — \"No, thank you.\"  \n\n### Common mistake  \nA frequent error is **overusing particles** with いいえ, such as \"いいえに\" or \"いいえで,\" which are incorrect. いいえ is typically used **alone** or directly after verbs/adjectives, not with particles.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:12:11Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0045": {
+      "itemId": "n5_jlpt_0045",
+      "markdown": "### Meaning & Usage  \n**言う (いう)** means \"to say\" or \"to state.\" It is a **neutral verb** (neither formal nor informal) and is commonly used in **everyday conversation** and **travel scenarios** (e.g., asking for directions, giving instructions). Travelers might use it to request help, like *\"Please say 'hello' in Japanese\"* (日本語で「こんにちは」って言ってください). It can also express **facts, opinions, or commands** depending on context.  \n\n### Typical Patterns  \n- **～言う (～いう)**: To say something (e.g., ～と (と) for quoting exact words).  \n- **言う (いう)** + **に (に)**: For **purpose** (e.g., 会議に出席する (かいぎにしゅっしする) — \"to attend a meeting\").  \n- **言う (いう)** + **が (が)**: To **introduce the subject** (e.g., 彼が言いました (かれがいいました) — \"He said\").  \n\n### More Examples  \n1. **駅の人は「右に曲がってください」と言いました。** (Ekimae no hito wa 「みぎにまがってください」 to iimashita.)  \n   *The station staff said, \"Turn right, please.\"*  \n\n2. **彼は「これは何ですか？」と言いました。** (Kare wa 「これはなにですか？」 to iimashita.)  \n   *He said, \"What is this?\"*  \n\n### Common Mistake  \nA frequent error is **confusing 言う (いう)** with **話す (はなす)** (\"to speak\" or \"to talk\"). 言う focuses on **specific words or phrases**, while 話す refers to **general conversation**. For example, *\"I want to say 'thank you'\"* uses 言う (ありがとうと言いたい), but *\"I want to speak Japanese\"* uses 話す (日本語を話したい).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:12:27Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0046": {
+      "itemId": "n5_jlpt_0046",
+      "markdown": "### Meaning & usage  \n**家 (いえ)** means \"house\" or \"home.\" It is a **neutral, everyday word** used in both formal and informal contexts. Travelers might use it when asking for directions (e.g., *「ホテルの近くに家がありますか？」* — \"Is there a house near the hotel?\") or describing accommodations. In some cases, it can imply \"family\" (e.g., *「家族 (かぞく) が家にいます」* — \"My family is at home\"), but this is less common.  \n\n### Typical patterns  \n- **に** (location): *「家に帰ります」* (I go home).  \n- **で** (at a place): *「家でご飯を食べます」* (I eat dinner at home).  \n- **が** (subject marker): *「家の前で待ってください」* (Wait in front of the house).  \n- **～の家** (the house of...): *「先生の家はどこですか？」* (Where is the teacher’s house?).  \n\n### More examples  \n- *「ホテルの近くに家がありますか？（ホテルのちかくにいえがありますか？）*  \n  \"Is there a house near the hotel?\"  \n- *「私は東京に家があります。（わたしはとうきょうにいえがあります。）*  \n  \"I have a house in Tokyo.\"  \n\n### Common mistake  \nConfusing **家 (いえ)** with **家族 (かぞく)** (\"family\") or **家 (いえ)** with **家 (いえ)** in contexts unrelated to housing (e.g., *「家が好きです」* can mean \"I like my home\" or \"I like the house,\" but not \"I like family\"). Learners may also misuse particles, such as saying *「家で食べる」* (correct) instead of *「家に食べる」* (incorrect).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:12:41Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0047": {
+      "itemId": "n5_jlpt_0047",
+      "markdown": "### Meaning & Usage  \n**いかが** (ika ga) is a polite way to ask **\"how\"** or **\"in what way\"**. It is commonly used in **formal or polite conversation**, especially in travel contexts like asking for directions, opinions, or recommendations. Travelers might use it to inquire about routes (e.g., *「どの道にいかがですか？」* — \"Which way should I go?\") or to politely request something (e.g., *「このホテルにいかがですか？」* — \"How is this hotel?\").  \n\n### Typical Patterns  \n- **いかがですか** (ika ga desu ka): General question about a situation or choice.  \n- **～にいかが** (～ni ika ga): Used with particles like **に** (ni) to ask about direction or preference (e.g., *「どこにいかが？」* — \"Where would you like to go?\").  \n- **いかがなさいますか** (ika ga na sa imasu ka): More formal version, often used in service contexts (e.g., *「このプランにいかがなさいますか？」* — \"How do you feel about this plan?\").  \n\n### More Examples  \n- *「この路地にいかがですか？」* (Kono roji ni ika ga desu ka?) — \"How about this alley?\" (asking for direction).  \n- *「この駅にいかがでしょうか？」* (Kono eki ni ika ga desu ka no hō ga?) — \"Would this station be okay?\" (politely suggesting a location).  \n\n### Common Mistake  \nA frequent error is using **いかが** (ika ga) **without a particle** or **context**, which can sound abrupt. Always pair it with a particle (e.g., **に** (ni), **で** (de)) or a verb to clarify the question (e.g., *「どうしてその道にいかがですか？」* — \"Why are you going that way?\").",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:12:57Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0048": {
+      "itemId": "n5_jlpt_0048",
+      "markdown": "### Meaning & usage  \n**行く (いく)** means \"to go\" and is a fundamental verb in Japanese. It is **neutral in politeness**, so it appears in both plain (いく) and polite (行きます (いきます)) forms. Travelers use it frequently to express movement toward a destination, such as \"going to a place\" (場所にいく) or \"going to sleep\" (寝る (ねる) に行く). It can also imply abstract \"movement,\" like \"going to bed\" or \"going to work.\"  \n\n### Typical patterns  \n- **～にいく** (to go to [place]): e.g., 東京にいく (Tōkyō ni iku, \"to go to Tokyo\").  \n- **～へいく** (to go toward [direction]): e.g., 飛行機で東京へいく (Hikōki de Tōkyō e iku, \"to go to Tokyo by plane\").  \n- **いってきます** (to go and come back): e.g., ちょっと出かけます (Chotto dekake masu, \"I’ll go out for a bit\").  \n\n### More examples  \n- **明日、京都にいきます。** (Ashita, Kyōto ni iku masu.) → \"I will go to Kyoto tomorrow.\"  \n- **駅まで歩いていきます。** (Eki made ayuite iku masu.) → \"I will walk to the station.\"  \n\n### Common mistake  \nA frequent error is **confusing 行く (いく) with くる (くる)** (\"to come\"). For example, saying \"彼は東京にきます\" (Kare wa Tōkyō ni kimasu, \"He comes to Tokyo\") when the correct verb is 行く (いく) if the subject is moving toward the destination. Always confirm the direction of movement: **行く** = moving toward the destination, **くる** = moving toward the speaker.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:13:14Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0049": {
+      "itemId": "n5_jlpt_0049",
+      "markdown": "### Meaning & usage  \n**いくつ** (いくつ) is a casual question word meaning \"how many\" (for countable items) or \"how old\" (for age). It is **neutral in politeness** and can be used in both casual and formal contexts, though travelers should note that for formal questions (e.g., asking someone’s age), **「何歳ですか？」** (nan-sai desu ka?) is more common. It is widely used in everyday situations like counting objects, asking about quantities, or inquiring about ages.  \n\n### Typical patterns  \n- **いくつ＋ありますか？** (How many... are there?)  \n  Example: 本はいくつありますか？ (Hon wa ikutsu arimasu ka?) → \"How many books are there?\"  \n- **いくつ＋ですか？** (How old is...?)  \n  Example: 彼はいくつですか？ (Kare wa ikutsu desu ka?) → \"How old is he?\"  \n- Often paired with **「ですか」** (desu ka?) to form polite questions.  \n\n### More examples  \n- きっぷはいくつありますか？ (Kippu wa ikutsu arimasu ka?) → \"How many tickets are there?\"  \n- おばあさんはいくつですか？ (Obaa-san wa ikutsu desu ka?) → \"How old is the grandmother?\"  \n\n### Common mistake  \nA frequent error is using **いくつ** with **uncountable nouns** (e.g., water, time). For example, **「水はいくつありますか？」** (Mizu wa ikutsu arimasu ka?) is incorrect. Instead, use **「どのくらい」** (donokurai) for uncountable quantities: **「水はどのくらいありますか？」** (Mizu wa donokurai arimasu ka?) → \"How much water is there?\"",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:13:30Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0050": {
+      "itemId": "n5_jlpt_0050",
+      "markdown": "### Meaning & usage  \n**池 (いけ)** means \"pond\" and is a **neutral, common noun** used in both formal and informal contexts. Travelers might use it to describe natural scenery, such as in parks, gardens, or rural areas. It is **politeness-neutral**, so it works in most situations (e.g., その池は静かです (That pond is quiet)).  \n\n### Typical patterns  \n- **に** (location): ～にいる (to be at a pond)  \n- **が** (subject): ～が見える (to see a pond)  \n- **で** (at a pond): ～で遊ぶ (to play by a pond)  \n- Common collocations: **池のほとり (いけのほとり)** (\"by the pond\"), **池に魚がいる (いけにさかながいる)** (\"there are fish in the pond\").  \n\n### More examples  \n- 池が見える公園に住んでいます。(いけがみえるこうえんにすんでいます。)  \n  *I live in a park where you can see a pond.*  \n- 子供たちは池のほとりで遊んでいます。(こどもたちはいけのほとりであそんでいます。)  \n  *Children are playing by the pond.*  \n\n### Common mistake  \nA frequent error is confusing **池 (いけ)** with **水たまり (みずたまり)**, which means \"puddle\" (a temporary, small pool of water). **池** refers to a **permanent, natural or man-made body of water**, while **水たまり** is temporary and often caused by rain.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:13:43Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0051": {
+      "itemId": "n5_jlpt_0051",
+      "markdown": "### Meaning & usage  \n**医者 (いしゃ)** is a **noun** meaning \"doctor\" or \"physician.\" It is **neutral in politeness** and commonly used in both formal and informal contexts. Travelers might use it when asking for medical help (e.g., \"Where is the doctor?\") or discussing healthcare systems. Note that it is a **general term**—it does not specify specialties (e.g., surgeon, dentist).  \n\n### Typical patterns  \n- **[医者]がいる** (There is a doctor): e.g., 病院に医者がいますか？ (Is there a doctor at the hospital?)  \n- **[医者]を尋ねる** (to ask for a doctor): e.g., 緊急時、医者をすぐに尋ねてください。 (In emergencies, please immediately ask for a doctor.)  \n- **[医者]になる** (to become a doctor): e.g., 彼は医者になります。 (He will become a doctor.)  \n\n### More examples  \n1. 病院で医者を尋ねましたか？ (Did you ask for a doctor at the hospital?)  \n2. 彼は医者です。 (He is a doctor.)  \n\n### Common mistake  \nA frequent error is confusing **医者 (いしゃ)** with **医師 (いし)**, which is a **more formal** and **professional** term for \"doctor\" (used in official contexts like medical licenses). While both are correct, **医師** is preferred in formal writing or when referring to a doctor’s qualifications. Using **医者** in such contexts may sound too casual.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:13:59Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0052": {
+      "itemId": "n5_jlpt_0052",
+      "markdown": "### Meaning & usage  \n**椅子 (いす)** means \"chair\" and is a **neutral, everyday noun**. It is used in both formal and informal contexts, making it suitable for travelers in situations like describing seating in airports, trains, or restaurants. The word is **simple and direct**, with no inherent politeness level. Travelers might use it to ask for a chair (e.g., *椅子をください* (Please give me a chair)) or describe where chairs are located (e.g., *トイレの近くに椅子があります* (There is a chair near the toilet)).  \n\n### Typical patterns  \n- **に** (location): *椅子に座る* (to sit on a chair).  \n- **が** (subject): *椅子が壊れている* (the chair is broken).  \n- **を** (object): *椅子を借りる* (to borrow a chair).  \n- **と** (with): *椅子とテーブル* (a chair and a table).  \n\n### More examples  \n- トイレの近くに椅子があります。(Toire no chikaku ni isu ga arimasu.)  \n  *There is a chair near the toilet.*  \n- 飛行機の座席に椅子があります。(Hikōki no zaseki ni isu ga arimasu.)  \n  *There is a chair in the airplane seat.*  \n\n### Common mistake  \nA frequent error is **confusing 椅子 (いす)** with **座席 (ざせき)**, which means \"seat\" (e.g., in airplanes or trains). While both relate to seating, *椅子* refers to a physical chair, while *座席* is a designated seat. Mixing them can lead to misunderstandings in contexts like travel or hospitality.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:14:13Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0053": {
+      "itemId": "n5_jlpt_0053",
+      "markdown": "### Meaning & usage  \n**忙しい (いそがしい)** means \"busy\" and describes people, days, or schedules with many tasks or events. It is a **na-adjective** (～な), used in both casual and formal contexts. Travelers might say *「今日、観光に忙しいです」* (きょう、かんこうにいそがしいです) to explain they’re occupied with sightseeing. It often implies being **occupied** or **having a packed schedule**, not necessarily stressed.  \n\n### Typical patterns  \n- **[Subject] + が + 忙しい** (e.g., *「彼が忙しい」* (かれがいそがしい) = \"He is busy\").  \n- **[Reason] + に + 忙しい** (e.g., *「仕事に忙しい」* (しごとにいそがしい) = \"Busy with work\").  \n- **～ている** for ongoing busyness (e.g., *「忙しいことが続いています」* (いそがしいことがつづいています) = \"I’ve been busy recently\").  \n\n### More examples  \n- *「今日、旅行に忙しいです。ごめんなさい。」* (きょう、りょこうにいそがしいです。ごめんなさい。)  \n  → \"I’m busy with my trip today. Sorry!\"  \n- *「今日の予定がいっぱいなので、会えません。」* (きょうのよていがいっぱいなので、あえません。)  \n  → \"I can’t meet you because today is packed with plans.\"  \n\n### Common mistake  \nA frequent error is confusing **忙しい** with **暇 (ひま)**, which means \"free\" or \"leisure.\" For example, saying *「今日は暇です」* (きょうはひまです) instead of *「今日は忙しいです」* (きょうはいそがしいです) to mean \"I’m free today\" would be incorrect. Always double-check the nuance: **忙しい** = occupied, **暇** = available.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:14:31Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0054": {
+      "itemId": "n5_jlpt_0054",
+      "markdown": "### Meaning & usage  \n**痛い (いたい)** is an **i-adjective** meaning \"painful,\" \"hurt,\" or \"sore.\" It is **neutral in politeness** but often used in casual speech (e.g., 足が痛い (あしがいたい, \"my foot hurts\")). Travelers might use it to describe physical discomfort, like **頭が痛い (あたまがいたい, \"I have a headache\")** or **膝が痛い (ひざがいたい, \"my knee hurts\")**. It can also describe emotional pain (e.g., **心が痛い (こころがいたい, \"my heart aches\")**).  \n\n### Typical patterns  \n- **[Noun] + が + 痛い** (e.g., **手が痛い (てがいたい, \"my hand hurts\")**)  \n- **[Verb] + て + 痛い** (e.g., **歩くと痛い (あるくといたい, \"it hurts when I walk\")**)  \n- **痛い + です/ます** for polite speech (e.g., **痛いです (いたいです, \"it hurts\")**)  \n\n### More examples  \n- **この薬は痛いです。** (このくすりはいたいです。) — \"This medicine hurts.\"  \n- **旅行中に足が痛くなりました。** (りょこうちゅうにあしがいたくなりました。) — \"My feet hurt during the trip.\"  \n\n### Common mistake  \nA frequent error is **using 痛い (いたい) as a verb** instead of an adjective. For example, saying **\"I hurt my knee\"** as **膝を痛い (ひざをいたい)** is incorrect. The correct form is **膝が痛い (ひざがいたい, \"my knee hurts\")**, where 痛い describes the knee, not an action.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:14:49Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0055": {
+      "itemId": "n5_jlpt_0055",
+      "markdown": "### Meaning & usage  \n**一 (いち)** means \"one\" and is a **counter** (数え方) for counting **individual items**, **people**, or **numbers**. It is **neutral in politeness** and used in both casual and formal contexts. Travelers often use it when ordering food (e.g., *一つ (いっつ) ください* = \"One, please\") or counting objects (e.g., *一つ (いっつ) あります* = \"There is one\").  \n\n### Typical patterns  \n- **一 + counter** (e.g., *一つ (いっつ)* for singular items, *一本 (いっぽん)* for long objects like books).  \n- Used with particles like **が** (subject), **を** (object), or **と** (with).  \n- Common in phrases like *一つ (いっつ) あります* (There is one) or *一 (いち) 人 (にん)* (one person).  \n\n### More examples  \n- **一つ (いっつ) ください** (One, please) — used when ordering food or items.  \n- **一つ (いっつ) 本 (ほん) あります** (There is one book) — describing quantity.  \n\n### Common mistake  \nLearners often forget to pair **一** with a **counter** (e.g., *つ*, *本*, *人*). Saying *一 (いち) です* (\"It’s one\") without a counter is incorrect. Always use **一 + counter** (e.g., *一つ (いっつ)*, *一本 (いっぽん)*) for proper grammar.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:15:04Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0056": {
+      "itemId": "n5_jlpt_0056",
+      "markdown": "### Meaning & usage  \n**一日 (いちにち)** means \"one day\" as a duration or period of time. It is **neutral in politeness** and commonly used by travelers to describe stays, schedules, or time frames (e.g., \"one day in Tokyo\"). It functions as a **noun**, so it often pairs with particles like **で** (for duration) or **に** (for specific days).  \n\n### Typical patterns  \n- **～で** (for duration): e.g., *1日で済む* (ichinichi de sumu) = \"Finish in one day.\"  \n- **～に** (for specific days): e.g., *1日目に* (ichinichi-mei ni) = \"On the first day.\"  \n- Phrases like **一日目 (いちにちめ)** = \"first day\" or **一日だけ (いちにちだけ)** = \"only one day.\"  \n\n### More examples  \n- **このホテルに一日泊まります。** (Kono hoteru ni ichinichi tomarimasu.) = \"I will stay here for one day.\"  \n- **一日目は観光しました。** (Ichinichi-mei wa kankō shimashita.) = \"On the first day, I went sightseeing.\"  \n\n### Common mistake  \nA frequent error is confusing **一日 (いちにち)** with **一泊 (いちはく)**, which means \"one night.\" Travelers might mistakenly say *1泊で済む* (ichihaku de sumu) when they mean \"finish in one day.\" Always confirm whether the context refers to **days** (一日) or **nights** (一泊).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:15:22Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0057": {
+      "itemId": "n5_jlpt_0057",
+      "markdown": "### Meaning & usage  \n**一番 (いちばん)** means \"best (most), first, number one.\" It’s a **neutral/polite** word, commonly used in everyday speech. Travelers use it to express **superlatives** (e.g., \"the best restaurant\") or **order** (e.g., \"first train\"). It’s **informal** compared to ～最も (～もっとも) but widely understood in casual contexts.  \n\n### Typical patterns  \n- **[Noun] が 一番 [adjective]**: e.g., これは一番美味しい (This is the best).  \n- **[Noun] に 一番 [adjective]**: e.g., 一番安い店にいく (Go to the cheapest store).  \n- **一番 [adjective] な [noun]**: e.g., 一番早い電車 (The fastest train).  \n\n### More examples  \n- あのレストランは一番人気があります。(あのれすとらんはいちばんにんきがあります。) → That restaurant is the most popular.  \n- 一番早い電車は8時です。(いちばんはやいでんしゃは8じです。) → The fastest train departs at 8 AM.  \n\n### Common mistake  \nLearners often confuse **一番** with **～最も** (～もっとも). While both mean \"most,\" **～最も** is **formal** and used in written/official contexts (e.g., 最も安全な方法), whereas **一番** is **casual** and preferred in spoken conversation.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:15:37Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0058": {
+      "itemId": "n5_jlpt_0058",
+      "markdown": "### Meaning & usage  \n**いつ (いつ)** means \"when\" and is used to ask about time. It is **neutral in politeness level**, making it suitable for both casual and formal contexts. Travelers often use it to inquire about schedules, meeting times, or event dates, such as *「いつ出発しますか？ (When do you depart?)」* or *「観光地はいつ行く予定ですか？ (When do you plan to visit the tourist spot?)」*.  \n\n### Typical patterns  \n- **いつ＋に＋[verb]**: Used to specify a time for an action (e.g., *「いつに飛行機が飛ぶ？ (When does the plane fly?)」*).  \n- **いつ＋は＋[sentence]**: Used to ask about a specific time (e.g., *「いつはどこへ行くの？ (Where are you going on [when]?)」*).  \n- **いつ＋[time expression]**: Combined with phrases like *「何時 (なんじ)」* (o’clock) or *「何日 (なんにち)」* (day).  \n\n### More examples  \n- **いつ (いつ) に 電車 (でんしゃ) が 運行 (うんこう) しますか？**  \n  *When does the train operate?*  \n- **パーティー (ぱてぃ) は いつ (いつ) に 開催 (かいさい) しますか？**  \n  *When is the party held?*  \n\n### Common mistake  \nA frequent error is confusing **いつ (when)** with **どこ (where)** or **どれ (which)**. Learners may also incorrectly use particles like *で (at/in)* instead of *に (at a specific time)*, as in *「いつで飛行機が飛ぶ？ (When at the plane flies?)」* (incorrect). Always use **に** with いつ to indicate time.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:15:52Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0059": {
+      "itemId": "n5_jlpt_0059",
+      "markdown": "### Meaning & usage  \n**五日 (ごにち)** means \"five days\" or \"the fifth day of the month.\" It is a **neutral** word, suitable for both formal and informal contexts. Travelers use it to discuss schedules, like flight dates or trip durations. For example, \"5日後に飛行機があります\" (I have a flight in five days).  \n\n### Typical patterns  \n- **五日間 (ごにちかん)**: \"for five days\" (duration).  \n- **五日目に (ごにちめに)**: \"on the fifth day\" (specific date).  \n- **五日後 (ごにちご)**: \"five days later.\"  \n\n### More examples  \n1. **私は5日間 (ごにちかん) 旅行します。**  \n   - *Watashi wa go-nichi kan ryokō shimasu.*  \n   - *I will travel for five days.*  \n\n2. **5日目に (ごにちめに) 飛行機があります。**  \n   - *Go-nichi me ni kōkūki ga arimasu.*  \n   - *I have a flight on the fifth day.*  \n\n### Common mistake  \nLearners often confuse **五日 (ごにち)** with **いつか (いつか)**, which means \"some day\" or \"someday.\" For example, saying *\"5日後に会議があります\" (go-nichi go ni kaigi ga arimasu)* is correct, but using **いつか** instead would mean \"I have a meeting someday,\" which is unrelated to the fifth day. Always confirm the reading and context.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:16:11Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0060": {
+      "itemId": "n5_jlpt_0060",
+      "markdown": "### Meaning & Usage  \n**一緒 (いっしょ)** means \"together\" or \"with (someone).\" It is **casual** and **neutral** in politeness, making it common in everyday speech. Travelers use it to express shared activities (e.g., \"Let's go together\") or to describe being with someone (e.g., \"I’m traveling with my friend\"). It is **not used in formal contexts** (e.g., business or official settings).  \n\n### Typical Patterns  \n- **一緒に (いっしょに)**: \"Together with (someone/thing)\" — used for actions done collectively.  \n  Example: 一緒に (いっしょに) 食事をしましょう (Let’s eat together).  \n- **一緒で (いっしょで)**: \"With (someone)\" — often used to describe being in the same place or situation.  \n  Example: 彼は一緒で (かれはいっしょで), 私を助けてくれました (He was there and helped me).  \n\n### More Examples  \n1. **一緒に (いっしょに) 観光しましょう** (Let’s sightsee together).  \n   - Used to suggest a shared activity with others.  \n2. **彼女は一緒で (かのじょはいっしょで), とても楽しそうです** (She’s with her friend and looks very happy).  \n   - Describes someone being with another person.  \n\n### Common Mistake  \nA frequent error is **confusing 一緒に (いっしょに)** with **一緒 (いっしょ)**. **一緒に** is a **particle phrase** (used with verbs), while **一緒** is a **noun/adjective** (used for states or descriptions). For example:  \n- ✅ 一緒に (いっしょに) 行きましょう (Let’s go together) — correct.  \n- ❌ 一緒 行きましょう (いっしょ いきましょう) — incorrect (mixes particle and noun forms).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:16:26Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0061": {
+      "itemId": "n5_jlpt_0061",
+      "markdown": "### Meaning & usage  \n**五つ (いつつ)** means \"five things\" and is a counter used for counting **objects** (not people or abstract concepts). It’s neutral in politeness, commonly used in **everyday speech** and **travel contexts** (e.g., counting items in a shop, luggage, or tickets). Travelers might say *五つありますか？(Itō wa arimasu ka?)* (\"Are there five of these?\") when checking luggage or purchasing items.  \n\n### Typical patterns  \n- **五つあります (いつつあります)**: \"There are five (things).\"  \n- **～を五つ (～をいつつ)**: \"Five (things) of ~.\" (e.g., *ペンを五つください (pen o itsutatsu kudasai?)*: \"Please give me five pens.\")  \n- **五つと～ (いつつと～)**: \"Five and ~.\" (e.g., *五つと本 (itsutatsu to hon)*: \"Five and a book.\")  \n\n### More examples  \n- *これ、五つありますか？(Kore, itsutatsu arimasu ka?)*: \"Are there five of these?\"  \n- *五つでいいです。(Itsutatsu de ii desu.)*: \"Five is fine.\"  \n\n### Common mistake  \nA frequent error is using **五つ (itsutatsu)** for **people** or **abstract concepts**. For people, use **五人 (ごにん)**, and for abstract ideas, use **五つ (itsutatsu)** only for physical items. For example, *五人 (ごにん)* is correct for \"five people,\" but *五つ人 (itsutatsu hito)* is wrong.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:16:41Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0062": {
+      "itemId": "n5_jlpt_0062",
+      "markdown": "### Meaning & usage  \n**いつも** (いっつも) means \"always,\" \"usually,\" or \"every time.\" It is **neutral in politeness** and can be used in both casual and formal contexts. Travelers often use it to describe **regular habits or routines**, such as \"I always take the train\" (電車をいつも乗ります). With **negative verbs**, it can also mean \"never\" (e.g., いつも行かない = \"never go\").  \n\n### Typical patterns  \n- **Verb + いつも** (e.g., 食べる → いつも食べる = \"always eat\")  \n- **Polite form**: **Verb + ます + いつも** (e.g., 食べます → いつも食べます)  \n- **With negative verbs**: **Verb + ない + いつも** (e.g., 行かない → いつも行かない = \"never go\")  \n\n### More examples  \n- **いつもこのホテルに泊まります。** (いっつも この ホテル に とまります。)  \n  *I always stay at this hotel.*  \n- **いつもこのレストランで夕食を食べます。** (いっつも この レストラン で せっしょく を たべます。)  \n  *I always eat dinner here.*  \n\n### Common mistake  \nA frequent error is confusing **いつも** with **ずっと** (for a long time). **いつも** refers to **frequency** (e.g., \"always\"), while **ずっと** refers to **duration** (e.g., \"for a long time\"). For example:  \n- ❌ ずっと行きます (wrong: \"I go for a long time\")  \n- ✅ いつも行きます (correct: \"I always go\")",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:16:57Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0063": {
+      "itemId": "n5_jlpt_0063",
+      "markdown": "### Meaning & usage  \n**犬 (いぬ)** means \"dog\" and is a **neutral** noun. It is commonly used in everyday speech and travel contexts, such as describing pets, wildlife, or encounters with dogs in Japan. Travelers may use it in sentences like **犬がいます (いぬがいます)** (\"There is a dog\") when referring to a hotel’s pet policy or a stray dog. It is **not inherently polite or formal**, but can be used in all levels of speech depending on context.  \n\n### Typical patterns  \n- **犬 (いぬ) + が/は**: Subject marker (e.g., **犬が好きです (いぬがすきです)**: \"I like dogs\").  \n- **犬 (いぬ) + に**: Location or direction (e.g., **犬に注意してください (いぬにちゅういしてください)**: \"Be careful of dogs\").  \n- **犬 (いぬ) + と**: With someone/something (e.g., **犬と遊ぶ (いぬとあそぶ)**: \"To play with a dog\").  \n\n### More examples  \n1. **犬がいます (いぬがいます)**: \"There is a dog.\" (Used when confirming a pet policy at a hotel.)  \n2. **犬と散歩します (いぬとさんぽします)**: \"I go for a walk with a dog.\" (Common phrase for pet owners.)  \n\n### Common mistake  \nA frequent error is **confusing 犬 (いぬ) with other animal nouns** like **猫 (ねこ, cat)** or **魚 (さかな, fish)**. Learners may also mistakenly use **で (de)** instead of **に (ni)** when indicating location, such as saying **犬でここにいます (いぬでここにいます)** instead of the correct **犬にここにいます (いぬにここにいます)**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:17:12Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0064": {
+      "itemId": "n5_jlpt_0064",
+      "markdown": "### Meaning & usage  \n**今 (いま)** means \"now\" and is a neutral, **neutral-politeness** word. It’s commonly used by travelers to ask about current time or situations (e.g., *今、何時ですか？* (What time is it now?)) or to express immediacy (e.g., *今から出発します* (We’ll depart now)). It functions as a **time adverb** and can be used in both formal and informal contexts.  \n\n### Typical patterns  \n- **今＋に** (to indicate a specific time): *今に電話してください* (Please call now).  \n- **今＋から** (to mark the start of an action): *今から会議が始まります* (The meeting starts now).  \n- **今＋～ています** (to describe an ongoing action): *今、雨が降っています* (It is raining now).  \n\n### More examples  \n- *今、何時ですか？* (いま、なんじですか？) → *What time is it now?*  \n- *今から駅まで歩いていきます* (いまからえきまであるいていきます) → *I will walk to the station from now.*  \n\n### Common mistake  \nA frequent error is confusing **今 (いま)** with **今すぐ (いますぐ)** (\"immediately\") or **今度 (こんど)** (\"next time\"). **今** strictly means \"now,\" not \"immediately\" or \"next time.\" For example, *今すぐ来てください* (Please come immediately) uses **今すぐ**, not **今**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:17:24Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0065": {
+      "itemId": "n5_jlpt_0065",
+      "markdown": "### Meaning & usage  \n**意味 (いみ)** is a **noun** meaning \"meaning, significance.\" It is **neutral in politeness** and widely used in both formal and informal contexts. Travelers might use it to ask about the **meaning of signs, phrases, or cultural practices** (e.g., asking about the significance of a monument or a local tradition).  \n\n### Typical patterns  \n- **～の意味 (～のいみ)**: Used to ask \"What does [X] mean?\" (e.g., その言葉の意味は？ (What is the meaning of that word?)).  \n- **意味が～ (いみが～)**: Expresses understanding or lack thereof (e.g., 意味がわからない (I don’t understand the meaning)).  \n- **～の意味は～ (～のいみは～)**: Explains significance (e.g., その習慣の意味は歴史にあります (The meaning of that custom is in its history)).  \n\n### More examples  \n- その看板の意味は？ (そのかんばんのいみは？) — *What does that sign mean?*  \n- その言葉の意味は、とても深いです。 (そのことばのいみは、とてもふかいです。) — *The meaning of that word is very deep.*  \n\n### Common mistake  \nA frequent error is confusing **意味 (いみ)** with **意思 (いし)** (intention) or **意図 (いと)** (purpose). Always ensure the context refers to **\"meaning\"** (e.g., of a word, symbol) rather than **\"intention\"** (e.g., someone’s goal).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:17:37Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0066": {
+      "itemId": "n5_jlpt_0066",
+      "markdown": "### Meaning & usage  \n**妹 (いもうと)** means \"younger sister\" and is used in **humble** (modest) contexts when referring to one’s own family members. It is **not** used for others’ siblings. Travelers might use it when introducing family members in formal situations (e.g., at a hotel or embassy), but it’s more common in everyday speech. Avoid using it for older sisters (use **姉 (あね)** instead).  \n\n### Typical patterns  \n- **が/を** with verbs (e.g., 妹**が**います (I have a younger sister), 妹**を**連れてくる (to bring the sister)).  \n- **の** to describe possession or relationships (e.g., 妹**の**名前 (my sister’s name)).  \n- **と** to indicate accompaniment (e.g., 妹**と**来ました (I came with my sister)).  \n\n### More examples  \n- 妹**と**来ました。(いもうとときました。) — *I came with my younger sister.*  \n- 妹**の**名前はさくらです。(いもうとのでんめいはさくらです。) — *My sister’s name is Sakura.*  \n\n### Common mistake  \nLearners often confuse **妹 (いもうと)** with **姉 (あね)** (older sister) or use the wrong particles (e.g., saying 妹**に**います instead of 妹**が**います). Always confirm the sibling’s age and use the correct particle for subject (が) or object (を).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:17:52Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0067": {
+      "itemId": "n5_jlpt_0067",
+      "markdown": "### Meaning & usage  \n**嫌 (いや)** is a **negative adjective** meaning \"disagreeable, unpleasant, or detestable.\" It is **neutral in politeness** but often used in **plain form** (e.g., これは嫌です) in casual speech. Travelers use it to express dislike for things like food, weather, or experiences (e.g., *この味は嫌です* (I don’t like this taste)).  \n\n### Typical patterns  \n- **～は嫌です** (I don’t like ~): Used to reject something (e.g., *このホテルは嫌です* (I don’t like this hotel)).  \n- **～が嫌です** (I dislike ~): Emphasizes the speaker’s strong feeling (e.g., *この音楽が嫌です* (I dislike this music)).  \n- **～に嫌** (Dislike doing something): Less common but used in phrases like *タバコに嫌* (I dislike smoking).  \n\n### More examples  \n- *この香りは嫌です* (きおうはいやです) — *I don’t like this smell.*  \n- *この天気は嫌です* (このてんきはいやです) — *I don’t like this weather.*  \n\n### Common mistake  \nLearners often confuse **嫌 (いや)** with **嫌い (きらい)**, a **noun** meaning \"dislike.\" While both express dislike, **嫌** is an **adjective** used directly (e.g., *嫌です*), while **嫌い** requires a **particle** (e.g., *きらいです*). For example:  \n- ❌ *この映画は嫌いです* (incorrect — use **嫌** instead).  \n- ✅ *この映画は嫌です* (correct — *I don’t like this movie*).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:18:12Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0068": {
+      "itemId": "n5_jlpt_0068",
+      "markdown": "### Meaning & Usage  \n入口 (いりぐち) means \"entrance\" or \"entry point.\" It is a **neutral, common noun** used in both formal and informal contexts. Travelers often use it to refer to the **physical entrance of a building, station, or park** (e.g., 駅の入口 (えきのいりぐち) = \"station entrance\"). It can also metaphorically mean the **start of a journey or process** (e.g., 旅の入口 (たびのいりぐち) = \"the beginning of a journey\").  \n\n### Typical Patterns  \n- **に** (to indicate location): トイレの入口に立つ (トイレのいりぐちにたつ) = \"Stand at the entrance of the restroom.\"  \n- **から** (to indicate origin): 入口から5分かかる (いりぐちからごぶんかかる) = \"It takes 5 minutes from the entrance.\"  \n- **～の入口** (the entrance of...): ホテルの入口 (ホテルのいりぐち) = \"the hotel entrance.\"  \n\n### More Examples  \n1. **駅の入口はここです。** (えきのいりぐちはここです。) = \"The station entrance is here.\"  \n2. **公園の入口に案内標識があります。** (こうえんのいりぐちにあんないひょうしょくがあります。) = \"There is a directional sign at the park entrance.\"  \n\n### Common Mistake  \nA frequent error is confusing **入口 (いりぐち)** with **出口 (しゅつこう)**, which means \"exit.\" Learners may mistakenly use 入口 when referring to an exit, especially in places with both. Always double-check the direction (入 = \"in,\" 出 = \"out\") to avoid confusion.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:18:25Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0069": {
+      "itemId": "n5_jlpt_0069",
+      "markdown": "### Meaning & usage  \n**居る (いる)** is the humble form of *to be* for animate beings (people, animals) or *to exist* in a place. It’s **polite** and used in formal or humble contexts (e.g., when speaking to someone of higher status). Travelers might use it in phrases like **「ホテルに誰かいますか？(Is there someone in the hotel?)」** to politely ask about someone’s presence. Unlike **いる**, which is neutral, **居る** adds a level of respect.  \n\n### Typical patterns  \n- **[Subject] + に + 居る** (e.g., **「先生が教室にいますか？(Is the teacher in the classroom?)」**)  \n- **[Location] + に + 居る** (e.g., **「猫が部屋にいます。(The cat is in the room.)」**)  \n- **Present tense: います** (e.g., **「彼はいます。(He is here.)」**)  \n- **Past tense: いました** (e.g., **「彼はいました。(He was here.)」**)  \n\n### More examples  \n- **「ホテルに誰かいますか？(Is there someone in the hotel?)」**  \n- **「猫が部屋にいます。(The cat is in the room.)」**  \n\n### Common mistake  \nLearners often confuse **居る** with **いる** and use **居る** in **non-humble contexts** (e.g., **「彼はいます。(He is here.)」** instead of **「彼はいます。(He is here.)」**). **居る** is only for **polite/humble speech**; **いる** is neutral and more commonly used in everyday conversation.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:18:41Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0070": {
+      "itemId": "n5_jlpt_0070",
+      "markdown": "### Meaning & usage  \n**要る (いる)** means \"to need\" or \"to require.\" It is used to express necessity, often in formal or neutral contexts. The polite form is **要ります (いります)**. Travelers commonly use it when discussing requirements, such as documents, tickets, or services. For example, \"パスポートが必要です\" (You need a passport) is a typical phrase at immigration counters.  \n\n### Typical patterns  \n- **〜が必要です (〜がいります)**: Expresses that something is needed. Example: *「ホテルがいりますか？」* (Do you need a hotel?)  \n- **〜に要る (〜にいる)**: Indicates needing something. Example: *「切符にいります」* (I need a ticket).  \n- **〜てから要る (〜てからいる)**: Used for sequences of actions. Example: *「まずパスポートを確認してから、ビザにいります」* (First confirm the passport, then I need a visa).  \n\n### More examples  \n- *「ビザがいりますか？」* (Do you need a visa?)  \n- *「観光客に要ります」* (I need a tourist visa).  \n\n### Common mistake  \nA frequent error is confusing **要る (いる)** with **要求する (ようきゅうする)**, which means \"to request\" or \"to demand.\" For example, saying *「ビザを要求します」* (I request a visa) instead of *「ビザが必要です」* (A visa is needed). Always use **要る** for \"to need\" and **要求する** for \"to request.\"",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:18:56Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0071": {
+      "itemId": "n5_jlpt_0071",
+      "markdown": "### Meaning & usage  \n**入れる** (いれる) means \"to put in\" or \"to insert.\" It is a **polite** (plain form) verb used in everyday situations. Travelers might use it when putting items into bags, inserting cards into slots, or boarding vehicles (e.g., *電車に乗り入れる* (でんしゃにのりいれる) — \"to enter a train\"). It is a **transitive** verb, requiring an object (the thing being placed).  \n\n### Typical patterns  \n- **[Object] + に/へ + 入れる** (to put something into a place):  \n  - *カードをポケットにいれる* (かーどをぽこettoにいれる) — \"to put a card into a pocket.\"  \n- **Potential form**: *入れられる* (いれられる) — \"can be put in\" (e.g., *この箱には入らない* (このはこにははいらない) — \"This box can’t fit\").  \n\n### More examples  \n1. *荷物をスーツケースにいれる* (にもつをすーつけすにいれる) — \"Put the luggage into the suitcase.\"  \n2. *切符を機械にいれてください* (きっぷをきかいにいれてください) — \"Please insert the ticket into the machine.\"  \n\n### Common mistake  \nA frequent error is confusing **入れる** (いれる) with **入る** (いる), which means \"to enter\" (intransitive). For example, *部屋に入れる* (へやにいれる) is \"to put something into a room,\" while *部屋に入る* (へやにいる) is \"to enter a room.\" Always ensure the verb matches the action: **入れる** requires an object, while **入る** does not.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:19:11Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0072": {
+      "itemId": "n5_jlpt_0072",
+      "markdown": "### Meaning & usage  \n**色 (いろ)** means \"color\" and is a **neutral, common noun** used in everyday conversation. Travelers might use it to describe clothing, signs, or objects (e.g., \"What color is this shirt?\" → そのシャツの**色**は？). It is **polite** in all forms (no honorifics or casual speech needed).  \n\n### Typical patterns  \n- **[Noun] + の + 色** (e.g., そのシャツの**色** → \"the color of that shirt\")  \n- **色 + が/を** (e.g., 赤い**色**が好き → \"I like the color red\")  \n- **[Adjective] + 色** (e.g., 青**色** → \"blue color\")  \n\n### More examples  \n1. その看板の**色**は赤です。(そのかんばんの**いろ**はあかです。)  \n   *The color of that sign is red.*  \n\n2. どの**色**が好きですか？(どの**いろ**がすきですか？)  \n   *Which color do you like?*  \n\n### Common mistake  \nLearners often confuse **色 (いろ)** with **彩 (さい)** or **色彩 (しきさい)**, which mean \"hue\" or \"colorful\" but are **more advanced** and less commonly used in basic conversation. Stick to **色** for everyday use.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:19:25Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0073": {
+      "itemId": "n5_jlpt_0073",
+      "markdown": "### Meaning & usage  \n**色々 (いろいろ)** means \"various\" or \"different kinds of.\" It is **casual** and **neutral** in politeness, suitable for everyday conversation. Travelers often use it to describe options, such as \"There are various things to do here\" (ここには**色々**なことができます). It emphasizes **diversity** rather than quantity.  \n\n### Typical patterns  \n- **～に色々あります** (e.g., お店に**色々**があります — \"There are various things in the store\").  \n- **色々な～** (e.g., **色々な**料理 — \"various dishes\").  \n- **色々と～** (e.g., **色々と**遊べる — \"can play various games\").  \n\n### More examples  \n- このレストランには、**料理 (りょうり)**が**色々 (いろいろ)**あります。(This restaurant has various dishes.)  \n- その店には、**商品 (しょうひん)**が**色々 (いろいろ)**あります。(That store has various items.)  \n\n### Common mistake  \nA frequent error is confusing **色々 (いろいろ)** with **色 (いろ)**, meaning \"color.\" They share the same kanji but have **different meanings**. Always check context to avoid mixing them up.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:19:40Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0074": {
+      "itemId": "n5_jlpt_0074",
+      "markdown": "### Meaning & usage  \n**上 (うえ)** means \"above,\" \"on top of,\" or \"the top part.\" It is neutral in politeness and commonly used in everyday speech. Travelers might use it to describe locations (e.g., \"the top shelf\" or \"above the counter\") or directions (e.g., \"go up the stairs\").  \n\n### Typical patterns  \n- **上に (うえに)**: Indicates position (e.g., \"on top of\").  \n- **上へ (うえへ)**: Indicates direction (e.g., \"upward\").  \n- **上の (うえの)**: Modifies nouns (e.g., \"the upper floor\").  \n\n### More examples  \n- 本がバッグの**上に**あります。(ほんがバックのうえにあります。) → *The book is on top of the bag.*  \n- 階段を**上へ**登ります。(かいだんをうえへのぼります。) → *I will go up the stairs.*  \n\n### Common mistake  \nA frequent error is confusing **上 (うえ)** with **下 (した)** (\"below\"). For example, saying *\"上に置く\"* (put on top) instead of *\"下に置く\"* (put below). Always double-check the direction or position being described.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:19:51Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0075": {
+      "itemId": "n5_jlpt_0075",
+      "markdown": "### Meaning & usage  \n**後ろ (うしろ)** means \"back, behind, rear\" and is a **neutral** term (no politeness level). It’s commonly used by travelers to describe **locations** (e.g., \"the back of the train\"), **directions** (e.g., \"turn left at the back exit\"), or **positions** (e.g., \"the backpack is behind me\"). It’s versatile for casual and formal contexts.  \n\n### Typical patterns  \n- **後ろに + [noun]**: \"behind [something]\" (e.g., *後ろに見える* (visible in the back)).  \n- **～の後ろ**: \"the back of [something]\" (e.g., *車の後ろ* (the back of the car)).  \n- **後ろが + [adjective]**: \"the back is [adjective]\" (e.g., *後ろが暗い* (the back is dark)).  \n\n### More examples  \n- **後ろの入り口はどこですか？** (Where is the back entrance?)  \n- **部屋の後ろにエレベーターがあります。** (There is an elevator behind the room.)  \n\n### Common mistake  \nA frequent error is confusing **後ろ** with **前 (まえ, front)**. Learners might mistakenly use **後ろ** when meaning \"front\" or vice versa. Always double-check context to ensure the correct direction is intended.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:20:06Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0076": {
+      "itemId": "n5_jlpt_0076",
+      "markdown": "### Meaning & Usage  \n**薄い (うすい)** means \"thin\" (for physical objects) or \"weak\" (for abstract concepts like signals, strength, or emotions). It is a **neutral adjective** (not formal or polite), so it can be used in both casual and formal speech. Travelers might use it to describe **thin clothing** (e.g., \"This jacket is too thin for winter\" — このジャケットはうすいです) or **weak Wi-Fi signals** (e.g., \"The internet is weak here\" — ここではインターネットがうすいです).  \n\n### Typical Patterns  \n- **～すぎる (～すぎる)**: Expresses excess (e.g., \"The soup is too thin\" — みそ汁がうすすぎる).  \n- **～な (～な)**: Describes nouns (e.g., \"a thin book\" — うすい本).  \n- **に (に)**: Indicates state or condition (e.g., \"The paper is thin\" — 紙がうすい).  \n\n### More Examples  \n1. **この服はうすいです。(Kono fuku wa usui desu.)**  \n   - *This clothing is thin.*  \n2. **スマホの信号がうすいです。(Sumaho no shingō ga usui desu.)**  \n   - *The smartphone signal is weak.*  \n\n### Common Mistake  \nLearners often **confuse 薄い (うすい) with 薄い (うすい)** and assume it only means \"thin\" (physical). However, it can also mean \"weak\" (abstract), such as in \"weak signal\" or \"weak argument.\" Failing to recognize this dual meaning may lead to incorrect usage in contexts like technology or emotions.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:20:22Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0077": {
+      "itemId": "n5_jlpt_0077",
+      "markdown": "### Meaning & usage  \n**歌 (うた)** means \"a song\" or \"music.\" It is **neutral in politeness** and commonly used in both formal and informal contexts. Travelers might use it when discussing local music, singing along to songs, or asking about performances (e.g., *この曲はどこで聞けますか？* — \"Where can I listen to this song?\").  \n\n### Typical patterns  \n- **歌を聴く (うたをきく)**: \"to listen to a song\" (object marker **を**).  \n- **歌う (うたう)**: \"to sing\" (verb).  \n- **～の歌 (～のうた)**: \"the song of [something]\" (e.g., *日本の歌* — \"a Japanese song\").  \n\n### More examples  \n- **ホテルのロビーで歌を聴きました。** (ホテルのろびでうたをききました。)  \n  *I listened to a song in the hotel lobby.*  \n- **彼は日本語の歌を上手に歌います。** (かれはにほんごのうたをじょうずにうたいます。)  \n  *He sings Japanese songs well.*  \n\n### Common mistake  \nA frequent error is confusing **歌 (うた)** with **詩 (し)** (\"poem\") or **曲 (きょく)** (\"piece of music\"). Learners might incorrectly use **歌** when referring to instrumental music or poetry. Always check context: **歌** is specifically for vocal music, while **曲** is broader (e.g., *この曲はとても有名です* — \"This piece is very famous\").",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:20:34Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0078": {
+      "itemId": "n5_jlpt_0078",
+      "markdown": "### Meaning & usage  \n**歌う (うたう)** means \"to sing\" and is a **plain form** verb (dictionary form). It’s commonly used by travelers in casual contexts, such as describing singing in karaoke, at festivals, or during performances. The verb is **neutral in politeness**, so it can be used in both formal and informal situations depending on context.  \n\n### Typical patterns  \n- **歌う + ことが好き** (like singing): e.g., *歌うことが好きです* (I like singing).  \n- **歌う + ために** (to sing): e.g., *歌うために練習します* (I practice to sing).  \n- **歌う + と** (with someone): e.g., *彼と歌う* (sing with him).  \n- **歌って (te-form)**: used in sequences, like *歌ってから寝た* (sang and then slept).  \n\n### More examples  \n- **ホテルで歌う** (うたう) — *I sing in the hotel.*  \n- **子供が歌う** (うたう) — *The child sings.*  \n\n### Common mistake  \nA frequent error is confusing **歌う (うたう)** with **話す (はなす)** (\"to speak\"). Learners might mistakenly use **話す** in contexts involving singing, such as *歌う話す* (incorrect). Always ensure the verb matches the action: **歌う** for singing, **話す** for speaking.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:20:49Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0079": {
+      "itemId": "n5_jlpt_0079",
+      "markdown": "### Meaning & usage  \n**うち** (うち) means \"home; house; my place.\" It is **informal** and typically used by family members or close friends. Travelers should avoid using it in polite contexts (e.g., with strangers or in formal situations). It often refers to one’s **own home**, not someone else’s. For example, \"うちの猫\" (うちのねこ) means \"my cat\" (literally, \"the cat of my home\").  \n\n### Typical patterns  \n- **に** (に): Indicates location (e.g., \"うち**に**います\" — \"I am at home\").  \n- **が** (が): Marks the subject (e.g., \"うち**が**好きです\" — \"I like my home\").  \n- **から** (から): \"From home\" (e.g., \"うち**から**出かけます\" — \"I will leave home\").  \n- **へ** (へ): \"To home\" (e.g., \"職場**から**うち**へ**帰ります\" — \"I go home from work\").  \n\n### More examples  \n- 私は**うち**が好きです。(わたしは うち が すきです) — \"I like my home.\"  \n- 彼は今、**うち**にいます。(かれは いまだに うち に います) — \"He is at home now.\"  \n\n### Common mistake  \nLearners often confuse **うち** with **いえ** (いえ, house) or **かさ** (かさ, box). **うち** specifically refers to **one’s own home**, while **いえ** is a neutral term for \"house\" (e.g., \"そのいえは新しい\" — \"That house is new\"). Using **うち** in formal situations (e.g., with strangers) is also a mistake; use **ご自宅** (ごじたく) instead for politeness.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:21:05Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0080": {
+      "itemId": "n5_jlpt_0080",
+      "markdown": "### Meaning & usage  \n**生まれる (うまれる)** means \"to be born\" and is a **plain-form verb** (not polite). It’s commonly used in **travel contexts** to discuss birthplaces (e.g., *どこで生まれましたか？ (Where were you born?)*). It’s also used in **everyday conversation** to talk about origins or family history. The verb is **intransitive** (no direct object) and often appears in **passive** or **potential** forms (e.g., *生まれた (was born)*, *生まれられる (can be born)*).  \n\n### Typical patterns  \n- **に** to indicate the **place of birth**: *東京で生まれた (was born in Tokyo)*.  \n- **が** as the **subject**: *彼が生まれた場所 (the place where he was born)*.  \n- **と** to quote **birth details**: *彼は1990年に生まれたと聞きました (I heard he was born in 1990)*.  \n\n### More examples  \n- 私は中国で生まれました。(Watashi wa Chūgoku de umare mashita.) → *I was born in China.*  \n- その子はアメリカで生まれた。(Sono ko wa Amerika de umareta.) → *That child was born in America.*  \n\n### Common mistake  \nA frequent error is using **で** (de) instead of **に** (ni) when indicating the **place of birth**. For example, *東京で生まれた* (correct) vs. *東京に生まれた* (incorrect). **に** is the correct particle for **\"in\"** when referring to birthplaces.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:21:20Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0081": {
+      "itemId": "n5_jlpt_0081",
+      "markdown": "### Meaning & usage  \n**海 (うみ)** is a **noun** meaning *sea, ocean, or beach*. It is **neutral in politeness** and widely used in both casual and formal contexts. Travelers often use it to describe coastal areas, beaches, or activities like swimming or snorkeling. For example, \"海で泳ぐ\" (swim in the sea) is a common phrase.  \n\n### Typical patterns  \n- **に** (to go to the sea): e.g., *海にいきたい* (I want to go to the sea).  \n- **で** (at the sea): e.g., *海で遊ぶ* (play at the sea).  \n- **が** (subject marker): e.g., *海が好き* (I like the sea).  \n- **が見える** (can see): e.g., *海が見える* (I can see the sea).  \n\n### More examples  \n- **海 (うみ) にいきたい** (Umi ni ikitai) — *I want to go to the sea.*  \n- **海 (うみ) が好きです** (Umi ga suki desu) — *I like the sea.*  \n\n### Common mistake  \nA frequent error is confusing **海 (うみ)** with **湖 (こ)**, which means *lake*. While both are bodies of water, **海** refers specifically to the **ocean or sea**, whereas **湖** is an **inland lake**. Always check context to avoid mixing them up.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:21:34Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0082": {
+      "itemId": "n5_jlpt_0082",
+      "markdown": "### Meaning & Usage  \n**売る (うる)** means \"to sell\" and is a **transitive verb** (requires an object). It is **neutral in politeness**, but in formal contexts, it becomes **売ります (うります)**. Travelers might use it when discussing selling items (e.g., souvenirs) or describing shops. For example, \"この店は魚を売ります\" (This shop sells fish).  \n\n### Typical Patterns  \n- **[Object] を 売る** (e.g., 本を売ります — I sell books).  \n- **[Object] を 売ってみる** (to try selling something).  \n- **売ってある** (used to describe items that are already for sale, e.g., これ、売ってあります — This is already for sale).  \n\n### More Examples  \n1. **このお土産を売ります** (Kono omiyage o urimasu) — I will sell this souvenir.  \n2. **この市場では魚を売っています** (Kono ichiba de wa sakana o urite imasu) — Fish are sold here.  \n\n### Common Mistake  \nA frequent error is **confusing 売る (うる)** with **買う (かう)** (\"to buy\"). Learners may mistakenly use **に** instead of **を** when marking the object (e.g., *魚に売ります* instead of *魚を売ります*). Always use **を** for the object of \"to sell.\"",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:21:48Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0083": {
+      "itemId": "n5_jlpt_0083",
+      "markdown": "### Meaning & Usage  \n**うるさい** (うるさい) means \"noisy\" or \"annoying.\" It is a **plain-form adjective** (not polite) and is often used to express irritation toward loud noises. Travelers might use it to complain about noisy neighbors, loud music, or crowded places (e.g., *ホテルの部屋がうるさい* (the hotel room is noisy)). However, it can sound **rude** in formal contexts, so use it carefully.  \n\n### Typical Patterns  \n- **～すぎる** (too much): *うるさすぎる* (too noisy)  \n- **～な** (adjective form): *うるさな* (noisy; informal)  \n- **に** (to indicate the target of noise): *部屋がうるさい* (the room is noisy)  \n\n### More Examples  \n- *電車がうるさくて、眠れなかった* (The train was **noisy**, so I couldn’t sleep).  \n- *隣の部屋がうるさくて、勉強できない* (The **noisy** room next door makes it impossible to study).  \n\n### Common Mistake  \nA frequent error is using **うるさい** in **formal situations** (e.g., with strangers or in business settings). It is too direct and may come off as rude. For polite complaints, use phrases like *うるさくてすみません* (I’m sorry for the noise) or *うるさくて困っています* (I’m having trouble with the noise).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:22:00Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0084": {
+      "itemId": "n5_jlpt_0084",
+      "markdown": "### Meaning & usage  \n**上着 (うわぎ)** means \"coat\" or \"jacket.\" It is a **neutral term** used in both casual and formal contexts. Travelers may use it when renting or purchasing outerwear, though modern terms like **ジャケット (jaketto, jacket)** or **コート (kōto, coat)** are also common. It is **not inherently polite** but can be used in polite speech with appropriate particles (e.g., ください, です/ます).  \n\n### Typical patterns  \n- **を** for direct objects (e.g., 上着を着る (うわぎをきる, \"to wear a coat\")).  \n- **が** for subjects (e.g., 上着がほしい (うわぎがほしい, \"I want a coat\")).  \n- **と** for listing items (e.g., 上着と傘 (うわぎとかさ, \"a coat and an umbrella\")).  \n\n### More examples  \n- すみません、上着を貸していただけますか？ (Sumimasen, **うわぎをかしていただけますか**? \"Excuse me, may I borrow a coat?\")  \n- 寒いので、上着が必要です。 (Samui node, **うわぎが必要です**. \"It’s cold, so I need a coat.\")  \n\n### Common mistake  \nLearners may confuse **上着 (うわぎ)** with **コート (kōto, coat)** or **ジャケット (jaketto, jacket)**, assuming they are interchangeable. However, **上着** is a broader term that can refer to any outer garment, while **コート** and **ジャケット** are more specific. Using **上着** in modern contexts may sound outdated unless referring to traditional clothing.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:22:20Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0085": {
+      "itemId": "n5_jlpt_0085",
+      "markdown": "### Meaning & usage  \n**絵 (え)** is a **noun** meaning *a painting, picture, or drawing*. It is **neutral in politeness** and used in both formal and informal contexts. Travelers might use it when discussing art in museums (e.g., *美術館の絵を鑑賞しました* (I admired paintings at the museum)) or asking about souvenirs (*この絵は買えますか？* (Can I buy this picture?)). It is **common in everyday language**, not limited to formal situations.  \n\n### Typical patterns  \n- **が** (subject marker): *絵が好きです* (I like paintings).  \n- **を** (object marker): *絵を買いました* (I bought a painting).  \n- **に** (location): *絵に注目してください* (Please focus on the picture).  \n- **と** (with/indicating type): *日本の絵* (Japanese paintings).  \n\n### More examples  \n- *美術館で絵を見ました* (I saw a painting at the museum).  \n- *この絵は、とても有名です* (This picture is very famous).  \n\n### Common mistake  \nA frequent error is confusing **絵 (え)** with **画 (が)**, which is a more formal or technical term for *artwork* (e.g., *絵画* (gaiga) = painting). **絵** is a **general term** for any visual representation, while **画** is specific to **artistic works**. Using **画** in casual contexts (e.g., *この画は好きですか？*) may sound overly formal or incorrect.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:22:34Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0086": {
+      "itemId": "n5_jlpt_0086",
+      "markdown": "### Meaning & usage  \n**映画 (えいが)** means \"movie\" or \"film\" and is a **neutral, everyday noun**. It’s used in both formal and informal contexts, making it suitable for travelers discussing cinema, streaming services, or cultural references. For example, you might say **「映画を見に行く」 (えいがをみにいきましょう)** (\"Let’s go watch a movie\") or **「飛行機の映画 (ひこうきのえいが)** (\"the movie on the plane\").  \n\n### Typical patterns  \n- **[X]に映画がある** (There is a movie at X): e.g., **「映画館 (えいがかん)に、今週 (こんしゅう)新しい映画があります」** (\"There’s a new movie at the theater this week\").  \n- **映画が好き/嫌い** (Like/dislike movies): e.g., **「私は映画が好きです」** (I like movies).  \n- **映画を観る/見る** (Watch a movie): **観る (かん)** is more formal and specific to movies/TV, while **見る (みる)** is general.  \n\n### More examples  \n- **「この映画 (このえいが)は、とても感動的 (かんどうてき)です」** (This movie is very moving).  \n- **「飛行機 (ひこうき)の映画 (えいが)は、あまり面白 (おもしろ)くありません」** (The movie on the plane isn’t very interesting).  \n\n### Common mistake  \nA frequent error is using **見る (みる)** instead of **観る (かん)** when referring to **watching a movie**. While both verbs are technically correct, **観る** is more natural and polite in contexts like **「映画を観に行きます」** (I’ll go watch a movie). Using **見る** might sound abrupt or overly casual in formal situations.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:22:51Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0087": {
+      "itemId": "n5_jlpt_0087",
+      "markdown": "### Meaning & usage  \n**映画館 (えいがかん)** means \"movie theater\" or \"cinema.\" It is a **neutral, common noun** used in everyday conversation and travel contexts. Travelers might use it when asking directions (e.g., *「映画館はどこですか？」* — \"Where is the cinema?\") or discussing plans (e.g., *「週末に映画館に行きます。」* — \"I’ll go to the cinema this weekend.\"). The word is **polite and neutral**, suitable for all levels of formality.  \n\n### Typical patterns  \n- **に** (location): *映画館にいきます* (I’m going to the cinema).  \n- **で** (place where an action occurs): *映画館で映画を見ます* (I watch a movie at the cinema).  \n- **がある** (existence): *この街には映画館があります* (There is a cinema in this town).  \n\n### More examples  \n- *映画館にいきますか？* (えいがかんにいきますか？) — \"Are you going to the cinema?\"  \n- *映画館で映画を見ました。* (えいがかんでもいをみました。) — \"I watched a movie at the cinema.\"  \n\n### Common mistake  \nA frequent error is confusing **映画館 (えいがかん)** with **映画 (えいが)**, which means \"movie\" (the film itself, not the venue). Learners might mistakenly say *「映画に行きます」* (literally \"I’m going to the movie\"), which is incorrect. Always use **映画館** when referring to the **building/place**, and **映画** for the **film/content**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:23:05Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0088": {
+      "itemId": "n5_jlpt_0088",
+      "markdown": "### Meaning & usage  \n**英語 (えいご)** means \"English (language)\" and is a **noun**. It is **neutral in politeness**, so it can be used in both formal and informal contexts. Travelers often use it when asking for help (e.g., \"英語が話せますか？\" (Can you speak English?)) or discussing language learning. It is not used to refer to people who speak English (use **英語話者 (えいごわしゃ)** for that).  \n\n### Typical patterns  \n- **～を話す (～をはなす)**: to speak (e.g., *英語を話す* (to speak English)).  \n- **～で (～で)**: with/in (e.g., *英語で書く* (to write in English)).  \n- **～が話せますか？ (～がはなせますか？)**: Can you speak...? (e.g., *英語が話せますか？*).  \n- **～を学ぶ (～をまなぶ)**: to study (e.g., *英語を学ぶ* (to study English)).  \n\n### More examples  \n- **英語が話せますか？** (えいごがはなせますか？) → *Can you speak English?*  \n- **英語でこの文を読めますか？** (えいごでこのぶんをよめますか？) → *Can you read this sentence in English?*  \n\n### Common mistake  \nA frequent error is confusing **英語 (えいご)** with **英語話者 (えいごわしゃ)** or **英語圏 (えいごけん)**. Learners might mistakenly use **英語** to refer to people (e.g., *英語がいますか？* → incorrect; use *英語話者がいますか？* instead). Always confirm whether the context is about the **language** or **speakers**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:23:20Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0089": {
+      "itemId": "n5_jlpt_0089",
+      "markdown": "### Meaning & usage  \n**ええ (ええ)** is an informal way to say \"yes\" in casual conversations. It is **less polite** than はい (はい) and is often used in **everyday situations** or with people you know well. Travelers might hear it in **local markets** or **with friends**, but it’s **not suitable for formal settings** like business meetings or customer service.  \n\n### Typical patterns  \n- Used alone as a **short response**:  \n  - ええ？ (ええ？) — \"Yes?\" (to confirm a question)  \n- Followed by **か (か)** to form a question:  \n  - ええか？ (ええか？) — \"Is that right?\"  \n- Used in **agreement**:  \n  - ええ、そうですね。 (ええ、そうですね。) — \"Yes, that’s right.\"  \n\n### More examples  \n1. **ええ、その切符 (きっぷ) は今 (いま) ありますか？**  \n   - \"Yes, do you have that ticket now?\"  \n2. **ええ、ちょっと (ちょっと) 待って (まって) ください。**  \n   - \"Yes, please wait a moment.\"  \n\n### Common mistake  \nLearners often confuse **ええ** with **はい** (はい). While both mean \"yes,\" **ええ** is **too informal** for most situations. Using **ええ** in a formal conversation (e.g., with a shopkeeper or in a business setting) could sound **rude** or **unprofessional**. Always use **はい** in polite contexts.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:23:32Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0090": {
+      "itemId": "n5_jlpt_0090",
+      "markdown": "### Meaning & usage  \n**エレベーター** (elevator) is a **noun** used to describe a machine that moves people or objects between floors in a building. It is **neutral in politeness** and commonly used in both casual and formal contexts. Travelers often use it in sentences like *\"エレベーターはどこですか？\" (Where is the elevator?)* or *\"エレベーターが故障しています\" (The elevator is out of order)*. It is a **neutral term** with no strong connotation, making it suitable for everyday and travel situations.  \n\n### Typical patterns  \n- **Particles**:  \n  - **が** (subject): *エレベーターが動いていない* (The elevator isn’t working).  \n  - **を** (object): *エレベーターを修理する* (To repair the elevator).  \n  - **に** (location): *エレベーターに並ぶ* (To wait in line for the elevator).  \n- **Sentence patterns**:  \n  - *～が～する*: *エレベーターが止まった* (The elevator stopped).  \n  - *～に～がある*: *ホテルのエレベーターに並んでいる* (People are waiting in line for the hotel’s elevator).  \n\n### More examples  \n1. *エレベーターは3階にあります* (The elevator is on the 3rd floor).  \n   - 3階 (さんかい): 3rd floor.  \n2. *エレベーターが壊れたので、階段を使いました* (The elevator was broken, so I used the stairs).  \n   - 壊れた (こわれた): broke; 階段 (かいだん): stairs.  \n\n### Common mistake  \nA frequent error is **confusing エレベーター with リフト** (lift). While both can refer to elevators, **リフト** is more commonly used for **platform lifts** (e.g., for accessibility) or **cranes**, whereas **エレベーター** specifically refers to **vertical transport systems** in buildings. Learners may mistakenly use リフト in contexts where エレベーター is required.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:23:49Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0091": {
+      "itemId": "n5_jlpt_0091",
+      "markdown": "### Meaning & usage  \n～円 (～えん) is the **unit for Japanese yen**, used to express prices, costs, or amounts of money. It is **neutral in politeness** and commonly used by travelers when discussing expenses (e.g., \"This coffee is 300円\"). It functions as a **counter**, always paired with numbers (e.g., 1000円, 500円).  \n\n### Typical patterns  \n- **Number + 円** (e.g., 1000円) to state amounts.  \n- **～円で** (～えんでも) to indicate price (e.g., 500円で買えますか？ \"Can I buy it for 500 yen?\").  \n- **～円かかる** (～えんがかかる) to express cost (e.g., 切符は2000円かかります \"The ticket costs 2000 yen\").  \n\n### More examples  \n- この本は**1000円**（このほんは**1000えん**）です。  \n  *This book is 1000 yen.*  \n- **500円**（**500えん**）で切符が買えますか？  \n  *Can I buy a ticket for 500 yen?*  \n\n### Common mistake  \nA frequent error is **forgetting to use 円** when stating prices. For example, saying \"This is 1000\" instead of \"This is 1000円\" is incorrect. Always pair numbers with 円 to clarify the unit.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:24:07Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0092": {
+      "itemId": "n5_jlpt_0092",
+      "markdown": "### Meaning & usage  \n**鉛筆 (えんぴつ)** is a **noun** meaning \"pencil.\" It is **neutral in politeness** and commonly used in everyday contexts. Travelers might use it for writing notes, filling out forms, or sketching. It is a basic school supply and often found in offices, shops, and classrooms.  \n\n### Typical patterns  \n- **Particle が/を**: Used with verbs like *持つ* (to hold) or *買う* (to buy):  \n  - 鉛筆**が**あります (There is a pencil).  \n  - 鉛筆**を**買います (I will buy a pencil).  \n- **Compound words**: Combined with other nouns, e.g., *鉛筆とペン* (pencil and pen).  \n\n### More examples  \n- 会議で**鉛筆 (えんぴつ)**が必要です。  \n  (I need a pencil for the meeting.)  \n- **鉛筆 (えんぴつ)**はここにあります。  \n  (The pencil is here.)  \n\n### Common mistake  \nA frequent error is **confusing 鉛筆 with similar writing tools** like *ペン (pen)* or *マーカー (marker)*. Learners might also incorrectly use particles (e.g., *鉛筆にあります* instead of *鉛筆があります*). Always confirm the object’s role in the sentence.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:24:21Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0093": {
+      "itemId": "n5_jlpt_0093",
+      "markdown": "### Meaning & usage  \n**お～** (お～) is a **honorific particle** used to show respect or politeness. It adds a layer of formality when addressing someone or referring to something, similar to English \"the\" but with a respectful nuance. Travelers use it in polite conversations, such as when asking for help or ordering food (e.g., お水 (おみず) for \"water\"). It’s commonly used in **formal or polite contexts** but not in casual speech.  \n\n### Typical patterns  \n- **お + noun**: Used before nouns to make them polite (e.g., お名前 (おなまえ) = \"your name\").  \n- **お + verb (polite form)**: Appears in polite verbs like お待ちください (おまちください) = \"please wait.\"  \n- **お + adjective**: Rare, but used in phrases like お高い (おたかい) = \"expensive.\"  \n\n### More examples  \n- お名前をお願いします (おなまえをおねがいします): Could you please tell me your name?  \n- お水をください (おみずをください): Please give me water.  \n\n### Common mistake  \nA frequent error is **overusing お～ with all nouns**. Not all nouns can take お～ (e.g., *お本* (おほん) for \"book\" is incorrect). Use it only with specific nouns (like お茶 (おちゃ) for \"tea\") or in polite verb forms. Also, avoid combining お～ with other honorifics like ご～ (e.g., *ごお名前* is wrong).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:24:38Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0094": {
+      "itemId": "n5_jlpt_0094",
+      "markdown": "### Meaning & usage  \n**美味しい (おいしい)** means \"delicious\" or \"tasty\" and is used to describe food or drinks. It is a **neutral, polite** adjective (i-adjective) commonly used in everyday conversation. Travelers might use it to compliment food in restaurants, markets, or when sharing experiences with locals. The nuance is positive and straightforward, making it ideal for casual praise.  \n\n### Typical patterns  \n- **[Noun] が おいしい** (e.g., ご飯がおいしい — \"The rice is delicious\")  \n- **[Noun] は おいしい** (e.g., お寿司はおいしい — \"Sushi is delicious\")  \n- **とても/非常(ひじょう)に おいしい** (e.g., とてもおいしい — \"Very delicious\")  \n\n### More examples  \n- この **ラーメン (らーめん)** は **とても (とても)** **おいしい (おいしい)** です。  \n  → *This ramen is very delicious.*  \n- **寿司 (すし)** が **おいしい (おいしい)** お店 (みせ) に 行 (い)きたい (いきたい) です。  \n  → *I want to go to a restaurant where the sushi is delicious.*  \n\n### Common mistake  \nA frequent error is **confusing おいしい with うまい (umai)**, which can have informal or even slang connotations (e.g., \"good\" in a more casual or regional way). While both mean \"delicious,\" うまい is less polite and may sound overly casual in formal settings. Always use おいしい in standard Japanese unless the context explicitly calls for うまい.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:24:56Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0095": {
+      "itemId": "n5_jlpt_0095",
+      "markdown": "### Meaning & usage  \n**多**い (おおい) means \"many\" or \"there are a lot of.\" It is a **na-adjective** (like 〜です/〜ます), so it is **neutral in politeness** and can be used in both casual and formal contexts. Travelers often use it to describe crowded places (e.g., 人 (ひと)が多い (おおい) = \"crowded\") or to express abundance (e.g., オプション (おぷしょん)が多い (おおい) = \"there are many options\"). It is commonly used with **countable nouns** (e.g., 本 (ほん), 人 (ひと)) and **uncountable abstract concepts** (e.g., 時間 (じかん)が多い = \"there is a lot of time\").  \n\n---\n\n### Typical patterns  \n- **～がおおい** (～がおおい): \"There are many...\" (e.g., 本 (ほん)がおおい = \"there are many books\").  \n- **～に多い** (～におおい): \"Many... in...\" (e.g., ここに人が多い = \"there are many people here\").  \n- **～が多い** (～がおおい): Used with **countable nouns** (e.g., ショップ (しょぷ)が多い = \"there are many shops\").  \n\n---\n\n### More examples  \n1. 今 (いま)の電車 (でんしゃ)は人 (ひと)が多 (おお)いです (です)。  \n   *The train is crowded.* (Now’s train has many people.)  \n\n2. この街 (まち)には店 (みせ)が多 (おお)いです (です)。  \n   *There are many shops here.* (In this town, there are many stores.)  \n\n---\n\n### Common mistake  \nLearners often confuse **多**い (おおい) with **大**きい (おおきい) (\"big\"). While both use the reading **おおい**, their meanings are **completely different**. Always check context: **多**い refers to **quantity**, while **大**きい refers to **size**. For example:  \n- 人 (ひと)が多い (おおい) = \"many people\"  \n- 部屋 (へや)が大きい (おおきい) = \"a big room\"",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:25:16Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0096": {
+      "itemId": "n5_jlpt_0096",
+      "markdown": "### Meaning & usage  \n**大きい (おおきい)** is an **i-adjective** meaning \"big, large,\" used to describe size. It is **neutral in politeness** and commonly used in everyday speech. Travelers might use it to describe luggage (\"大きなスーツケース (おおきなすーつけっさ) — a large suitcase\"), hotel rooms (\"部屋が大きい (へやがおおきい) — the room is big\"), or even food (\"大きな寿司 (おおきなすし) — big sushi\"). The nuance is straightforward, focusing on physical size.  \n\n### Typical patterns  \n- **～に** (direction): e.g., *大きな箱に詰める (おおきなはこにつめます) — pack into a large box*.  \n- **～で** (location): e.g., *大きなホテルで泊まる (おおきなホテルでとまる) — stay at a large hotel*.  \n- **～すぎる** (excessive): e.g., *あまりにも大きい (あまりにもおおきい) — too big (literally \"too large\").*  \n- **～な** (descriptive): e.g., *大きな問題 (おおきなもんだい) — a big problem*.  \n\n### More examples  \n- そのバッグは**大きいですか**？(そのばっかもおおきですか？) — *Is that bag big?*  \n- **大きな駅**に着きました。(おおきなえきにつきました。) — *I arrived at a large station.*  \n\n### Common mistake  \nA frequent error is **confusing 大きい with おおきい** in writing. While both are correct, おおきい is the standard kana reading for **all forms** of the adjective (e.g., おおきい, おおきな, おおきさ). Using おおきい consistently avoids confusion with other words like **大きい (おおきい)** itself, which is already the correct reading.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:25:31Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0097": {
+      "itemId": "n5_jlpt_0097",
+      "markdown": "### Meaning & usage  \n**大きな (おおきな)** means \"big\" or \"large\" and is a **na-adjective** (adjective that uses な before a noun). It is **neutral in politeness** and commonly used in both casual and formal contexts. Travelers might use it to describe luggage, hotels, or attractions (e.g., *大きな鞄 (おおきな かばん)* = \"a big bag\"). It is often used in **descriptive phrases** to emphasize size.  \n\n### Typical patterns  \n- **[Noun] + な** (to describe a noun): *大きなホテル (おおきな ほてる)* = \"a big hotel.\"  \n- **[Noun] + です/ます** (polite form): *大きな駅 (おおきな えき) です* = \"It is a big station.\"  \n- **[Noun] + すぎる** (too...): *あまりにも大きな荷物 (あまりにも おおきな にもの)* = \"Too large a package.\"  \n\n### More examples  \n- *大きな荷物 (おおきな にもの) を持っているので、預け入れが必要です。*  \n  → \"I have a large package, so I need to check it in.\"  \n- *大きな公園 (おおきな こうえん) で散歩するのが好きです。*  \n  → \"I like to take walks in a big park.\"  \n\n### Common mistake  \nA frequent error is **forgetting to use な** when modifying a noun. For example, saying *おおきい かばん* (incorrect) instead of *おおきな かばん* (correct). The な form is required for na-adjectives to connect to nouns.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:25:52Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0098": {
+      "itemId": "n5_jlpt_0098",
+      "markdown": "### Meaning & usage  \n**大勢 (おおぜい)** means \"a large number of people\" and is a **noun**. It is **neutral in politeness**, so it can be used in both formal and informal contexts. Travelers might use it to describe crowds at tourist spots, events, or public transport (e.g., \"電車に大勢が乗っている\" — \"There are a lot of people on the train\"). It emphasizes **quantity**, not specific individuals.  \n\n### Typical patterns  \n- **大勢が/を** + verb: e.g., *大勢が集まる* (a crowd gathers), *大勢をみて驚く* (to be surprised by a crowd).  \n- **～に大勢が** + verb: e.g., *公園に大勢がいる* (there are a lot of people in the park).  \n- **大勢の** + noun: e.g., *大勢の人* (many people), *大勢の観光客* (many tourists).  \n\n### More examples  \n1. **観光地に大勢 (おおぜい) が集まっている** — \"A large number of people are gathering at the tourist spot.\"  \n2. **電車に大勢 (おおぜい) の人が乗っている** — \"There are many people on the train.\"  \n\n### Common mistake  \nLearners often confuse **大勢 (おおぜい)** with **大会 (おおかい)** (\"big event\") due to similar kanji. Always check the **reading** and **context** to avoid mixing them up.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:26:06Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0099": {
+      "itemId": "n5_jlpt_0099",
+      "markdown": "### Meaning & usage  \n**お母さん (おかあさん)** means \"mother\" and is used in **formal or respectful contexts**. It’s commonly used by children to address their mother or in polite conversations. Travelers might use it when discussing family members (e.g., \"I’m meeting my mother at the station\"). It’s **more polite** than the informal **かあさん (kaasan)**, which is used among peers or in casual settings.  \n\n### Typical patterns  \n- **Particles**: Often used with **が** (subject) or **を** (object).  \n  - Example: お母さん**が**来ました (okaasan **ga** kimashita) – \"My mother came.\"  \n  - Example: お母さん**を**待っています (okaasan **o** matte imasu) – \"I’m waiting for my mother.\"  \n- **Sentence patterns**:  \n  - **～に会う** (to meet): お母さん**に**会いました (okaasan **ni** aimashita) – \"I met my mother.\"  \n  - **～と話す** (to talk with): お母さん**と**話しました (okaasan **to** hanashimashita) – \"I talked with my mother.\"  \n\n### More examples  \n1. **駅で**お母さん**(okaasan)****に**会いました。(Eki de okaasan **ni** aimashita.) – \"I met my mother at the station.\"  \n2. **昨日**お母さん**(okaasan)****に**電話しました。(Kinou okaasan **ni** denwa shimashita.) – \"I called my mother yesterday.\"  \n\n### Common mistake  \nA frequent error is using **お母さん** in **informal contexts** where **かあさん** is more natural. For example, saying **お母さん** to a friend’s mother in casual conversation sounds overly formal. Always check the **level of politeness** and **relationship** before using this term.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:26:24Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0100": {
+      "itemId": "n5_jlpt_0100",
+      "markdown": "### Meaning & usage  \n**お菓子 (おかし)** means \"sweets, snacks, or confections.\" It is a **polite** (です・ます) and **neutral** term, commonly used in everyday conversation. Travelers might use it when buying snacks at a store, discussing local treats, or describing food preferences. It is **general** and does not specify type (e.g., candy, cookies, or chocolate).  \n\n### Typical patterns  \n- **を** for direct objects (e.g., お菓子を食べる (to eat sweets)).  \n- **が** for subjects (e.g., お菓子が好きです (I like sweets)).  \n- **に** for locations (e.g., お菓子を買うために店にいく (go to the store to buy sweets)).  \n- **と** for listing items (e.g., お菓子と飲み物を買う (buy sweets and drinks)).  \n\n### More examples  \n- お菓子 (おかし)を買いました (I bought sweets).  \n- お菓子 (おかし)が好きです (I like sweets).  \n\n### Common mistake  \nA frequent error is **confusing お菓子 (おかし) with かし (かし)**, which is a different word meaning \"loan\" or \"interest.\" Always use お菓子 when referring to sweets. Additionally, learners might incorrectly use **に** instead of **を** when eating or buying sweets (e.g., *お菓子に食べる* is wrong; correct: *お菓子を食べる*).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:26:38Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0101": {
+      "itemId": "n5_jlpt_0101",
+      "markdown": "### Meaning & usage  \n**お金 (おかね)** means \"money\" and is a neutral, everyday term. It is used in both formal and informal contexts. Travelers often use it when discussing expenses (e.g., buying tickets, meals, or souvenirs). It is commonly paired with verbs like **使う (つかう)** (to use) or **持つ (もつ)** (to have).  \n\n### Typical patterns  \n- **お金が** (oka ne ga): Subject marker for \"money\" (e.g., お金がありません (oka ne ga arimasen) — \"I don’t have money\").  \n- **お金で** (oka ne de): Means \"with money\" (e.g., お金で買いました (oka ne de kaimashita) — \"I bought it with money\").  \n- **お金に** (oka ne ni): Purpose marker (e.g., お金にします (oka ne ni shimasu) — \"I’ll use it for money\").  \n\n### More examples  \n- **切符を買うために、お金が必要です。** (Kiru wa kau tame ni, okane ga hitsuyō desu.) — \"I need money to buy a ticket.\"  \n- **レストランで、お金が足りないかもしれません。** (Resutoran de, okane ga tarinai kamoshiremasen.) — \"I might not have enough money at the restaurant.\"  \n\n### Common mistake  \nA frequent error is confusing **お金 (おかね)** with **金 (きん)**, which can mean \"gold\" or \"metal.\" While **金** can also mean \"money\" in formal or technical contexts (e.g., **金を出す (きんをだす)** — \"to pay\"), **お金** is the standard term for everyday use. Using **金** in casual conversations may cause confusion.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:26:54Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0102": {
+      "itemId": "n5_jlpt_0102",
+      "markdown": "### Meaning & usage  \n**起きる (おきる)** means \"to get up (from sleeping)\" or \"to happen.\" It is **neutral in politeness** and commonly used in everyday conversation. Travelers might use it when talking about waking up (e.g., 7時に起きる (しちじに起きる, \"to wake up at 7\")) or describing events (e.g., 事故が起きた (じこが起きた, \"an accident happened\")).  \n\n### Typical patterns  \n- **～に起きる** (to wake up at a specific time): e.g., 朝6時に起きる (あさ6じに起きる, \"to wake up at 6 a.m.\").  \n- **～が起きる** (something happens): e.g., 電車が遅れた (でんしゃがおそれた, \"the train was delayed\").  \n- **起きる** as a standalone verb: e.g., 私はまだ起きられない (わたしはまだおきられない, \"I can’t wake up yet\").  \n\n### More examples  \n- 朝6時に起きる (あさ6じに起きる) → \"I wake up at 6 a.m.\"  \n- 電車が遅れた (でんしゃがおそれた) → \"The train was delayed.\"  \n\n### Common mistake  \nA frequent error is confusing **起きる (おきる)** with **起こす (おこす)**, which means \"to cause\" or \"to raise.\" For example:  \n- ❌ 電車が起こった (でんしゃがおこった) → Incorrect (means \"a train was caused,\" which doesn’t make sense).  \n- ✅ 電車が遅れた (でんしゃがおそれた) → Correct (means \"the train was delayed\").",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:27:08Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0103": {
+      "itemId": "n5_jlpt_0103",
+      "markdown": "### Meaning & usage  \n**置く (おく)** means \"to put; to place; to lay\" something somewhere. It is a **neutral** verb used in everyday situations. Travelers might use it when placing luggage, items, or even leaving messages (e.g., *メッセージを置いておく* (message (メッセージ) to leave (置いておく)). It is a **regular verb** (stem: お), so conjugations follow standard patterns (e.g., おきます, おいた, おいて).  \n\n### Typical patterns  \n- **に** + 置く: Indicates **location** (e.g., *本を机に置く* (book (本) to desk (机) put (置く))).  \n- **おいておく**: A **te-form** + おく pattern, meaning \"to leave something in advance\" (e.g., *鍵を玄関に置いておく* (key (鍵) to entrance (玄関) leave (置いておく)).  \n- **～を～に置く**: Common structure for \"put [object] in [location]\" (e.g., *バッグを部屋に置く* (bag (バッグ) to room (部屋) put (置く)).  \n\n### More examples  \n- **バッグを部屋に置きます** (bag (バッグ) to room (部屋) put (置きます)). *I will place my bag in the room.*  \n- **荷物を玄関に置いてください** (luggage (荷物) to entrance (玄関) leave (置いてください)). *Please leave your luggage at the entrance.*  \n\n### Common mistake  \nA frequent error is **forgetting the particle に** when indicating where something is placed. For example, *本を机で置く* (incorrect) instead of *本を机に置く* (correct). Always use **に** to show the **target location**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:27:24Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0104": {
+      "itemId": "n5_jlpt_0104",
+      "markdown": "### Meaning & usage  \n**奥さん (おくさん)** is a **polite** term for **someone else's wife** (not your own). It is commonly used in formal or respectful contexts, such as when referring to a host's spouse during travel. Travelers might use it in situations like discussing a hotel staff member's family or a local's spouse. Avoid using it for your own wife (use **妻 (つま)** instead).  \n\n### Typical patterns  \n- **[Person] + の + 奥さん**: e.g., *彼の奥さん (his wife)*  \n- **奥さん + が/は**: e.g., *奥さんが来ました (the wife has come)*  \n- **奥さん + と**: e.g., *奥さんと話しました (I spoke with the wife)*  \n\n### More examples  \n1. **ホテルの奥さんと話しました** (I spoke with the hotel's wife).  \n2. **友達の奥さんがとても優しいです** (My friend's wife is very kind).  \n\n### Common mistake  \nA frequent error is using **奥さん** to refer to **your own wife**. This is **incorrect**—use **妻 (つま)** for your spouse. **奥さん** is reserved for **others' wives** to maintain politeness and avoid confusion.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:27:37Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0105": {
+      "itemId": "n5_jlpt_0105",
+      "markdown": "### Meaning & usage  \n**お酒 (おさけ)** means \"alcohol\" or \"sake\" (the fermented rice drink). It is a **polite** (honorific) term, often used in formal contexts or when discussing drinking habits. Travelers might use it when ordering drinks in restaurants (e.g., *お酒をください* — \"Please give me alcohol\") or discussing local drinking culture. Note that it can refer broadly to **any alcoholic beverage**, not just rice wine.  \n\n### Typical patterns  \nCommon sentence patterns include:  \n- **お酒を飲む** (drink alcohol) — *お酒を飲むのが好きですか？* (Do you like drinking alcohol?)  \n- **お酒が好き/嫌い** (like/dislike alcohol) — *私はお酒が嫌いです* (I dislike alcohol).  \n- **お酒に強い** (tolerate alcohol) — *彼はお酒に強いです* (He can drink a lot of alcohol).  \n\n### More examples  \n- **私はお酒を飲みません** (わたしはおさけをのみません) — *I don’t drink alcohol.*  \n- **この国ではお酒を飲むのが禁止です** (このくにではおさけをのむのがきんしです) — *In this country, drinking alcohol is prohibited.*  \n\n### Common mistake  \nA frequent error is confusing **お酒 (おさけ)** with **酒 (さけ)**. While both mean \"alcohol\" or \"sake,\" **お酒** is **polite** and used in formal contexts, whereas **酒** is more general and neutral. Using **酒** in polite speech (e.g., *酒をください*) may sound abrupt or impolite. Always use **お酒** when addressing someone respectfully.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:27:53Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0106": {
+      "itemId": "n5_jlpt_0106",
+      "markdown": "### Meaning & usage  \n**お皿 (おさら)** means \"plate\" or \"dish\" and is a **polite form** (using the honorific prefix お). It’s commonly used in **formal or respectful contexts**, such as when ordering food in a restaurant or discussing dining etiquette. Travelers might use it when asking for a plate (e.g., お皿をください (おさらをください) — \"Please give me a plate\"). It’s a **noun** and often appears in phrases like **お皿に盛る (おさらにもります)** (\"to serve on a plate\").  \n\n### Typical patterns  \n- **に**: Indicates location or direction (e.g., お皿**に**盛る — \"to serve on a plate\").  \n- **が**: Marks the subject (e.g., お皿**が**あります — \"There is a plate\").  \n- **を**: Object marker (e.g., お皿**を**取る — \"to take a plate\").  \n- Common verbs: **盛る (もります)** (to serve), **使う (つかいます)** (to use), **見つける (みつける)** (to find).  \n\n### More examples  \n- お皿**に**ご飯を**盛って**ください。  \n  (おさら**に**ごはんを**もりて**ください。)  \n  *Please serve the rice on the plate.*  \n\n- お皿**が**見つからないので、お借りします。  \n  (おさら**が**みつからないので、おかりします。)  \n  *I can’t find a plate, so I’ll borrow one.*  \n\n### Common mistake  \nA frequent error is confusing **お皿 (おさら)** with **お椀 (おわん)**, which means \"bowl.\" Learners may also incorrectly use **で** (for using a tool) instead of **に** (for location) in phrases like お皿**に**盛る (correct) vs. お皿**で**盛る (incorrect). Always use **に** when indicating where something is placed.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:28:10Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0107": {
+      "itemId": "n5_jlpt_0107",
+      "markdown": "### Meaning & usage  \n**おじさん (おじさん)** means \"uncle\" or \"middle-aged man.\" It is **informal** and used in casual contexts (e.g., with family, friends, or strangers in non-formal settings). Travelers might use it to refer to a male relative or a friendly older man. Note that **伯父 (おじ)** and **叔父 (おじ)** are older, more formal terms for \"uncle\" (used in written Japanese or with respect), but **おじさん** is the most common spoken form.  \n\n### Typical patterns  \n- **おじさん + が/に/と** (e.g., おじさんが来ました, おじさんと話しました)  \n- **～おじさん** (e.g., おじさんと混同する — \"confuse with an uncle\")  \n- Used in **descriptive phrases** like おじさんみたいな人 (a man like an uncle).  \n\n### More examples  \n- おじさんと駅で会いました。(おじさんと えき で あいました) — *I met an uncle at the station.*  \n- おじさんが教えてくれました。(おじさんが おしえてくれました) — *The uncle taught me.*  \n\n### Common mistake  \nConfusing **おじさん** with **おじいさん (おじいさん)**, which means \"grandfather.\" Learners may mistakenly use **おじさん** when referring to an older male family member who is actually a grandfather. Always check context or clarify if unsure.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:28:25Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0108": {
+      "itemId": "n5_jlpt_0108",
+      "markdown": "### Meaning & usage  \n**おじいさん (おじいさん)** means \"grandfather\" or \"male senior citizen.\" It is a **polite** term used to show respect for elderly men. Travelers might use it when interacting with elderly locals, such as in shops, hotels, or public transport. It is **neutral** in politeness level (not overly formal) and commonly used in everyday conversation.  \n\n### Typical patterns  \n- **～に会う (to meet someone):** *おじいさん (おじいさん) に会いました (I met a grandfather).*  \n- **～がいる (there is someone):** *駅の前におじいさん (おじいさん) がいます (There is a grandfather in front of the station).*  \n- **～と話す (to talk with someone):** *おじいさん (おじいさん) と話しました (I talked with a grandfather).*  \n\n### More examples  \n- **駅の前で、おじいさん (おじいさん) と会いました。**  \n  *I met a grandfather in front of the station.*  \n- **おじいさん (おじいさん) が切符 (きっぷ) を買いました。**  \n  *The grandfather bought a ticket.*  \n\n### Common mistake  \nA frequent error is confusing **おじいさん** with **おじいちゃん (おじいちゃん)**, which is a **more casual** or **affectionate** term (used by children or close family). Using **おじいちゃん** in formal situations (e.g., with strangers) may sound inappropriate. Always use **おじいさん** unless the context clearly requires a more familiar term.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:28:41Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0109": {
+      "itemId": "n5_jlpt_0109",
+      "markdown": "### Meaning & Usage  \n**教える (おしえる)** means \"to teach, inform, or instruct.\" It is a **neutral politeness level** verb, commonly used in everyday conversations and travel situations. Travelers might use it when explaining directions, sharing information, or helping others learn something new. For example, a guide might say 「地図を教える (ちずをおしえる)」 (to show a map) or a teacher might say 「日本語を教える (にほんごをおしえる)」 (to teach Japanese).  \n\n### Typical Patterns  \n- **教える + おしえる** (base form)  \n- **～に教える (～に おしえる)**: \"to teach/inform someone\" (e.g., 「彼に教える (かれに おしえる)」 = \"to teach him\").  \n- **～が教える (～が おしえる)**: \"someone teaches/informs\" (e.g., 「先生が教える (せんせいが おしえる)」 = \"the teacher teaches\").  \n- **教えてあげる (おしえてあげる)**: \"to teach/inform someone (with consideration)\" (e.g., 「英語を教えてあげる (えいごを おしえてあげる)」 = \"to teach English [for you]\").  \n\n### More Examples  \n- 「この道を教えてください (このみちを おしえてください)」 — \"Please tell me this way.\"  \n- 「子供に日本語を教える (こどもに にほんごを おしえる)」 — \"To teach Japanese to a child.\"  \n\n### Common Mistake  \nA frequent error is **confusing 教える with 学ぶ (まなぶ, to learn)**. Learners might say 「英語を学ぶ (えいごを まなぶ)」 (to learn English) instead of 「英語を教える (えいごを おしえる)」 (to teach English). Always check the **direction of the action**: 教える is for the **teacher**, while 学ぶ is for the **learner**.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:28:59Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0110": {
+      "itemId": "n5_jlpt_0110",
+      "markdown": "### Meaning & usage  \n**押す (おす)** means *to push, press, or stamp* (e.g., a passport). It is a **plain-form verb** (dictionary form), commonly used in **casual speech**. Travelers might use it when describing actions like pressing a button (ボタンを押す) or stamping a passport (パスポートを押す). The verb is **transitive**, requiring a direct object (e.g., 押す + もの/人/物).  \n\n### Typical patterns  \n- **に** (direction): e.g., *ドアを押す* (to push the door).  \n- **が** (subject): e.g., *彼がボタンを押した* (He pressed the button).  \n- **～てみる** (try doing something): e.g., *押してみた* (I tried pushing it).  \n- **～なければならない** (must do something): e.g., *パスポートを押さなければならない* (I must stamp the passport).  \n\n### More examples  \n- **電車のドアを押す** (でんしゃのどあをおす) — *Push the train door.*  \n- **パスポートを押す** (ぱすぽーとをおす) — *Stamp the passport.*  \n\n### Common mistake  \nA frequent error is confusing **押す** with **持つ (もつ, to hold)** or **使う (つかう, to use)**. For example, saying *ボタンを持つ* (to hold the button) instead of *ボタンを押す* (to press the button). Always ensure the verb matches the action (pushing vs. holding).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:29:12Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0111": {
+      "itemId": "n5_jlpt_0111",
+      "markdown": "### Meaning & usage  \n**遅い (おそい)** is a **na-adjective** meaning \"slow\" (for actions/processes) or \"(to be) late\" (for time/events). It is **neutral in politeness** but becomes polite when paired with **です/ます** (e.g., 遅いです (おそいです)). Travelers often use it to describe being late for trains, flights, or appointments (e.g., 電車が遅い (でんしゃがおそい, \"the train is late\")) or to comment on slow service (e.g., チェックインが遅い (チェックインがおそい, \"check-in is slow\")). When describing people, it can sound **slightly negative**, so avoid using it directly in formal contexts.  \n\n### Typical patterns  \n- **遅いです (おそいです)**: Polite form for stating something is slow/late.  \n- **遅くない (おそくない)**: Negative form (\"not slow/not late\").  \n- **遅くて (おそくて)**: Used to connect clauses (e.g., 遅くて困る (おそくてこまる, \"it’s late and it’s annoying\")).  \n- **に** particle: Used with time expressions (e.g., 遅い時間 (おそいじかん, \"late time\")).  \n\n### More examples  \n- 飛行機が予定より遅いです。(ひこうきがよていよりおそいです。)  \n  *The flight is later than scheduled.*  \n- レストランのサービスが遅いです。(レストランのサービスがおそいです。)  \n  *The restaurant service is slow.*  \n\n### Common mistake  \nA frequent error is confusing **遅い (おそい)** with the **verb 遅れる (おそれる)**, which means \"to be late\" (e.g., 電車が遅れる (でんしゃがおそれる, \"the train is delayed\")). Use **遅い** for **descriptive** contexts and **遅れる** for **actions/events** causing lateness.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:29:26Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0112": {
+      "itemId": "n5_jlpt_0112",
+      "markdown": "### Meaning & usage  \n**お茶 (おちゃ)** means \"(green) tea\" and is a **polite** term (due to the honorific prefix お). It is commonly used in everyday contexts, such as ordering tea in shops or cafes, or discussing tea at home. Travelers may use it when asking for tea in restaurants or during cultural experiences like tea ceremonies. The word specifically refers to **green tea** (like matcha or sencha), not black or herbal teas (which are called 紅茶 (こうちゃ) or お茶以外 (おちゃがいがい)).  \n\n### Typical patterns  \n- **を** (object marker): お茶を飲む (drink tea).  \n- **が** (subject marker): お茶が好きです (I like tea).  \n- **で** (location/tool): お茶を淹れる (brew tea).  \n- **に** (direction): お茶を注ぐ (pour tea).  \n\n### More examples  \n- お茶を飲みます (おちゃをのみます) — *I drink tea.*  \n- お茶が好きですか？ (おちゃがすきですか？) — *Do you like tea?*  \n\n### Common mistake  \nA frequent error is confusing **お茶 (おちゃ)** with **紅茶 (こうちゃ)**, which means \"black tea\" or \"English tea.\" Learners may mistakenly use お茶 when referring to black tea, but in Japan, お茶 typically refers to **green tea** unless specified otherwise. Always confirm the type of tea if context is unclear.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:29:41Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0113": {
+      "itemId": "n5_jlpt_0113",
+      "markdown": "### Meaning & usage  \n**お父さん (おとうさん)** means \"father\" in a **formal** and **respectful** tone. It is used in polite contexts, such as when speaking to someone else’s father or in formal situations (e.g., in a hotel or medical setting). Travelers may use it when discussing family members with strangers or in official documents. It is **not** used for oneself (e.g., for \"my father,\" use **お父上 (おとううえ)** in formal contexts).  \n\n### Typical patterns  \n- **に** (to/toward): e.g., *お父さん**に**会いましたか？* (Have you seen my father?)  \n- **が** (subject marker): e.g., *お父さんが**が**います。* (There is my father.)  \n- **～は** (topic marker): e.g., *お父さん**は**どこにいますか？* (Where is my father?)  \n\n### More examples  \n1. *お父さん**に**会いましたか？* (おとうさん に あいましたか？) → \"Have you seen my father?\"  \n2. *お父さんが**が**います。* (おとうさん が います。) → \"There is my father.\"  \n\n### Common mistake  \nA frequent error is using **お父ちゃん (おとうちゃん)**, a **casual** term for \"father,\" in formal situations. This can sound disrespectful when addressing someone else’s father or in professional settings. Always use **お父さん** in formal contexts unless the relationship is very close.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:29:55Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0114": {
+      "itemId": "n5_jlpt_0114",
+      "markdown": "### Meaning & usage  \n**弟 (おとうと)** means \"younger brother\" and is a **neutral, informal** noun. It is commonly used in everyday conversation and travel contexts, such as introducing family members or discussing relatives. Travelers might use it when talking about family during check-ins, tours, or casual interactions. **Note**: It does **not** refer to \"older brother\" (use 兄 (おにいさん) for that).  \n\n### Typical patterns  \n- **弟がいます** (I have a younger brother) — uses **が** to indicate existence.  \n- **弟と話す** (talk with my younger brother) — uses **と** to show accompaniment.  \n- **弟の名前は？** (What is your younger brother’s name?) — uses **の** to link nouns.  \n\n### More examples  \n1. **弟 (おとうと) が駅 (えき) で待 (ま)ってます**。  \n   - *My younger brother is waiting at the station.*  \n2. **弟 (おとうと) と一緒 (いっしょ) にレストラン (れすとらん) へ行 (い)きます**。  \n   - *I will go to the restaurant with my younger brother.*  \n\n### Common mistake  \nA frequent error is confusing **弟 (おとうと)** with **兄 (おにいさん)** (older brother). Always double-check the age relationship when using these terms.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:30:06Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0115": {
+      "itemId": "n5_jlpt_0115",
+      "markdown": "### Meaning & usage  \n**男 (おとこ)** means \"man\" or \"male.\" It is a **neutral, informal** noun used in everyday speech. Travelers might use it to refer to male individuals (e.g., asking for a men’s restroom: 男のトイレ (おとこのトイレ)) or describe gender in general contexts (e.g., 男のキャラクター (おとこのキャラクター) — \"male character\"). It is **not specific to age** and can apply to any adult male.  \n\n### Typical patterns  \nCommon sentence patterns include:  \n- **男がいる** (おとこがいる) — \"There is a man.\"  \n- **男を選びます** (おとこをえらびます) — \"Choose a man.\"  \n- **男の** (おとこの) — Possessive form (e.g., 男の服 (おとこのふく) — \"men’s clothing\").  \nParticles like **が**, **を**, and **の** are frequently used.  \n\n### More examples  \n1. **男のトイレがあります** (おとこのトイレがあります) — \"There is a men’s restroom.\"  \n2. **男のキャラクターが好きです** (おとこのキャラクターがすきです) — \"I like male characters.\"  \n\n### Common mistake  \nA frequent error is confusing **男 (おとこ)** with **男性 (だんせい)**. While both mean \"male,\" **男性** is **formal** and used in official contexts (e.g., 男性の客 (だんせいのきゃく) — \"male guest\"). **男** is casual and should not be used in formal writing or polite speech.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:30:20Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0116": {
+      "itemId": "n5_jlpt_0116",
+      "markdown": "### Meaning & usage  \n**男の子 (おとこのこ)** means \"boy\" and is a neutral, everyday noun. It is **not formal** and is used in casual speech. Travelers might use it to describe a child they met, saw in a photo, or encountered in a public place (e.g., *駅の近くに男の子がいました* (I saw a boy near the station)). It is **not gender-specific** (unlike *女の子* (おとめのこ) for \"girl\") and can refer to any young male.  \n\n### Typical patterns  \n- **が/は** for subject: *男の子がいます* (There is a boy) / *男の子は好きですか？* (Do you like boys?)  \n- **を** for object: *男の子をみました* (I saw a boy)  \n- **に** for location: *男の子に会いました* (I met a boy)  \n- **と** for accompaniment: *男の子と話しました* (I talked with a boy)  \n\n### More examples  \n1. *男の子がいて、とても元気でした* (おとこのこがいて、とてもげんきでした) — *There was a boy, and he was very energetic.*  \n2. *男の子を連れて、公園に行きました* (おとこのこをつれて、こうえんにいきました) — *I took the boy to the park.*  \n\n### Common mistake  \nA frequent error is confusing **男の子** with **男 (おとこ)**, which means \"man\" or \"male.\" **男の子** specifically refers to a **child**, not an adult. For example, saying *男がいます* (There is a man) instead of *男の子がいます* (There is a boy) would be incorrect in contexts involving children.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:30:35Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0117": {
+      "itemId": "n5_jlpt_0117",
+      "markdown": "### Meaning & usage  \n**一昨日 (おととい)** means \"the day before yesterday\" (two days ago). It is a neutral term, used in both formal and informal contexts. Travelers might use it to reference past events, like checking into a hotel or meeting someone. For example, *「一昨日、東京駅に着きました」* (I arrived at Tokyo Station the day before yesterday).  \n\n### Typical patterns  \n- Used with **に** to indicate time: *一昨日に…* (on the day before yesterday).  \n- Common structure: *一昨日、[verb]た* (did something the day before yesterday).  \n- Can appear in questions: *一昨日、どこへ行った？* (Where did you go the day before yesterday?).  \n\n### More examples  \n- **一昨日、ホテルにチェックインしました** (Ototoi, hoteru ni chēkkin-in shimashita). *I checked into the hotel the day before yesterday.*  \n- **一昨日、友達とカフェで会いました** (Ototoi, tomodachi to kafe de aimashita). *I met a friend at a café the day before yesterday.*  \n\n### Common mistake  \nA frequent error is confusing **一昨日 (おととい)** with **昨日 (きのう)** (\"yesterday\"). Learners might mistakenly say *「一昨日、昨日に会いました」* (I met someone yesterday the day before yesterday), which is illogical. Always confirm the timeline: if today is Wednesday, **一昨日** is Monday, and **昨日** is Tuesday.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:30:51Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0118": {
+      "itemId": "n5_jlpt_0118",
+      "markdown": "### Meaning & usage  \n**おととし** (おととし) is a **noun** meaning \"year before last\" (two years ago). It is **neutral in politeness** and commonly used in **formal or written contexts**. Travelers might use it to refer to events or experiences from two years prior, such as a trip or a meeting. It is often paired with time markers like **に** (for specific times) or **と** (to specify a year).  \n\n### Typical patterns  \n- **おととしに** (two years ago): Used with verbs to indicate when an action occurred.  \n  Example: おととしに東京へ旅行しました (I traveled to Tokyo two years ago).  \n- **おととしと** (the year before last): Used to specify a particular year.  \n  Example: おととしと今年と、同じ季節に旅行しました (I traveled in the same season two years ago and this year).  \n\n### More examples  \n- おととしに (おととしに) インドへ行ったことがあります (I have been to India two years ago).  \n- おととしと (おととしと) 会社の同僚と再会しました (I reunited with a colleague the year before last).  \n\n### Common mistake  \nA frequent error is confusing **おととし** with **きょねん** (last year) or **ことし** (this year). Learners might mistakenly say *きょねんに* (last year) when they mean *おととしに* (two years ago). Always double-check the time frame to avoid confusion.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:31:05Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0119": {
+      "itemId": "n5_jlpt_0119",
+      "markdown": "### Meaning & usage  \n**大人** (おとな) means \"adult\" and is a neutral, everyday term. It is commonly used in travel contexts, such as age verification (e.g., for discounts or services), or describing rules (e.g., \"adults only\" signs). The term is not inherently formal or polite, making it suitable for most situations. Travelers might use it when discussing age requirements for attractions, transportation, or accommodations.  \n\n### Typical patterns  \n- **大人がいる** (おとながいる): \"There is an adult\" (e.g., for safety checks).  \n- **大人向け** (おとなむけ): \"For adults\" (e.g., \"This movie is for adults only\").  \n- **大人の** (おとの): Used in compound nouns, like **大人の時間** (おとのじかん) = \"adult time\" (e.g., a parent’s schedule).  \n\n### More examples  \n1. **この施設は大人のみ利用可能です。** (このしせつはおとなのみりようかのうです。)  \n   *This facility is only available for adults.*  \n\n2. **子供と大人の料金が異なります。** (こどもとおとのりょうきんがちがいます。)  \n   *The price for children and adults is different.*  \n\n### Common mistake  \nA frequent error is confusing **大人** (おとな) with **成人** (せいじん), which specifically refers to \"legal adults\" (age 20+ in Japan). Use **大人** for general \"adults\" and **成人** for legal contexts (e.g., voting, drinking).",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:31:20Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0120": {
+      "itemId": "n5_jlpt_0120",
+      "markdown": "### Meaning & usage  \n**お腹 (おなか)** means \"stomach\" and is commonly used in polite contexts (e.g., in conversations with strangers or in formal situations). Travelers might use it to express hunger (e.g., *お腹が空いた* (おなかがすいた) — \"I'm hungry\") or to describe eating experiences (e.g., *お腹を満たす* (おなかをみたす) — \"to fill the stomach\"). It is a neutral, everyday term.  \n\n### Typical patterns  \n- **お腹が [adjective/verb]**: Used to describe the stomach’s state (e.g., *お腹が痛い* (おなかがいたい) — \"my stomach hurts\").  \n- **[Verb] + お腹**: Verbs like *食べる* (たべる) — \"to eat\" — can pair with お腹 (e.g., *お腹を食べる* — \"to eat the stomach\" [used metaphorically, like \"to eat heartily\"]).  \n- **お腹を [verb]**: Common with verbs like *満たす* (みたす) — \"to fill\" (e.g., *お腹を満たす* — \"to fill the stomach\").  \n\n### More examples  \n- お腹が空いたので、レストランで夕食を食べました。(おなかがすいたので、れすとらんではんしょくをたべました。) — \"I was hungry, so I had dinner at a restaurant.\"  \n- お腹を満たすために、お寿司をたくさん食べました。(おなかをみたすために、おすしをたくさんたべました。) — \"I ate a lot of sushi to fill my stomach.\"  \n\n### Common mistake  \nA frequent error is confusing **お腹 (おなか)** with **腹 (はら)**, the casual version. While both mean \"stomach,\" **お腹** is polite and preferred in formal or public contexts (e.g., with service staff), whereas **腹** is used in casual speech with close friends or family. Using **腹** in formal situations may sound abrupt or impolite.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:31:36Z",
+      "source": "ollama"
     }
   }
 }
