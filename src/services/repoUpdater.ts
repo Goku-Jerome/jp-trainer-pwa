@@ -178,16 +178,15 @@ export async function checkAppCodeUpdate(options: {
   const {
     repoUpdate,
     currentAppVersion,
-    buildCommitSha,
     timeoutMs = 6000,
     fetchImpl = fetch,
   } = options;
 
   const parsedRepo = parseRepoSlug(repoUpdate.repo);
-  const branch = repoUpdate.branch.trim() || DEFAULT_GITHUB_BRANCH;
   const fallbackRepoUrl = parsedRepo
     ? `https://github.com/${parsedRepo.owner}/${parsedRepo.repo}/releases`
     : 'https://github.com/Goku-Jerome/jp-trainer-pwa/releases';
+  const nextCommitSha = repoUpdate.lastKnownCommitSha ?? null;
 
   if (!parsedRepo) {
     return {
@@ -199,7 +198,7 @@ export async function checkAppCodeUpdate(options: {
       remoteCommitMessage: null,
       updateUrl: fallbackRepoUrl,
       message: 'Invalid GitHub repository format. Use owner/repo.',
-      nextCommitSha: repoUpdate.lastKnownCommitSha ?? null,
+      nextCommitSha,
     };
   }
 
@@ -213,25 +212,19 @@ export async function checkAppCodeUpdate(options: {
       remoteCommitMessage: null,
       updateUrl: fallbackRepoUrl,
       message: 'Offline — unable to check for app updates.',
-      nextCommitSha: repoUpdate.lastKnownCommitSha ?? null,
+      nextCommitSha,
     };
   }
 
   const { owner, repo } = parsedRepo;
-  const pkgUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${encodeURIComponent(branch)}/package.json`;
-  const commitUrl = `https://api.github.com/repos/${owner}/${repo}/commits/${encodeURIComponent(branch)}`;
+  const latestReleaseUrl = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
 
-  const [pkgSettled, commitSettled] = await Promise.allSettled([
-    fetchWithTimeout(pkgUrl, timeoutMs, fetchImpl),
-    fetchWithTimeout(commitUrl, timeoutMs, fetchImpl, {
+  let relRes: Response;
+  try {
+    relRes = await fetchWithTimeout(latestReleaseUrl, timeoutMs, fetchImpl, {
       Accept: 'application/vnd.github+json',
-    }),
-  ]);
-
-  if (
-    pkgSettled.status === 'rejected' &&
-    commitSettled.status === 'rejected'
-  ) {
+    });
+  } catch {
     return {
       status: 'offline',
       hasAppUpdate: false,
@@ -241,49 +234,25 @@ export async function checkAppCodeUpdate(options: {
       remoteCommitMessage: null,
       updateUrl: fallbackRepoUrl,
       message: 'Could not reach GitHub — check your connection.',
-      nextCommitSha: repoUpdate.lastKnownCommitSha ?? null,
+      nextCommitSha,
     };
   }
 
-  let remoteVersion: string | null = null;
-  if (pkgSettled.status === 'fulfilled' && pkgSettled.value.ok) {
-    try {
-      const pkg = (await pkgSettled.value.json()) as { version?: unknown };
-      if (typeof pkg.version === 'string' && pkg.version.trim()) {
-        remoteVersion = pkg.version.trim();
-      }
-    } catch {
-      // Ignore malformed package.json
-    }
+  if (relRes.status === 404) {
+    return {
+      status: 'up-to-date',
+      hasAppUpdate: false,
+      currentVersion: currentAppVersion,
+      remoteVersion: null,
+      remoteCommitSha: null,
+      remoteCommitMessage: null,
+      updateUrl: fallbackRepoUrl,
+      message: `App is up to date (v${currentAppVersion}).`,
+      nextCommitSha,
+    };
   }
 
-  let remoteCommitSha: string | null = null;
-  let remoteCommitMessage: string | null = null;
-  let commitRateLimited = false;
-
-  if (commitSettled.status === 'fulfilled') {
-    const commitRes = commitSettled.value;
-    if (commitRes.status === 403) {
-      commitRateLimited = true;
-    } else if (commitRes.ok) {
-      try {
-        const data = (await commitRes.json()) as {
-          sha?: unknown;
-          commit?: { message?: unknown };
-        };
-        if (typeof data.sha === 'string' && data.sha.trim()) {
-          remoteCommitSha = data.sha.trim();
-        }
-        if (typeof data.commit?.message === 'string') {
-          remoteCommitMessage = data.commit.message.split(/\r?\n/)[0].trim();
-        }
-      } catch {
-        // Ignore malformed commit response
-      }
-    }
-  }
-
-  if (!remoteVersion && !remoteCommitSha) {
+  if (relRes.status === 403) {
     return {
       status: 'error',
       hasAppUpdate: false,
@@ -292,60 +261,81 @@ export async function checkAppCodeUpdate(options: {
       remoteCommitSha: null,
       remoteCommitMessage: null,
       updateUrl: fallbackRepoUrl,
-      message: commitRateLimited
-        ? 'GitHub API rate limit reached — please try again later.'
-        : 'Could not read version info from GitHub.',
-      nextCommitSha: repoUpdate.lastKnownCommitSha ?? null,
+      message: 'GitHub API rate limit reached — please try again later.',
+      nextCommitSha,
     };
   }
 
-  const hasVersionUpdate = Boolean(
-    remoteVersion && compareSemver(remoteVersion, currentAppVersion) > 0,
-  );
-  const baselineCommit = buildCommitSha || repoUpdate.lastKnownCommitSha || null;
-  const hasCommitUpdate = Boolean(
-    remoteCommitSha && baselineCommit && remoteCommitSha !== baselineCommit,
-  );
-  const hasAppUpdate = hasVersionUpdate || hasCommitUpdate;
-
-  let updateUrl = fallbackRepoUrl;
-  if (hasAppUpdate) {
-    try {
-      const latestReleaseUrl = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
-      const relRes = await fetchWithTimeout(latestReleaseUrl, 2500, fetchImpl, {
-        Accept: 'application/vnd.github+json',
-      });
-      if (relRes.ok) {
-        const rel = (await relRes.json()) as { html_url?: unknown };
-        if (typeof rel.html_url === 'string' && rel.html_url.trim()) {
-          updateUrl = rel.html_url.trim();
-        }
-      }
-    } catch {
-      // Fallback to /releases
-    }
+  if (!relRes.ok) {
+    return {
+      status: 'error',
+      hasAppUpdate: false,
+      currentVersion: currentAppVersion,
+      remoteVersion: null,
+      remoteCommitSha: null,
+      remoteCommitMessage: null,
+      updateUrl: fallbackRepoUrl,
+      message: `Could not check GitHub Releases (HTTP ${relRes.status}).`,
+      nextCommitSha,
+    };
   }
 
-  const nextCommitSha =
-    repoUpdate.lastKnownCommitSha ?? remoteCommitSha ?? null;
-
-  let message: string;
-  if (hasVersionUpdate && remoteVersion) {
-    message = `Update available: v${remoteVersion} (installed v${currentAppVersion}).`;
-  } else if (hasCommitUpdate && remoteCommitSha) {
-    const shortSha = remoteCommitSha.slice(0, 7);
-    message = `Newer update on ${branch} (${shortSha})${remoteCommitMessage ? `: ${remoteCommitMessage}` : ''}`;
-  } else {
-    message = `App is up to date (v${currentAppVersion}).`;
+  let releaseData: {
+    tag_name?: unknown;
+    html_url?: unknown;
+    draft?: unknown;
+    prerelease?: unknown;
+    assets?: unknown;
+  };
+  try {
+    releaseData = (await relRes.json()) as typeof releaseData;
+  } catch {
+    return {
+      status: 'error',
+      hasAppUpdate: false,
+      currentVersion: currentAppVersion,
+      remoteVersion: null,
+      remoteCommitSha: null,
+      remoteCommitMessage: null,
+      updateUrl: fallbackRepoUrl,
+      message: 'Invalid response from GitHub Releases API.',
+      nextCommitSha,
+    };
   }
+
+  const rawTag =
+    typeof releaseData.tag_name === 'string'
+      ? releaseData.tag_name.trim()
+      : '';
+  const remoteVersion = rawTag ? rawTag.replace(/^v/i, '') : null;
+  const updateUrl =
+    typeof releaseData.html_url === 'string' && releaseData.html_url.trim()
+      ? releaseData.html_url.trim()
+      : fallbackRepoUrl;
+  const isPublished =
+    releaseData.draft !== true && releaseData.prerelease !== true;
+  const hasInstallableAssets =
+    Array.isArray(releaseData.assets) && releaseData.assets.length > 0;
+
+  const hasAppUpdate = Boolean(
+    isPublished &&
+      remoteVersion &&
+      compareSemver(remoteVersion, currentAppVersion) > 0 &&
+      hasInstallableAssets,
+  );
+
+  const message =
+    hasAppUpdate && remoteVersion
+      ? `Update available: v${remoteVersion} (installed v${currentAppVersion}).`
+      : `App is up to date (v${currentAppVersion}).`;
 
   return {
     status: hasAppUpdate ? 'update-available' : 'up-to-date',
     hasAppUpdate,
     currentVersion: currentAppVersion,
     remoteVersion,
-    remoteCommitSha,
-    remoteCommitMessage,
+    remoteCommitSha: null,
+    remoteCommitMessage: null,
     updateUrl,
     message,
     nextCommitSha,
@@ -425,6 +415,7 @@ export async function checkAndApplyRepoUpdates(options: {
     items: VocabItem[];
     updatedAt: string;
   }) => Promise<void>;
+  skipAppUpdateCheck?: boolean;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
 }): Promise<RepoUpdateCheckResult> {
@@ -434,6 +425,7 @@ export async function checkAndApplyRepoUpdates(options: {
     resolveBundledDeckUrl,
     getCachedDeckSha,
     saveCachedDeck,
+    skipAppUpdateCheck = false,
     timeoutMs = 8000,
     fetchImpl = fetch,
   } = options;
@@ -608,15 +600,17 @@ export async function checkAndApplyRepoUpdates(options: {
     }
   }
 
-  const appUpdate = await checkAppCodeUpdate({
-    repoUpdate,
-    currentAppVersion,
-    timeoutMs: Math.min(timeoutMs, 4000),
-    fetchImpl,
-  });
+  const appUpdate = skipAppUpdateCheck
+    ? undefined
+    : await checkAppCodeUpdate({
+        repoUpdate,
+        currentAppVersion,
+        timeoutMs: Math.min(timeoutMs, 4000),
+        fetchImpl,
+      });
 
-  const remoteAppVersion = appUpdate.remoteVersion;
-  const hasAppUpdate = appUpdate.hasAppUpdate;
+  const remoteAppVersion = appUpdate?.remoteVersion ?? null;
+  const hasAppUpdate = appUpdate?.hasAppUpdate ?? false;
 
   const nextSettings: RepoUpdateSettings = {
     ...repoUpdate,
@@ -626,7 +620,7 @@ export async function checkAndApplyRepoUpdates(options: {
     lastUpdatedAt:
       updatedDecks.length > 0 ? nowIso : repoUpdate.lastUpdatedAt,
     lastKnownCommitSha:
-      appUpdate.nextCommitSha ?? repoUpdate.lastKnownCommitSha ?? null,
+      appUpdate?.nextCommitSha ?? repoUpdate.lastKnownCommitSha ?? null,
     deckShas: nextDeckShas,
   };
 

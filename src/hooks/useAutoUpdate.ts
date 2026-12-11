@@ -175,6 +175,18 @@ export function useAutoUpdate(): AutoUpdateState {
         const currentRepoUpdate =
           latestSettings.repoUpdate ?? DEFAULT_REPO_UPDATE_SETTINGS;
 
+        const bridge =
+          typeof window !== 'undefined' ? window.electronUpdater : undefined;
+        let isPackagedElectron = false;
+        if (bridge) {
+          try {
+            const bridgeState = await bridge.getState();
+            isPackagedElectron = bridgeState.isPackaged;
+          } catch {
+            isPackagedElectron = false;
+          }
+        }
+
         const result = await checkAndApplyRepoUpdates({
           repoUpdate: currentRepoUpdate,
           currentAppVersion: appVersion,
@@ -187,6 +199,7 @@ export function useAutoUpdate(): AutoUpdateState {
           saveCachedDeck: async (record) => {
             await db.cachedDecks.put(record);
           },
+          skipAppUpdateCheck: isPackagedElectron,
         });
 
         if (result.status === 'updated' || result.status === 'up-to-date') {
