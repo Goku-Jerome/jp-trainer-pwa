@@ -93,3 +93,41 @@ export interface RepoUpdateSettings {
   lastKnownCommitSha?: string | null;
   deckShas: Record<string, string>;
 }
+
+export interface SampleConversationTurn {
+  speaker: 'local' | 'traveler';
+  speakerLabel: string;
+  jp: string;
+  reading: string;
+  romaji: string;
+  en: string;
+  note?: string;
+}
+
+export interface SampleConversationPhrase {
+  jp: string;
+  reading: string;
+  romaji: string;
+  en: string;
+}
+
+export interface SampleConversation {
+  id: string;
+  title: string;
+  titleJp: string;
+  jlpt: JlptLevel;
+  category: string;
+  setting: string;
+  description: string;
+  model: string;
+  generatedAt: string;
+  turns: SampleConversationTurn[];
+  keyPhrases: SampleConversationPhrase[];
+  culturalTip: string;
+}
+
+export interface SampleConversationDataset {
+  version: number;
+  updatedAt: string;
+  conversations: SampleConversation[];
+}

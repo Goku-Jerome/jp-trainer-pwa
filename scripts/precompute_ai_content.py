@@ -167,7 +167,15 @@ def atomic_write_json(path: Path, data: Any) -> None:
     content = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     try:
         tmp_path.write_text(content, encoding="utf-8")
-        os.replace(tmp_path, path)
+        # Windows Defender / file watchers can briefly lock newly written or target files
+        for attempt in range(8):
+            try:
+                os.replace(tmp_path, path)
+                return
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.15)
     except Exception:
         if tmp_path.exists():
             tmp_path.unlink(missing_ok=True)

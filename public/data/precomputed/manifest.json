@@ -1,16 +1,19 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T04:00:00Z",
-  "modelsUsed": ["starter-seed"],
+  "updatedAt": "2026-12-11T11:05:13Z",
+  "modelsUsed": [
+    "gemma4:26b",
+    "starter-seed"
+  ],
   "counts": {
-    "trees": 2,
-    "treeNodes": 17,
-    "enrichedChoices": 17,
+    "trees": 18,
+    "treeNodes": 396,
+    "enrichedChoices": 345,
     "sampleDialogues": 2,
     "grammarByDeck": {
-      "n5_travel": 5,
+      "n3_travel": 0,
       "n4_travel": 0,
-      "n3_travel": 0
+      "n5_travel": 5
     }
   }
 }

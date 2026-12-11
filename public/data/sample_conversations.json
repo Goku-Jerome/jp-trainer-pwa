@@ -1,0 +1,1497 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T07:24:45.354643Z",
+  "conversations": [
+    {
+      "id": "n5_airport_suica",
+      "title": "Getting a Suica / IC Card",
+      "titleJp": "空港でICカードを買う",
+      "jlpt": "N5",
+      "category": "Transport",
+      "setting": "Ticket counter at Narita/Haneda Airport",
+      "description": "Buying and charging a Welcome Suica/ICOCA at Narita or Haneda airport.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:08:32.676711Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。どうぞ。",
+          "reading": "いらっしゃいませ。どうぞ。",
+          "romaji": "Irasshaimase. Douzo.",
+          "en": "Welcome. How can I help you?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "すみません。Suicaをください。",
+          "reading": "すみません。すいかをください。",
+          "romaji": "Sumimasen. Suica o kudasai.",
+          "en": "Excuse me. A Suica, please.",
+          "note": "Using 'kudasai' is a very polite and easy way to ask for things."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい。チャージしますか？",
+          "reading": "はい。ちゃーじしますか？",
+          "romaji": "Hai. Chaaji shimasu ka?",
+          "en": "Certainly. Would you like to top it up?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい。三千円お願いします。",
+          "reading": "はい。さんぜんえん おねがいします。",
+          "romaji": "Hai. Sanzen-en onegaishimasu.",
+          "en": "Yes. Three thousand yen, please.",
+          "note": "You can use numbers + 'en' (yen) to specify how much money to load."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "かしこまりました。こちらです。",
+          "reading": "かしこまりました。こちらです。",
+          "romaji": "Kashikomarimashita. Kochira desu.",
+          "en": "Understood. Here you go."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "ありがとうございます。",
+          "reading": "ありがとうございます。",
+          "romaji": "Arigatou gozaimasu.",
+          "en": "Thank you very much."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "～をください",
+          "reading": "～をください",
+          "romaji": "~ o kudasai",
+          "en": "Please give me ~"
+        },
+        {
+          "jp": "お願いします",
+          "reading": "おねがいします",
+          "romaji": "Onegaishimasu",
+          "en": "Please (more polite than kudasai)"
+        },
+        {
+          "jp": "チャージしますか？",
+          "reading": "ちゃーじしますか？",
+          "romaji": "Chaaji shimasu ka?",
+          "en": "Would you like to top up/charge?"
+        }
+      ],
+      "culturalTip": "When topping up your card, it's helpful to have your cash ready. Most airport counters prefer cash for the initial charge rather than credit cards."
+    },
+    {
+      "id": "n5_konbini_checkout",
+      "title": "Konbini Checkout",
+      "titleJp": "コンビニのレジ",
+      "jlpt": "N5",
+      "category": "Food & Errands",
+      "setting": "Checkout register at a 7-Eleven convenience store",
+      "description": "Buying an onigiri and iced coffee at 7-Eleven, handling heat-up, bag, and IC card questions.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:14:29.584009Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。おにぎりは温めますか？",
+          "reading": "いらっしゃいませ。おにぎりは　あたためますか？",
+          "romaji": "Irasshaimase. Onigiri wa atatamemasu ka?",
+          "en": "Welcome. Would you like your rice ball warmed up?",
+          "note": "The clerk is asking if you want your food heated."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "いいえ、大丈夫です。",
+          "reading": "いいえ、だいじょうぶです。",
+          "romaji": "Iie, daijoubu desu.",
+          "en": "No, I'm okay.",
+          "note": "A very useful phrase to decline offers politely."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "袋はご利用ですか？",
+          "reading": "ふくろは　ごりようですか？",
+          "romaji": "Fukuro wa go-riyou desu ka?",
+          "en": "Do you need a bag?",
+          "note": "Plastic bags usually cost a few yen in Japan."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "いいえ、結構です。スイカでお願いします。",
+          "reading": "いいえ、けっこうです。すいかで　おねがいします。",
+          "romaji": "Iie, kekkou desu. Suica de onegaishimasu.",
+          "en": "No, thank you. Using Suica, please.",
+          "note": "Use 'onegaishimasu' to politely request how you want to pay."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、ありがとうございます。",
+          "reading": "はい、ありがとうございます。",
+          "romaji": "Hai, arigatou gozaimasu.",
+          "en": "Okay, thank you very much."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "温めますか？",
+          "reading": "あたためますか？",
+          "romaji": "Atatamemasu ka?",
+          "en": "Would you like it warmed up?"
+        },
+        {
+          "jp": "大丈夫です",
+          "reading": "だいじょうぶです",
+          "romaji": "Daijoubu desu",
+          "en": "It's okay / I'm fine"
+        },
+        {
+          "jp": "お願いします",
+          "reading": "おねがいします",
+          "romaji": "Onegaishimasu",
+          "en": "Please (when requesting something)"
+        },
+        {
+          "jp": "袋",
+          "reading": "ふくろ",
+          "romaji": "Fukuro",
+          "en": "Bag"
+        }
+      ],
+      "culturalTip": "In Japanese convenience stores, staff will often ask several questions about bags and heating food. If you don't need anything, a simple 'Daijoubu desu' (I'm okay) is the easiest way to respond."
+    },
+    {
+      "id": "n5_ramen_order",
+      "title": "Ordering Ramen",
+      "titleJp": "ラーメン屋で注文",
+      "jlpt": "N5",
+      "category": "Dining",
+      "setting": "Counter seat at a cozy neighborhood ramen shop",
+      "description": "Asking for a recommendation, then ordering ramen and water or a beer politely.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:14:59.293967Z",
+      "turns": [
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "すみません。おすすめは なんですか？",
+          "reading": "すみません。おすすめは なんですか？",
+          "romaji": "Sumimasen. Osusume wa nan desu ka?",
+          "en": "Excuse me. What is your recommendation?",
+          "note": "A great way to start any order when you aren't sure what to pick."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "しょうゆラーメンが 人気ですよ。",
+          "reading": "しょうゆらーめんが にんきですよ。",
+          "romaji": "Shōyu rāmen ga ninki desu yo.",
+          "en": "The soy sauce ramen is popular."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "じゃあ、しょうゆラーメンを お願いします。",
+          "reading": "じゃあ、しょうゆらーめんを おねがいします。",
+          "romaji": "Jā, shōyu rāmen o onegaishimasu.",
+          "en": "Then, soy sauce ramen please."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "それと、ビールを ください。",
+          "reading": "それと、びーるを ください。",
+          "romaji": "Soreto, bīru o kudasai.",
+          "en": "And, a beer please."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、わかりました。",
+          "reading": "はい、わかりました。",
+          "romaji": "Hai, wakarimashita.",
+          "en": "Yes, understood."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "おすすめは なんですか？",
+          "reading": "おすすめは なんですか？",
+          "romaji": "Osusume wa nan desu ka?",
+          "en": "What is the recommendation?"
+        },
+        {
+          "jp": "〜をお願いします",
+          "reading": "〜をおねがいします",
+          "romaji": "~ o onegaishimasu",
+          "en": "Please give me ~"
+        },
+        {
+          "jp": "それと",
+          "reading": "それと",
+          "romaji": "Soreto",
+          "en": "And also / And then"
+        },
+        {
+          "jp": "〜をください",
+          "reading": "〜をください",
+          "romaji": "~ o kudasai",
+          "en": "Please give me ~"
+        }
+      ],
+      "culturalTip": "In many local ramen shops, you might find a ticket machine at the entrance. If there is one, you buy your meal ticket first and then hand it to the staff."
+    },
+    {
+      "id": "n5_station_directions",
+      "title": "Finding the Right Platform",
+      "titleJp": "駅でホームを聞く",
+      "jlpt": "N5",
+      "category": "Transport",
+      "setting": "Ticket gate at a busy Tokyo train station",
+      "description": "Asking station staff which platform goes to Shibuya or Shinjuku.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:15:24.712198Z",
+      "turns": [
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "すみません、しぶやへは、どこですか？",
+          "reading": "すみません、しぶやへは、どこですか？",
+          "romaji": "Sumimasen, Shibuya e wa, doko desu ka?",
+          "en": "Excuse me, where is Shibuya?",
+          "note": "Starting with 'Sumimasen' is the best way to get someone's attention politely."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Station Staff",
+          "jp": "しぶやですね。３ばんせんですよ。",
+          "reading": "しぶやですね。さんばんせんですよ。",
+          "romaji": "Shibuya desu ne. San-ban sen desu yo.",
+          "en": "Shibuya, right? It's platform number 3."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "３ばんせんですね？",
+          "reading": "さんばんせんですね？",
+          "romaji": "San-ban sen desu ne?",
+          "en": "Platform number 3, right?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Station Staff",
+          "jp": "はい、そうです。",
+          "reading": "はい、そうです。",
+          "romaji": "Hai, sou desu.",
+          "en": "Yes, that's right."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "ありがとうございます！",
+          "reading": "ありがとうございます！",
+          "romaji": "Arigatou gozaimasu!",
+          "en": "Thank you very much!"
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "どこですか？",
+          "reading": "どこですか？",
+          "romaji": "Doko desu ka?",
+          "en": "Where is it?"
+        },
+        {
+          "jp": "〜ばんせん",
+          "reading": "〜ばんせん",
+          "romaji": "~ban sen",
+          "en": "Platform number ~"
+        },
+        {
+          "jp": "はい、そうです。",
+          "reading": "はい、そうです。",
+          "romaji": "Hai, sou desu.",
+          "en": "Yes, that's right."
+        }
+      ],
+      "culturalTip": "In busy stations, staff are very helpful but often in a hurry. Keep your question short and use gestures to help clarify your destination."
+    },
+    {
+      "id": "n5_hostel_checkin",
+      "title": "Hostel Check-In",
+      "titleJp": "ホステルのチェックイン",
+      "jlpt": "N5",
+      "category": "Accommodation",
+      "setting": "Front desk of a backpacker hostel in Tokyo",
+      "description": "Checking in with a passport, asking for the Wi-Fi password and check-out time.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:16:01.105912Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "こんにちは！チェックインですか？",
+          "reading": "こんにちは！ちぇっくいんですか？",
+          "romaji": "Konnichiwa! Chekkuin desu ka?",
+          "en": "Hello! Checking in?",
+          "note": "A friendly way to start a conversation."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい。予約しています。パスポートです。",
+          "reading": "はい。よやくしています。ぱすぽーとです。",
+          "romaji": "Hai. Yoyaku shite imasu. Pasupōto desu.",
+          "en": "Yes. I have a reservation. Here is my passport.",
+          "note": "Handing over your passport is required for all foreign visitors."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "ありがとうございます。少々お待ちください。",
+          "reading": "ありがとうございます。しょうしょうおまちください。",
+          "romaji": "Arigatō gozaimasu. Shōshō omachi kudasai.",
+          "en": "Thank you. Please wait a moment."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "すみません、Wi-Fiのパスワードは何ですか？",
+          "reading": "すみません、わいふぁいのぱすわーどはなんですか？",
+          "romaji": "Sumimasen, waifai no pasuwādo wa nan desu ka?",
+          "en": "Excuse me, what is the Wi-Fi password?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "これです。チェックアウトは何時ですか？",
+          "reading": "これです。ちぇっくあうとはなんじですか？",
+          "romaji": "Kore desu. Chekkuauto wa nanji desu ka?",
+          "en": "Here it is. What time is checkout?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "あ、チェックアウトは何時ですか？",
+          "reading": "あ、ちぇっくあうとはなんじですか？",
+          "romaji": "A, chekkuauto wa nanji desu ka?",
+          "en": "Oh, what time is checkout?",
+          "note": "Repeating the question back is a common way to confirm you understood."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "予約しています",
+          "reading": "よやくしています",
+          "romaji": "Yoyaku shite imasu",
+          "en": "I have a reservation"
+        },
+        {
+          "jp": "何時ですか？",
+          "reading": "なんじですか？",
+          "romaji": "Nanji desu ka?",
+          "en": "What time is it?"
+        },
+        {
+          "jp": "何ですか？",
+          "reading": "なんですか？",
+          "romaji": "Nan desu ka?",
+          "en": "What is it?"
+        }
+      ],
+      "culturalTip": "In Japanese hostels, it is common to keep your passport at the front desk for security, or they may take a photocopy. Always have your booking confirmation ready on your phone."
+    },
+    {
+      "id": "n5_aussie_intro",
+      "title": "Quick Intro: From Australia",
+      "titleJp": "オーストラリアから来ました",
+      "jlpt": "N5",
+      "category": "Social",
+      "setting": "Common lounge at a hostel or casual cafe",
+      "description": "Brief friendly chat saying you're 22 and visiting from Australia.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:16:34.686499Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Local Student",
+          "jp": "こんにちは！どこから来ましたか？",
+          "reading": "こんにちは！どこからきましたか？",
+          "romaji": "Konnichiwa! Doko kara kimashita ka?",
+          "en": "Hello! Where are you from?",
+          "note": "A very common way to start a conversation."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "こんにちは。オーストラリアから来ました。",
+          "reading": "こんにちは。おーすとらりあからきました。",
+          "romaji": "Konnichiwa. Oosutoraria kara kimashita.",
+          "en": "Hello. I'm from Australia.",
+          "note": "Use 'kara kimashita' to say you came from a place."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Local Student",
+          "jp": "いいですね！おいくつですか？",
+          "reading": "いいですね！おいくつですか？",
+          "romaji": "Ii desu ne! Oikutsu desu ka?",
+          "en": "That's nice! How old are you?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "にじゅうにさいです。にほんは とても たのしいです！",
+          "reading": "にじゅうにさいです。にほんは とても たのしいです！",
+          "romaji": "Nijuuni-sai desu. Nihon wa totemo tanoshii desu!",
+          "en": "I'm 22 years old. Japan is very fun!",
+          "note": "'Tanoshii' is a great word to show you are enjoying yourself."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Local Student",
+          "jp": "それは よかったです！",
+          "reading": "それは よかったです！",
+          "romaji": "Sore wa yokatta desu!",
+          "en": "I'm glad to hear that!"
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "どこから来ましたか？",
+          "reading": "どこからきましたか？",
+          "romaji": "Doko kara kimashita ka?",
+          "en": "Where are you from?"
+        },
+        {
+          "jp": "〜から来ました",
+          "reading": "〜からきました",
+          "romaji": "~kara kimashita",
+          "en": "I came from ~"
+        },
+        {
+          "jp": "とてもたのしいです",
+          "reading": "とてもたのしいです",
+          "romaji": "Totemo tanoshii desu",
+          "en": "It is very fun"
+        },
+        {
+          "jp": "にじゅうにさいです",
+          "reading": "にじゅうにさいです",
+          "romaji": "Nijuuni-sai desu",
+          "en": "I am 22 years old"
+        }
+      ],
+      "culturalTip": "In casual settings like hostels, it's okay to be friendly, but using 'desu/masu' (polite form) as you did shows respect to people you've just met."
+    },
+    {
+      "id": "n4_izakaya_order",
+      "title": "Izakaya & Nomihoudai",
+      "titleJp": "居酒屋で注文する",
+      "jlpt": "N4",
+      "category": "Nightlife & Dining",
+      "setting": "Table at a lively local izakaya",
+      "description": "Ordering yakitori, edamame, and asking about all-you-can-drink (飲み放題) with friends.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:17:12.839999Z",
+      "turns": [
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "すみません！飲み放題はありますか？",
+          "reading": "すみません！のみほうだいはありますか？",
+          "romaji": "Sumimasen! Nomihoudai wa arimasu ka?",
+          "en": "Excuse me! Do you have all-you-can-drink?",
+          "note": "Nomihoudai is the key word for all-you-can-drink plans."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、ありますよ。９０分制です。",
+          "reading": "はい、ありますよ。きゅうじゅうぷんせいです。",
+          "romaji": "Hai, arimasu yo. Kyuujuupun-sei desu.",
+          "en": "Yes, we do. It is a 90-minute limit."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "じゃあ、飲み放題をお願いします。あと、焼き鳥と枝豆もください。",
+          "reading": "じゃあ、のみほうだいをおねがいします。あと、やきとりとえだまめもください。",
+          "romaji": "Jaa, nomihoudai o onegaishimasu. Ato, yakitori to edamame mo kudasai.",
+          "en": "Then, I'll take the all-you-can-drink. Also, yakitori and edamame, please."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "かしこまりました。焼き鳥は何にしますか？",
+          "reading": "かしこまりました。やきとりはなににしますか？",
+          "romaji": "Kashikomarimashita. Yakitori wa nani ni shimasu ka?",
+          "en": "Certainly. Which yakitori would you like?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "鶏肉とねぎまをお願いできますか？",
+          "reading": "とりにくとねぎまをおねがいできますか？",
+          "romaji": "Toriniku to negima o onegai dekimasu ka?",
+          "en": "Can I have chicken and negima (chicken and leek), please?"
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "飲み放題",
+          "reading": "のみほうだい",
+          "romaji": "nomihoudai",
+          "en": "all-you-can-drink"
+        },
+        {
+          "jp": "お願いします",
+          "reading": "おねがいします",
+          "romaji": "onegaishimasu",
+          "en": "please (when requesting something)"
+        },
+        {
+          "jp": "～をお願いできますか？",
+          "reading": "～をおねがいできますか？",
+          "romaji": "~o onegai dekimasu ka?",
+          "en": "Can I please have ~?"
+        },
+        {
+          "jp": "あと、",
+          "reading": "あと、",
+          "romaji": "ato,",
+          "en": "and also / additionally"
+        }
+      ],
+      "culturalTip": "In many izakayas, you might be charged a small 'otoshi' (seating fee), which usually comes with a tiny mandatory appetizer. Don't be surprised if a small dish arrives before you even order!"
+    },
+    {
+      "id": "n4_shinkansen_ticket",
+      "title": "Booking a Shinkansen Seat",
+      "titleJp": "新幹線の指定席を買う",
+      "jlpt": "N4",
+      "category": "Transport",
+      "setting": "JR Midori-no-Madoguchi ticket office",
+      "description": "Reserving a window seat (Mt. Fuji side) on the Shinkansen to Kyoto or Osaka.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:17:54.346041Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。券売機ではなく、こちらで承ります。",
+          "reading": "いらっしゃいませ。けんばいきではなく、こちらでうけたまわります。",
+          "romaji": "Irasshaimase. Kenbaiki dewa naku, kochira de uketamawarimasu.",
+          "en": "Welcome. Instead of the ticket machine, I can help you here."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "すみません、京都まで新幹線の指定席を二枚お願いします。",
+          "reading": "すみません、きょうとまでしんかんせんのしていせきをにまいおねがいします。",
+          "romaji": "Sumimasen, Kyōto made shinkansen no shiteiseki o nimai onegaishimasu.",
+          "en": "Excuse me, two reserved seats for the Shinkansen to Kyoto, please."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "かしこまりました。何時ごろの列車をご希望ですか？",
+          "reading": "かしこまりました。なんじごろのれっしゃをごきぼうですか？",
+          "romaji": "Kashikomarimashita. Nanji goro no ressha o gokibō desu ka?",
+          "en": "Certainly. Around what time would you like to depart?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "１０時ごろの列車がいいです。窓側の席にしてもらえますか？",
+          "reading": "じゅうじごろのれっしゃがいいです。まどがわのせきにしてもらえますか？",
+          "romaji": "Jūji goro no ressha ga ii desu. Madogawa no seki ni shite moraemasu ka?",
+          "en": "Around 10 o'clock is good. Could you give me window seats?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい。富士山が見える「E席」をご用意しましょうか？",
+          "reading": "はい。ふじさんがみえる「いーせき」をごよういしましょうか？",
+          "romaji": "Hai. Fujisan ga mieru 'ī-seki' o goyōi shimashō ka?",
+          "en": "Yes. Shall I prepare 'E seats' so you can see Mt. Fuji?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、お願いします！",
+          "reading": "はい、おねがいします！",
+          "romaji": "Hai, onegaishimasu!",
+          "en": "Yes, please!"
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "指定席をお願いします",
+          "reading": "していせきをおねがいします",
+          "romaji": "Shiteiseki o onegaishimasu",
+          "en": "A reserved seat, please"
+        },
+        {
+          "jp": "窓側の席",
+          "reading": "まどがわのせき",
+          "romaji": "Madogawa no seki",
+          "en": "Window seat"
+        },
+        {
+          "jp": "～てもらえますか？",
+          "reading": "～てもらえますか？",
+          "romaji": "~te moraemasu ka?",
+          "en": "Could you do [something] for me?"
+        }
+      ],
+      "culturalTip": "When traveling from Tokyo to Kyoto, asking for an 'E seat' is a pro tip because those seats are on the right side of the train and offer the best view of Mt. Fuji."
+    },
+    {
+      "id": "n4_taxfree_shopping",
+      "title": "Tax-Free Clothing Shop",
+      "titleJp": "免税で買い物",
+      "jlpt": "N4",
+      "category": "Shopping",
+      "setting": "Casual clothing store in Harajuku/Shibuya",
+      "description": "Trying on a jacket, asking for a different size, and requesting tax-free checkout.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:18:35.230631Z",
+      "turns": [
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "すみません、このジャケットを試着してもいいですか？",
+          "reading": "すみません、このじゃけっとをしちゃくしてもいいですか？",
+          "romaji": "Sumimasen, kono jaketto o shichaku shite mo ii desu ka?",
+          "en": "Excuse me, may I try on this jacket?",
+          "note": "Use 'shichaku' for trying on clothes."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、もちろんです。こちらへどうぞ。",
+          "reading": "はい、もちろんです。こちらへどうぞ。",
+          "romaji": "Hai, mochiron desu. Kochira e douzo.",
+          "en": "Yes, of course. This way, please."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "ちょっと大きいです。もう少し小さいサイズはありますか？",
+          "reading": "ちょっとおおきいです。もうすこしちいさいさいずはありますか？",
+          "romaji": "Chotto ookii desu. Mou sukoshi chiisai saizu wa arimasu ka?",
+          "en": "It's a bit big. Do you have a slightly smaller size?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "少々お待ちください。……はい、こちらにＳサイズがございます。",
+          "reading": "しょうしょうおまちください。……はい、こちらにえすさいずがございます。",
+          "romaji": "Shoushou omachi kudasai. ...Hai, kochira ni esu saizu ga gozaimasu.",
+          "en": "Please wait a moment. ...Yes, we have a size S here."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "ありがとうございます。これにします。免税はできますか？パスポートを持っています。",
+          "reading": "ありがとうございます。これにします。めんぜいはできますか？ぱすぽーとをもっています。",
+          "romaji": "Arigatou gozaimasu. Kore ni shimasu. Menzei wa dekimasu ka? Pasupooto o motte imasu.",
+          "en": "Thank you. I'll take this. Can I get tax-free? I have my passport.",
+          "note": "Always keep your physical passport handy for tax-free shopping."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、大丈夫です。パスポートを拝見してもよろしいでしょうか？",
+          "reading": "はい、だいじょうぶです。ぱすぽーとをはいけんしてもよろしいでしょうか？",
+          "romaji": "Hai, daijoubu desu. Pasupooto o haiken shite mo yoroshii deshou ka?",
+          "en": "Yes, that's fine. May I see your passport, please?"
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "試着してもいいですか？",
+          "reading": "しちゃくしてもいいですか？",
+          "romaji": "Shichaku shite mo ii desu ka?",
+          "en": "May I try this on?"
+        },
+        {
+          "jp": "～はありますか？",
+          "reading": "～はありますか？",
+          "romaji": "~ wa arimasu ka?",
+          "en": "Do you have...?"
+        },
+        {
+          "jp": "免税できますか？",
+          "reading": "めんぜいできますか？",
+          "romaji": "Menzei dekimasu ka?",
+          "en": "Can I get tax-free?"
+        },
+        {
+          "jp": "これにします。",
+          "reading": "これにします。",
+          "romaji": "Kore ni shimasu.",
+          "en": "I'll take this."
+        }
+      ],
+      "culturalTip": "To qualify for tax-free shopping in Japan, you usually need to spend over 5,000 yen at the same store and you must present your original physical passport, not a photo or copy."
+    },
+    {
+      "id": "n4_karaoke_checkin",
+      "title": "Karaoke Box Check-In",
+      "titleJp": "カラオケの受付",
+      "jlpt": "N4",
+      "category": "Nightlife",
+      "setting": "Reception desk at a karaoke box in Shinjuku",
+      "description": "Booking a room for 2 hours, choosing a drink plan, and asking how the remote works.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:19:12.925013Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。何名様ですか？",
+          "reading": "いらっしゃいませ。なんめいさまですか？",
+          "romaji": "Irasshaimase. Nanmei-sama desu ka?",
+          "en": "Welcome. How many people?",
+          "note": "Standard polite greeting in service industries."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "二人です。二時間利用したいです。",
+          "reading": "ふたりです。にじかんりようしたいです。",
+          "romaji": "Futari desu. Nijikan riyou shitai desu.",
+          "en": "Two people. I'd like to use it for two hours."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "かしこまりました。飲み放題プランにしますか？",
+          "reading": "かしこまりました。のみほうだいぷらんにおしますか？",
+          "romaji": "Kashikomarimashita. Nomihoudai puran ni shimasu ka?",
+          "en": "Understood. Would you like the all-you-can-drink plan?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "飲み放題ではなく、ワンドリンクでお願いします。",
+          "reading": "のみほうだいではなく、わんどりんくでおねがいします。",
+          "romaji": "Nomihoudai dewa naku, wan dorinku de onegaishimasu.",
+          "en": "Not the all-you-can-drink, just one drink please."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "承知いたしました。こちらが鍵です。操作はタブレットでいただけますか？",
+          "reading": "しょうちいたしました。こちらがかぎです。そうさはたぶれっとでいただけますか？",
+          "romaji": "Shouchi itashimashita. Kochira ga kagi desu. Sousa wa taburetto de itadakemasu ka?",
+          "en": "Certainly. Here is your key. You can operate everything via the tablet, okay?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "わかりました。ありがとうございます。",
+          "romaji": "Wakarimashita. Arigatou gozaimasu.",
+          "en": "I understand. Thank you very much."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "～時間利用したいです",
+          "reading": "～じかんりようしたいです",
+          "romaji": "~jikan riyou shitai desu",
+          "en": "I want to use it for ~ hours"
+        },
+        {
+          "jp": "飲み放題",
+          "reading": "のみほうだい",
+          "romaji": "nomihoudai",
+          "en": "All-you-can-drink"
+        },
+        {
+          "jp": "～でお願いします",
+          "reading": "～でおねがいします",
+          "romaji": "~de onegaishimasu",
+          "en": "Please give me ~ / I'll go with ~"
+        }
+      ],
+      "culturalTip": "In Japanese karaoke, 'Nomihoudai' (all-you-can-drink) is a very popular fixed-price option. If you only want one drink, specify 'Wan dorinku' to avoid being charged the full buffet price."
+    },
+    {
+      "id": "n4_cafe_allergy",
+      "title": "Cafe & Dietary Request",
+      "titleJp": "カフェとアレルギーの確認",
+      "jlpt": "N4",
+      "category": "Dining",
+      "setting": "Counter at a specialty cafe in Kyoto",
+      "description": "Ordering a matcha latte with oat or soy milk and checking if a dish contains nuts or shellfish.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:19:50.168226Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。ご注文はお決まりですか？",
+          "reading": "いらっしゃいませ。ごちゅうもんはおきまりですか？",
+          "romaji": "Irasshaimase. Gochuumon wa okimari desu ka?",
+          "en": "Welcome. Have you decided what you would like to order?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "抹茶ラテをひとつお願いします。オーツミルクに変更できますか？",
+          "reading": "まっちゃらてをひとつおねがいします。おーつみるきへへんこうできますか？",
+          "romaji": "Matcha rate o hitotsu onegaishimasu. Ootsu miruku e henkou dekimasu ka?",
+          "en": "One matcha latte, please. Can I change it to oat milk?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、大丈夫ですよ。オーツミルクですね。",
+          "reading": "はい、だいじょうぶですよ。おーつみるくですね。",
+          "romaji": "Hai, daijoubu desu yo. Ootsu miruku desu ne.",
+          "en": "Yes, that's fine. Oat milk, right?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい。あと、アレルギーがあります。ナッツや貝類は入っていますか？",
+          "reading": "はい。あと、あれるぎーがあります。なっつやかいるいははいっていますか？",
+          "romaji": "Hai. Ato, arerugii ga arimasu. Nattsu ya kairui wa haitte imasu ka?",
+          "en": "Yes. Also, I have an allergy. Are there any nuts or shellfish in it?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "このラテにはナッツや貝類は入っていませんので、ご安心ください。",
+          "reading": "このらてにはなっつやかいるいははいっていませんので、ごあんしんください。",
+          "romaji": "Kono rate ni wa nattsu ya kairui wa haitte imasen node, goanshin kudasai.",
+          "en": "There are no nuts or shellfish in this latte, so please don't worry."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "～に変更できますか？",
+          "reading": "～へへんこうできますか？",
+          "romaji": "~ e henkou dekimasu ka?",
+          "en": "Can I change to ~?"
+        },
+        {
+          "jp": "アレルギーがあります",
+          "reading": "あれるぎーがあります",
+          "romaji": "Arerugii ga arimasu",
+          "en": "I have an allergy"
+        },
+        {
+          "jp": "～は入っていますか？",
+          "reading": "～はいっていますか？",
+          "romaji": "~ wa haitte imasu ka?",
+          "en": "Does it contain ~?"
+        }
+      ],
+      "culturalTip": "In Japan, it is very helpful to carry a small 'allergy card' written in Japanese to show staff if you have severe allergies. Being polite with 'onegaishimasu' goes a long way in service culture."
+    },
+    {
+      "id": "n4_onsen_etiquette",
+      "title": "Onsen & Tattoo Check",
+      "titleJp": "温泉の受付とマナー",
+      "jlpt": "N4",
+      "category": "Culture",
+      "setting": "Reception counter at a local sento or onsen",
+      "description": "Paying entry, renting a towel, and asking politely about covering a small tattoo or locker rules.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:20:29.839029Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。お一人様ですか？",
+          "reading": "いらっしゃいませ。おひとりさまですか？",
+          "romaji": "Irasshaimase. Ohitorisama desu ka?",
+          "en": "Welcome. Is it just for one person?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、一人です。入浴料はいくらですか？",
+          "reading": "はい、ひとりです。にゅうよくりょうはいくらですか？",
+          "romaji": "Hai, hitori desu. Nyūyokuryō wa ikura desu ka?",
+          "en": "Yes, just one. How much is the entrance fee?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "大人の方は、８００円になります。タオルもレンタルしますか？",
+          "reading": "おとなのかたは、はっぴゃくえんです。たおるともれんたるしますか？",
+          "romaji": "Otona no kata wa, happyaku-en ni narimasu. Taoru mo rentaru shimasu ka?",
+          "en": "For adults, it is 800 yen. Would you like to rent a towel too?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、タオルもお願いします。あの、小さなタトゥーがあってもいいですか？シールで隠します。",
+          "reading": "はい、たおるともおねがいします。あの、ちいさなたとぅーがあってもいいですか？しーるでかくします。",
+          "romaji": "Hai, taoru mo onegaishimasu. Ano, chiisana tatuu ga atte mo ii desu ka? Shiiru de kakushimasu.",
+          "en": "Yes, a towel please. Um, is it okay if I have a small tattoo? I will cover it with a sticker."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "シールで隠れるサイズなら、大丈夫ですよ。",
+          "reading": "しーるでかくれるさいずなら、だいじょうぶですよ。",
+          "romaji": "Shiiru de kakureru saizu nara, daijōbu desu yo.",
+          "en": "If it's a size that can be covered by a sticker, it's fine."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "～てもいいですか？",
+          "reading": "～てもいいですか？",
+          "romaji": "~te mo ii desu ka?",
+          "en": "Is it okay to...?"
+        },
+        {
+          "jp": "お願いします",
+          "reading": "おねがいします",
+          "romaji": "Onegaishimasu",
+          "en": "Please (when requesting something)"
+        },
+        {
+          "jp": "隠します",
+          "reading": "かくします",
+          "romaji": "Kakushimasu",
+          "en": "To hide/cover"
+        },
+        {
+          "jp": "いくらですか？",
+          "reading": "いくらですか？",
+          "romaji": "Ikura desu ka?",
+          "en": "How much is it?"
+        }
+      ],
+      "culturalTip": "Many Japanese baths still have strict tattoo rules. If your tattoo is small, buying waterproof 'tattoo cover stickers' at a drugstore before you go is a great way to ensure entry."
+    },
+    {
+      "id": "n3_bar_making_friends",
+      "title": "Chatting at a Local Bar",
+      "titleJp": "バーで地元の人と話す",
+      "jlpt": "N3",
+      "category": "Social",
+      "setting": "Cozy counter bar in Golden Gai or Osaka",
+      "description": "Talking with a Japanese uni student or young local about where you're from in Australia and favorite Japanese food.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:21:04.543387Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Local",
+          "jp": "一人ですか？旅行中ですか？",
+          "reading": "ひとりですか？りょこうちゅうですか？",
+          "romaji": "Hitori desu ka? Ryokouchuu desu ka?",
+          "en": "Are you alone? Are you traveling?",
+          "note": "A common icebreaker in small bars."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、一人です。オーストラリアから旅行に来ているんですが、日本は初めてなんです。",
+          "reading": "はい、ひとりです。おーすとらりあからりょこうにきているんですが、にほんははじめてなんです。",
+          "romaji": "Hai, hitori desu. Oosutoraria kara ryokou ni kite iru n desu ga, Nihon wa hajimete nan desu.",
+          "en": "Yes, I'm alone. I'm traveling from Australia, and it's actually my first time in Japan."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Local",
+          "jp": "そうなんですね！オーストラリアのどこから来たんですか？",
+          "reading": "そうなんですね！おーすとらりあのどこからきたんですか？",
+          "romaji": "Sou nan desu ne! Oosutoraria no doko kara kita n desu ka?",
+          "en": "I see! Whereabouts in Australia are you from?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "メルボルンです。ちなみに、おすすめの日本食はありますか？",
+          "reading": "めるぼーんです。ちなみに、おすすめのにほんしょくはありますか？",
+          "romaji": "Merubon desu. Chinamini, osusume no nihonshoku wa arimasu ka?",
+          "en": "Melbourne. By the way, do you have any recommended Japanese food?"
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Local",
+          "jp": "それなら、この近くのラーメン屋さんが最高ですよ！",
+          "reading": "それなら、このちかくのらーめんやさんがさいこうですよ！",
+          "romaji": "Sorenara, kono chikaku no raamen-ya san ga saikou desu yo!",
+          "en": "In that case, the ramen shop near here is the best!"
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "～んですが",
+          "reading": "～んですが",
+          "romaji": "~n desu ga",
+          "en": "It's that... (used to provide context before a question or statement)"
+        },
+        {
+          "jp": "ちなみに",
+          "reading": "ちなみに",
+          "romaji": "chinamini",
+          "en": "By the way / Incidentally"
+        },
+        {
+          "jp": "おすすめ",
+          "reading": "おすすめ",
+          "romaji": "osusume",
+          "en": "Recommendation"
+        }
+      ],
+      "culturalTip": "In tiny 'Golden Gai' style bars, it is very common for locals to strike up a conversation with solo travelers. Using '～んですが' helps you introduce a topic naturally without sounding too blunt."
+    },
+    {
+      "id": "n3_pharmacy_sick",
+      "title": "Pharmacy: Cold or Sore Throat",
+      "titleJp": "薬局で症状を伝える",
+      "jlpt": "N3",
+      "category": "Health",
+      "setting": "Consultation counter at a Japanese drugstore",
+      "description": "Explaining travel fatigue or a sore throat to a pharmacist and asking how often to take medicine.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:21:48.709437Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "いらっしゃいませ。今日はどうされましたか？",
+          "reading": "いらっしゃいませ。きょうは　どうされましたか？",
+          "romaji": "Irasshaimase. Kyou wa dou saremashita ka?",
+          "en": "Welcome. How can I help you today?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "実は、喉が痛くて、少し体がだるいんですが……。",
+          "reading": "じつは、のどがいたくて、すこし　からだが　だるいんですが……。",
+          "romaji": "Jitsu wa, nodo ga itakute, sukoshi karada ga darui n desu ga...",
+          "en": "Actually, I have a sore throat and I'm feeling a bit fatigued...",
+          "note": "Using 'jitsu wa' is a natural way to introduce a problem."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "それは大変ですね。熱はありますか？",
+          "reading": "それはたいへんですね。ねつは　ありますか？",
+          "romaji": "Sore wa taihen desu ne. Netsu wa arimasu ka?",
+          "en": "That sounds rough. Do you have a fever?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "熱はないです。ちなみに、眠くなりにくい薬はありますか？",
+          "reading": "ねつは　ないです。ちなみに、ねむくなりにくい　くすりは　ありますか？",
+          "romaji": "Netsu wa nai desu. Chinamini, nemuku nari nikui kusuri wa arimasu ka?",
+          "en": "No fever. By the way, is there a medicine that doesn't make me drowsy?",
+          "note": "'~nikui' is used to express difficulty or avoidance of an action."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、こちらが眠くなりにくいタイプです。服用は一日に三回、食後にどうぞ。",
+          "reading": "はい、こちらが　ねむくなりにくい　たいぷです。ふようは　いちにちに　さんかい、しょくごに　どうぞ。",
+          "romaji": "Hai, kochira ga nemuku nari nikui taipu desu. Fukuyou wa ichinichi ni sankai, shokugo ni douzo.",
+          "en": "Yes, this one is the non-drowsy type. Please take it three times a day, after meals."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "わかりました。ありがとうございます。",
+          "reading": "わかりました。ありがとうございます。",
+          "romaji": "Wakarimashita. Arigatou gozaimasu.",
+          "en": "I understand. Thank you very much."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "喉が痛い",
+          "reading": "のどがいたい",
+          "romaji": "Nodo ga itai",
+          "en": "Sore throat"
+        },
+        {
+          "jp": "体がだるい",
+          "reading": "からだがだるい",
+          "romaji": "Karada ga darui",
+          "en": "To feel fatigued / sluggish"
+        },
+        {
+          "jp": "眠くなりにくい",
+          "reading": "ねむくなりにくい",
+          "romaji": "Nemuku nari nikui",
+          "en": "Hard to get sleepy / non-drowsy"
+        },
+        {
+          "jp": "食後に",
+          "reading": "しょくごに",
+          "romaji": "Shokugo ni",
+          "en": "After meals"
+        }
+      ],
+      "culturalTip": "In Japanese drugstores, staff are very helpful but may ask several clarifying questions about your symptoms. If you are unsure of a term, showing them a picture or using a translation app is perfectly acceptable."
+    },
+    {
+      "id": "n3_lost_item_station",
+      "title": "Lost Item at the Station",
+      "titleJp": "駅で忘れ物を探す",
+      "jlpt": "N3",
+      "category": "Troubleshooting",
+      "setting": "Station lost-and-found office",
+      "description": "Reporting a forgotten umbrella or beanie left on the Yamanote Line.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:22:33.486398Z",
+      "turns": [
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "すみません、実は忘れ物を探しているんですが...",
+          "reading": "すみません、じつは　わすれものを　さがしているんですが...",
+          "romaji": "Sumimasen, jitsu wa wasuremono o sagashite iru n desu ga...",
+          "en": "Excuse me, actually I'm looking for something I lost...",
+          "note": "Using 'n desu ga' at the end softens the request and invites the staff to help."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、どのようなものですか？",
+          "reading": "はい、どのような　ものですか？",
+          "romaji": "Hai, dono you na mono desu ka?",
+          "en": "Yes, what kind of item is it?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "３０分くらい前に山手線に乗っていたんですが、黒いニット帽か傘を忘れてしまったみたいなんです。",
+          "reading": "さんじゅっぷんくらいまえに　やまのてせんに　のっていたんですが、くろい　にっとぼうか　かさ　を　わすれてしまったみたいなんです。",
+          "romaji": "Sanjuppun kurai mae ni Yamanote-sen ni notte ita n desu ga, kuroi nitto-bou ka kasa o wasurete shimatta mitai nan desu.",
+          "en": "I was on the Yamanote Line about 30 minutes ago, and it seems I left a black beanie or an umbrella behind."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "わかりました。ちなみに、何号車に乗っていましたか？",
+          "reading": "わかりました。ちなみに、なんごうしゃに　のっていましたか？",
+          "romaji": "Wakarimashita. Chinamini, nan-gousha ni notte imashita ka?",
+          "en": "I see. By the way, which car were you riding in?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You",
+          "jp": "ええと、真ん中あたりの車両だったと思います。",
+          "reading": "ええと、まんなか　あたりの　しゃりょうだったと　おもいます。",
+          "romaji": "Eeto, mannaka atari no sharyou datta to omoimasu.",
+          "en": "Um, I think it was around the middle car."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "承知いたしました。一度、確認してみますね。",
+          "reading": "しょうちいたしました。いちど、かくにんして　みますね。",
+          "romaji": "Shouchi itashimashita. Ichido, kakunin shite mimasu ne.",
+          "en": "Understood. I'll check for you."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "忘れ物を探しています",
+          "reading": "わすれものを　さがしています",
+          "romaji": "Wasuremono o sagashite imasu",
+          "en": "I am looking for a lost item"
+        },
+        {
+          "jp": "～みたいなんです",
+          "reading": "～みたいなんです",
+          "romaji": "~mitai nan desu",
+          "en": "It seems that..."
+        },
+        {
+          "jp": "ちなみに",
+          "reading": "ちなみに",
+          "romaji": "Chinamini",
+          "en": "By the way"
+        },
+        {
+          "jp": "何号車",
+          "reading": "なんごうしゃ",
+          "romaji": "Nan-gousha",
+          "en": "Which train car (number)"
+        }
+      ],
+      "culturalTip": "In Japan, lost items are often turned in quickly. If you can remember the car number or the exact time, it helps significantly. If you can't find it immediately, ask for the phone number of the lost and found to call back later."
+    },
+    {
+      "id": "n3_takkyubin_luggage",
+      "title": "Forwarding Luggage (Takkyubin)",
+      "titleJp": "荷物を次のホテルへ送る",
+      "jlpt": "N3",
+      "category": "Travel Logistics",
+      "setting": "Hotel reception desk",
+      "description": "Asking hotel staff to forward a suitcase to your next hotel in Kyoto or Tokyo and confirming arrival day.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:23:14.922313Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Hotel Staff",
+          "jp": "チェックアウトのお手続きですね。何かお手伝いしましょうか？",
+          "reading": "ちぇっくあうとおてつづきですね。なにかおてつだいしましょうか？",
+          "romaji": "Chekkuauto no otetsuzuki desu ne. Nanika otetsudai shimashou ka?",
+          "en": "Checking out, I see. Is there anything I can help you with?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "実は、スーツケースを次のホテルまで送りたいんですが、できますか？",
+          "reading": "じつは、すーつけーすをつぎのほてるまでおくりたいんですが、できますか？",
+          "romaji": "Jitsua, sūtsukēsu o tsugi no hoteru made okuritai n desu ga, dekimasu ka?",
+          "en": "Actually, I'd like to send my suitcase to my next hotel. Is that possible?",
+          "note": "Using 'jitsua... n desu ga' is a very natural way to introduce a request."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Hotel Staff",
+          "jp": "はい、もちろんです。送り先は京都のホテルでよろしいでしょうか？",
+          "reading": "はい、もちろんです。おくりさきはきょうとのほてるでよろしいでしょうか？",
+          "romaji": "Hai, mochiron desu. Okurisaki wa Kyōto no hoteru de yoroshii deshō ka?",
+          "en": "Yes, of course. Is the destination a hotel in Kyoto?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、そうです。ちなみに、荷物は明日には届きますか？",
+          "reading": "はい、そうです。ちなみに、にもつはあしたにはとどきますか？",
+          "romaji": "Hai, sō desu. Chinamini, nimotsu wa ashita ni wa todokimasu ka?",
+          "en": "Yes, that's right. By the way, will my luggage arrive tomorrow?",
+          "note": "'Chinamini' is a great N3 level way to say 'by the way' or 'incidentally'."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Hotel Staff",
+          "jp": "はい、明日中には到着する予定ですので、ご安心ください。",
+          "reading": "はい、あしたじゅうにはとうちゃくするよていですので、ごあんしんください。",
+          "romaji": "Hai, ashita jū ni wa tōchaku suru yotei desu node, goanshin kudasai.",
+          "en": "Yes, it is scheduled to arrive sometime tomorrow, so please don't worry."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "荷物を送る",
+          "reading": "にもつをおくる",
+          "romaji": "nimotsu o okuru",
+          "en": "to send luggage"
+        },
+        {
+          "jp": "送り先",
+          "reading": "おくりさき",
+          "romaji": "okurisaki",
+          "en": "destination / delivery address"
+        },
+        {
+          "jp": "明日中に",
+          "reading": "あしたじゅうに",
+          "romaji": "ashita jū ni",
+          "en": "sometime during tomorrow"
+        },
+        {
+          "jp": "～んですが",
+          "reading": "～んですが",
+          "romaji": "~n desu ga",
+          "en": "it's that... (used to soften a request)"
+        }
+      ],
+      "culturalTip": "Using Takkyubin (luggage forwarding) is a lifesaver in Japan. It allows you to travel hands-free on the Shinkansen. Always make sure you have the address and phone number of your next hotel ready to show the staff."
+    },
+    {
+      "id": "n3_uni_student_chat",
+      "title": "Australia vs Japan Small Talk",
+      "titleJp": "日本の大学生と雑談",
+      "jlpt": "N3",
+      "category": "Social",
+      "setting": "Casual cafe or park bench near a university",
+      "description": "Casual-polite chat comparing Australian beach/coffee culture with Japanese city life and seasons.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:24:05.407015Z",
+      "turns": [
+        {
+          "speaker": "local",
+          "speakerLabel": "Kenji",
+          "jp": "オーストラリアは海がきれいだって聞きました。コーヒーも有名ですよね？",
+          "reading": "おーすとらりあは　うみが　きれいだって　ききました。こーひーも　ゆうめいですよね？",
+          "romaji": "Oosutoraria wa umi ga kirei datte kikimashita. Koohii mo yuumei desu yo ne?",
+          "en": "I heard the beaches in Australia are beautiful. Coffee is famous there too, right?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、そうです！ビーチもコーヒーも最高ですよ。ちなみに、日本のコンビニはすごいですね。",
+          "reading": "はい、そうです！びーちも　こーひーも　さいこうですよ。ちなみに、にほんの　こんびには　すごいですね。",
+          "romaji": "Hai, sou desu! Biichi mo koohii mo saikou desu yo. Chinamini, nihon no konbini wa sugoi desu ne.",
+          "en": "Yes, that's right! The beaches and coffee are the best. By the way, Japanese convenience stores are amazing.",
+          "note": "Use 'chinamini' to change the subject naturally."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Kenji",
+          "jp": "確かに！食べ物も便利ですし。日本の電車も、時間は正確ですが、少し複雑なんですよね。",
+          "reading": "たしかに！たべものも　べんりですし。にほんの　でんしゃも、じかんは　せいかくですが、すこし　ふくざつなんですよね。",
+          "romaji": "Tashikani! Tabemono mo benri desu shi. Nihon no densha mo, jikan wa seikaku desu ga, sukoshi fukuzatsu nan desu yo ne.",
+          "en": "True! The food is convenient too. Japanese trains are punctual, but they are a bit complicated, aren't they?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "そうなんです。実は、昨日乗り間違えちゃって…。でも、天気はとてもいいですね！",
+          "reading": "そうなんです。じつは、きのう　のりまちがえちゃって…。でも、てんきは　とても　いいですね！",
+          "romaji": "Sou nan desu. Jitsu wa, kinou norimachigaechatte... Demo, tenki wa totemo ii desu ne!",
+          "en": "Exactly. Actually, I took the wrong train yesterday... But the weather is really nice!",
+          "note": "'Jitsu wa' is great for sharing a small personal anecdote."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Kenji",
+          "jp": "あはは、大丈夫ですよ。今日はいい天気だから、散歩に最高ですね。",
+          "reading": "あはは、だいじょうぶですよ。きょうは　いいてんきだから、さんぽに　さいこうですね。",
+          "romaji": "Ahaha, daijoubu desu yo. Kyou wa ii tenki dakara, sanpo ni saikou desu ne.",
+          "en": "Haha, it's okay. Since the weather is good today, it's perfect for a walk."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "ちなみに",
+          "reading": "ちなみに",
+          "romaji": "chinamini",
+          "en": "By the way"
+        },
+        {
+          "jp": "実は",
+          "reading": "じつは",
+          "romaji": "jitsu wa",
+          "en": "Actually / To tell you the truth"
+        },
+        {
+          "jp": "～んですが",
+          "reading": "～んですが",
+          "romaji": "~n desu ga",
+          "en": "It's that... (used to provide context before a statement)"
+        },
+        {
+          "jp": "乗り間違える",
+          "reading": "のりまちがえる",
+          "romaji": "norimachigaeru",
+          "en": "To take the wrong train/vehicle"
+        }
+      ],
+      "culturalTip": "When chatting with Japanese students, using 'softeners' like 'n desu ga' helps your sentences sound less blunt and more conversational. Don't worry about making mistakes with trains; it's a very common topic of conversation for travelers!"
+    },
+    {
+      "id": "n3_splitting_bill",
+      "title": "Splitting the Bill & Dessert",
+      "titleJp": "お会計と割り勘",
+      "jlpt": "N3",
+      "category": "Dining",
+      "setting": "Register at a casual restaurant after dinner with friends",
+      "description": "Asking a restaurant if you can pay separately (別々で払えますか) or split a group bill smoothly.",
+      "model": "gemma4:26b",
+      "generatedAt": "2026-12-10T07:24:45.354333Z",
+      "turns": [
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "すみません、お会計をお願いします。",
+          "reading": "すみません、おかいけいをおねがいします。",
+          "romaji": "Sumimasen, okaikei o onegaishimasu.",
+          "en": "Excuse me, check please.",
+          "note": "A standard way to call a staff member for the bill."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、お会計ですね。全部で８千円になります。",
+          "reading": "はい、おかいけいですね。ぜんぶではちせんえんになります。",
+          "romaji": "Hai, okaikei desu ne. Zenbu de hassen-en ni narimasu.",
+          "en": "Certainly. The total is 8,000 yen."
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "あの、実は、別々にお支払いはできますか？",
+          "reading": "あの、じつは、べつべつにおしはらいはできますか？",
+          "romaji": "Ano, jitsu wa, betsubetsu ni oshiharai wa dekimasu ka?",
+          "en": "Um, actually, is it possible to pay separately?",
+          "note": "Using 'jitsu wa' makes the request sound more natural and polite."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、大丈夫ですよ。お一人様ずつになりますか？",
+          "reading": "はい、だいじょうぶですよ。おひとりさまずつになりますか？",
+          "romaji": "Hai, daijoubu desu yo. Ohitorisama zutsu ni narimasu ka?",
+          "en": "Yes, that's fine. Will you be paying individually?"
+        },
+        {
+          "speaker": "traveler",
+          "speakerLabel": "You (Alex)",
+          "jp": "はい、そうです。ちなみに、カードも使えますか？",
+          "reading": "はい、そうです。ちなみに、かーどもつかえますか？",
+          "romaji": "Hai, sou desu. Chinamini, kaado mo tsukaemasu ka?",
+          "en": "Yes, that's right. By the way, can I also use a card?",
+          "note": "'Chinamini' is a great N3 level connector for adding a follow-up question."
+        },
+        {
+          "speaker": "local",
+          "speakerLabel": "Staff",
+          "jp": "はい、カードもご利用いただけます。",
+          "reading": "はい、かーどもごりよういただけます。",
+          "romaji": "Hai, kaado mo go-riyou itadakemasu.",
+          "en": "Yes, cards are also accepted."
+        }
+      ],
+      "keyPhrases": [
+        {
+          "jp": "別々にお願いします",
+          "reading": "べつべつにおねがいします",
+          "romaji": "Betsubetsu ni onegaishimasu",
+          "en": "Separately, please"
+        },
+        {
+          "jp": "お会計",
+          "reading": "おかいけい",
+          "romaji": "Okaikei",
+          "en": "The bill / The check"
+        },
+        {
+          "jp": "実は...",
+          "reading": "じつは...",
+          "romaji": "Jitsu wa...",
+          "en": "Actually..."
+        },
+        {
+          "jp": "カードは使えますか？",
+          "reading": "かーどはつかえますか？",
+          "romaji": "Kaado wa tsukaemasu ka?",
+          "en": "Can I use a card?"
+        }
+      ],
+      "culturalTip": "While many casual restaurants in Japan now accept separate payments, it's always polite to ask before the staff prepares the bill. In smaller, traditional shops, they may still prefer one single payment per table."
+    }
+  ]
+}
