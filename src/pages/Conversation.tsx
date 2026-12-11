@@ -297,6 +297,7 @@ export function Conversation({
       return;
     }
 
+    stopAudio();
     clearError();
     const nextMessages: UiMessage[] = [
       ...messages,
@@ -649,10 +650,41 @@ export function Conversation({
       >
         {visibleMessages.map((msg) =>
           msg.role === 'user' ? (
-            <div key={msg.id} className="flex justify-end">
+            <div key={msg.id} className="flex flex-col items-end gap-1">
               <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white shadow-sm">
                 {msg.content}
               </div>
+              {isAudioSupported && msg.content.trim() && (
+                <div className="flex items-center gap-1.5">
+                  <AudioButton
+                    size="sm"
+                    variant="normal"
+                    label="Listen"
+                    isPlaying={playingId === msg.id}
+                    ariaLabel="Listen to your message"
+                    onClick={() =>
+                      playingId === msg.id
+                        ? stopAudio()
+                        : play(msg.content, { rate: speechRate, id: msg.id })
+                    }
+                  />
+                  <AudioButton
+                    size="sm"
+                    variant="slow"
+                    label="Slow"
+                    isPlaying={playingId === `${msg.id}-slow`}
+                    ariaLabel="Listen slowly to your message"
+                    onClick={() =>
+                      playingId === `${msg.id}-slow`
+                        ? stopAudio()
+                        : play(msg.content, {
+                            rate: slowRate,
+                            id: `${msg.id}-slow`,
+                          })
+                    }
+                  />
+                </div>
+              )}
             </div>
           ) : (
             <div key={msg.id} className="flex justify-start">
@@ -715,7 +747,7 @@ export function Conversation({
       )}
 
       {/* Input Bar */}
-      <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
+      <div className="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
         <textarea
           rows={2}
           value={draft}
@@ -729,28 +761,68 @@ export function Conversation({
           onKeyDown={handleKeyDown}
           disabled={isStreaming}
           placeholder="Reply in Japanese, romaji, or English if you get stuck…"
-          className="min-w-0 flex-1 resize-none rounded-xl bg-transparent px-2 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
+          className="min-w-0 w-full resize-none rounded-xl bg-transparent px-2 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
         />
-        {isStreaming ? (
-          <button
-            type="button"
-            onClick={stop}
-            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 text-xs font-semibold text-white hover:bg-rose-700"
-          >
-            <Square className="h-3.5 w-3.5 fill-current" />
-            Stop
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={handleSend}
-            disabled={!draft.trim()}
-            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-40"
-          >
-            <Send className="h-3.5 w-3.5" />
-            Send
-          </button>
-        )}
+        <div className="flex items-center justify-between gap-2">
+          {isAudioSupported ? (
+            <div className="flex items-center gap-1.5">
+              <AudioButton
+                size="sm"
+                variant="normal"
+                label="Listen"
+                disabled={!draft.trim()}
+                isPlaying={playingId === 'live-draft'}
+                ariaLabel="Listen to your draft message"
+                onClick={() =>
+                  playingId === 'live-draft'
+                    ? stopAudio()
+                    : play(draft.trim(), {
+                        rate: speechRate,
+                        id: 'live-draft',
+                      })
+                }
+              />
+              <AudioButton
+                size="sm"
+                variant="slow"
+                label="Slow"
+                disabled={!draft.trim()}
+                isPlaying={playingId === 'live-draft-slow'}
+                ariaLabel="Listen slowly to your draft message"
+                onClick={() =>
+                  playingId === 'live-draft-slow'
+                    ? stopAudio()
+                    : play(draft.trim(), {
+                        rate: slowRate,
+                        id: 'live-draft-slow',
+                      })
+                }
+              />
+            </div>
+          ) : (
+            <span />
+          )}
+          {isStreaming ? (
+            <button
+              type="button"
+              onClick={stop}
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 text-xs font-semibold text-white hover:bg-rose-700"
+            >
+              <Square className="h-3.5 w-3.5 fill-current" />
+              Stop
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleSend}
+              disabled={!draft.trim()}
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-40"
+            >
+              <Send className="h-3.5 w-3.5" />
+              Send
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
