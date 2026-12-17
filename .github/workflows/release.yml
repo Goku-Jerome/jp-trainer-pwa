@@ -23,6 +23,8 @@ jobs:
           TAG="v$(jq -r '.version' package.json)"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --draft --title "$TAG" --generate-notes
+          else
+            gh release edit "$TAG" --draft=true
           fi
 
   release:
