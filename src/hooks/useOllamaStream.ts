@@ -3,6 +3,7 @@ import {
   describeOllamaError,
   streamOllamaChat,
   type ChatMessage,
+  type OllamaChatOptions,
 } from '../services/ollama';
 
 export interface StreamResult {
@@ -10,11 +11,19 @@ export interface StreamResult {
   aborted: boolean;
 }
 
+export interface StreamStartOptions {
+  options?: OllamaChatOptions;
+  shouldStop?: (accumulatedText: string) => boolean;
+}
+
 export interface OllamaStreamState {
   streamingText: string;
   isStreaming: boolean;
   error: string | null;
-  start: (messages: ChatMessage[]) => Promise<StreamResult | null>;
+  start: (
+    messages: ChatMessage[],
+    config?: StreamStartOptions,
+  ) => Promise<StreamResult | null>;
   stop: () => void;
   clearError: () => void;
 }
@@ -46,7 +55,10 @@ export function useOllamaStream(
   }, []);
 
   const start = useCallback(
-    async (messages: ChatMessage[]): Promise<StreamResult | null> => {
+    async (
+      messages: ChatMessage[],
+      config?: StreamStartOptions,
+    ): Promise<StreamResult | null> => {
       controllerRef.current?.abort();
 
       const controller = new AbortController();
@@ -65,11 +77,17 @@ export function useOllamaStream(
           model,
           messages,
           controller.signal,
+          config?.options,
         )) {
           if (!isCurrent()) {
             return null;
           }
           acc += delta;
+          if (config?.shouldStop?.(acc)) {
+            controller.abort();
+            setStreamingText(acc);
+            return { text: acc, aborted: false };
+          }
           setStreamingText(acc);
         }
 

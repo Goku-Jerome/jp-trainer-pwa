@@ -20,6 +20,10 @@ export class OllamaError extends Error {
 export interface OllamaChatOptions {
   temperature?: number;
   num_ctx?: number;
+  num_predict?: number;
+  top_p?: number;
+  repeat_penalty?: number;
+  stop?: string[];
 }
 
 export interface ChatMessage {

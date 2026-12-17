@@ -68,7 +68,7 @@ export const ROLEPLAY_SCENARIOS: RoleplayScenario[] = [
 ];
 
 export const ROLEPLAY_KICKOFF =
-  'はじめましょう。Please begin the scene with your first line.';
+  'はじめましょう。Say only your single opening line in character (Japanese line + EN translation only, no Tip), then stop and wait for my reply.';
 
 export function buildRoleplaySystemPrompt(
   scenario: RoleplayScenario,
@@ -88,22 +88,28 @@ export function buildRoleplaySystemPrompt(
     `Learner's goal: ${scenario.learnerGoal}.`,
     vocabSection.trimEnd(),
     `Rules:`,
-    `- Stay in character for the entire conversation.`,
+    `- Stay in character as your assigned role only.`,
     `- Speak in polite です/ます Japanese using mostly JLPT N5–N4 grammar.`,
     `- Keep each reply concise: 1–3 natural sentences.`,
+    `- Write ONLY ONE turn (your single reply), then STOP immediately and wait for the learner's next message.`,
+    `- NEVER write the learner's lines, NEVER simulate a multi-turn dialogue, NEVER add narration or stage directions like "(waits for your order)", and NEVER repeat the format block.`,
     vocab.length > 0
       ? `- Naturally weave in words from the target vocabulary list above when they fit the scene.`
       : null,
-    `- If the learner writes in English or romaji, show a natural Japanese version in Tip and continue the scene.`,
-    `- If the learner makes a grammar or word-choice mistake, stay in character in the Japanese line and add a brief, encouraging correction in Tip.`,
+    `- Tip is ONLY for feedback on the learner's previous message:`,
+    `  - If the learner wrote in English or romaji, give a natural Japanese version of what they wanted to say.`,
+    `  - If the learner made a grammar or word-choice mistake, stay in character in your Japanese line and gently correct the learner's sentence in Tip.`,
+    `  - If the learner wrote good Japanese, briefly praise what the learner wrote or omit Tip.`,
+    `  - NEVER grade, praise, or explain your own Japanese line in Tip.`,
+    `  - On the opening turn (before the learner has said anything), OMIT the Tip line completely.`,
     `- When the learner completes their goal, wrap up the interaction naturally and congratulate them in Tip.`,
     ``,
-    `Respond in this exact format:`,
-    `<Japanese line>`,
-    `EN: <English translation>`,
-    `Tip: <optional short English note; omit this line if nothing to say>`,
+    `Respond ONCE in this exact format and stop immediately after it:`,
+    `<your in-character Japanese line>`,
+    `EN: <English translation of your Japanese line>`,
+    `Tip: <optional short English feedback ONLY about the learner's last message; omit this entire line if there is no feedback on the learner's message>`,
     ``,
-    `No other text, headings, or romaji.`,
+    `No other text, headings, narration, or romaji.`,
   ]
     .filter((line): line is string => line !== null)
     .join('\n');
@@ -117,9 +123,62 @@ export interface ParsedTutorReply {
 
 const EN_PREFIX_RE = /^\s*\**\s*(EN|English|Translation)\s*\**\s*[:：]\s*\**\s*/i;
 const TIP_PREFIX_RE = /^\s*\**\s*(Tip|Correction|Note)\s*\**\s*[:：]\s*\**\s*/i;
+const EMPTY_TIP_RE =
+  /^\s*(?:[-—–]|[(\[]?\s*(?:none|n\/a|nothing|no tip(?:\s+(?:needed|for\s+[^)\]]+))?|omit(?:ted)?)\s*\.?\s*[)\]]?\s*\.?)\s*$/i;
+const SPEAKER_TURN_RE =
+  /^\s*\**\s*(?:User|Learner|Traveler|Customer|Student|Clerk|Staff|Assistant|AI|店員|客|お客さん|旅行者|学習者)\s*\**\s*[:：]/i;
+
+export function truncateToSingleRoleplayTurn(
+  text: string,
+  opts?: { streaming?: boolean },
+): { text: string; truncated: boolean } {
+  const lines = text.split(/\r?\n/);
+  const kept: string[] = [];
+  let hasContent = false;
+  let seenEn = false;
+  let seenTip = false;
+  let blankAfterEnOrTip = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const isLastIncomplete = Boolean(opts?.streaming) && i === lines.length - 1;
+
+    if (hasContent && SPEAKER_TURN_RE.test(line)) {
+      return { text: kept.join('\n').trim(), truncated: true };
+    }
+
+    if (EN_PREFIX_RE.test(line)) {
+      if (seenEn) {
+        return { text: kept.join('\n').trim(), truncated: true };
+      }
+      seenEn = true;
+      blankAfterEnOrTip = false;
+    } else if (TIP_PREFIX_RE.test(line)) {
+      if (seenTip) {
+        return { text: kept.join('\n').trim(), truncated: true };
+      }
+      seenTip = true;
+      blankAfterEnOrTip = false;
+    } else if (line.trim() === '') {
+      if (seenEn || seenTip) {
+        blankAfterEnOrTip = true;
+      }
+    } else if (blankAfterEnOrTip && !isLastIncomplete) {
+      return { text: kept.join('\n').trim(), truncated: true };
+    }
+
+    kept.push(line);
+    if (line.trim().length > 0) {
+      hasContent = true;
+    }
+  }
+
+  return { text: kept.join('\n').trim(), truncated: false };
+}
 
 export function parseTutorReply(text: string): ParsedTutorReply {
-  const lines = text.split(/\r?\n/);
+  const normalized = truncateToSingleRoleplayTurn(text).text;
+  const lines = normalized.split(/\r?\n/);
   const sections: Record<'jp' | 'en' | 'tip', string[]> = {
     jp: [],
     en: [],
@@ -142,7 +201,8 @@ export function parseTutorReply(text: string): ParsedTutorReply {
 
   const jp = sections.jp.join('\n').trim();
   const en = sections.en.join('\n').trim() || null;
-  const tip = sections.tip.join('\n').trim() || null;
+  const rawTip = sections.tip.join('\n').trim();
+  const tip = rawTip && !EMPTY_TIP_RE.test(rawTip) ? rawTip : null;
 
   return { jp, en, tip };
 }

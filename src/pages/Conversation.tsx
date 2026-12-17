@@ -40,6 +40,7 @@ import {
   parseTutorReply,
   ROLEPLAY_KICKOFF,
   ROLEPLAY_SCENARIOS,
+  truncateToSingleRoleplayTurn,
   type RoleplayScenario,
 } from '../services/tutorPrompts';
 import { BranchingConversation } from '../components/conversation/BranchingConversation';
@@ -89,10 +90,12 @@ interface TutorBubbleAudioProps {
 function TutorBubbleContent({
   rawText,
   showEnglish,
+  hideTip = false,
   audio,
 }: {
   rawText: string;
   showEnglish: boolean;
+  hideTip?: boolean;
   audio?: TutorBubbleAudioProps;
 }) {
   const parsed = parseTutorReply(stripThinking(rawText));
@@ -107,7 +110,7 @@ function TutorBubbleContent({
       {showEnglish && parsed.en && (
         <p className="whitespace-pre-wrap text-sm text-slate-500">{parsed.en}</p>
       )}
-      {parsed.tip && (
+      {!hideTip && parsed.tip && (
         <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
           <span className="whitespace-pre-wrap">{parsed.tip}</span>
@@ -254,9 +257,16 @@ export function Conversation({
         ...conversation.map(({ role, content }) => ({ role, content })),
       ];
 
-      const result = await start(apiMessages);
+      const result = await start(apiMessages, {
+        options: { temperature: 0.7 },
+        shouldStop: (acc) =>
+          truncateToSingleRoleplayTurn(stripThinking(acc), { streaming: true })
+            .truncated,
+      });
       if (result !== null) {
-        const cleaned = stripThinking(result.text);
+        const cleaned = truncateToSingleRoleplayTurn(
+          stripThinking(result.text),
+        ).text;
         if (cleaned) {
           setMessages([
             ...conversation,
@@ -621,7 +631,9 @@ export function Conversation({
 
   const visibleMessages = messages.filter((m) => !m.hidden);
   const learnerTurnCount = visibleMessages.filter((m) => m.role === 'user').length;
-  const liveText = stripThinking(streamingText);
+  const liveText = truncateToSingleRoleplayTurn(stripThinking(streamingText), {
+    streaming: true,
+  }).text;
 
   return (
     <div className="flex flex-col gap-3">
@@ -705,50 +717,59 @@ export function Conversation({
         ref={scrollRef}
         className="flex max-h-[58vh] min-h-[40vh] flex-col gap-3 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-4"
       >
-        {visibleMessages.map((msg) =>
-          msg.role === 'user' ? (
-            <div key={msg.id} className="flex flex-col items-end gap-1">
-              <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white shadow-sm">
-                {msg.content}
-              </div>
-              {isAudioSupported && msg.content.trim() && (
-                <div className="flex items-center gap-1.5">
-                  <AudioButton
-                    size="sm"
-                    variant="normal"
-                    label="Listen"
-                    isPlaying={playingId === msg.id}
-                    ariaLabel="Listen to your message"
-                    onClick={() =>
-                      playingId === msg.id
-                        ? stopAudio()
-                        : play(msg.content, { rate: speechRate, id: msg.id })
-                    }
-                  />
-                  <AudioButton
-                    size="sm"
-                    variant="slow"
-                    label="Slow"
-                    isPlaying={playingId === `${msg.id}-slow`}
-                    ariaLabel="Listen slowly to your message"
-                    onClick={() =>
-                      playingId === `${msg.id}-slow`
-                        ? stopAudio()
-                        : play(msg.content, {
-                            rate: slowRate,
-                            id: `${msg.id}-slow`,
-                          })
-                    }
-                  />
+        {visibleMessages.map((msg, idx) => {
+          if (msg.role === 'user') {
+            return (
+              <div key={msg.id} className="flex flex-col items-end gap-1">
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-indigo-600 px-4 py-2.5 text-sm text-white shadow-sm">
+                  {msg.content}
                 </div>
-              )}
-            </div>
-          ) : (
+                {isAudioSupported && msg.content.trim() && (
+                  <div className="flex items-center gap-1.5">
+                    <AudioButton
+                      size="sm"
+                      variant="normal"
+                      label="Listen"
+                      isPlaying={playingId === msg.id}
+                      ariaLabel="Listen to your message"
+                      onClick={() =>
+                        playingId === msg.id
+                          ? stopAudio()
+                          : play(msg.content, { rate: speechRate, id: msg.id })
+                      }
+                    />
+                    <AudioButton
+                      size="sm"
+                      variant="slow"
+                      label="Slow"
+                      isPlaying={playingId === `${msg.id}-slow`}
+                      ariaLabel="Listen slowly to your message"
+                      onClick={() =>
+                        playingId === `${msg.id}-slow`
+                          ? stopAudio()
+                          : play(msg.content, {
+                              rate: slowRate,
+                              id: `${msg.id}-slow`,
+                            })
+                      }
+                    />
+                  </div>
+                )}
+              </div>
+            );
+          }
+
+          const hasPriorLearnerTurn = visibleMessages
+            .slice(0, idx)
+            .some((m) => m.role === 'user');
+
+          return (
             <div key={msg.id} className="flex justify-start">
               <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm">
                 <TutorBubbleContent
                   rawText={msg.content}
                   showEnglish={showEnglish}
+                  hideTip={!hasPriorLearnerTurn}
                   audio={{
                     isSupported: isAudioSupported,
                     playingId,
@@ -763,8 +784,8 @@ export function Conversation({
                 />
               </div>
             </div>
-          ),
-        )}
+          );
+        })}
 
         {isStreaming && (
           <div className="flex justify-start">
@@ -773,6 +794,7 @@ export function Conversation({
                 <TutorBubbleContent
                   rawText={liveText}
                   showEnglish={showEnglish}
+                  hideTip={learnerTurnCount === 0}
                 />
               ) : (
                 <div className="flex items-center gap-1.5 py-1" aria-label="Typing">

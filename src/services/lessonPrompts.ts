@@ -102,7 +102,8 @@ Formatting & Accuracy Rules:
 - Always put hiragana/katakana readings in parentheses after kanji (e.g., 切符 (きっぷ)).
 - Format with clean markdown: ### headings, - bullet lists, and **bold** for key Japanese patterns.
 - Match vocabulary difficulty to ${assessment.assessedLevel} (avoid unintroduced N2/N1 kanji).
-- If you are unsure about something, say so plainly rather than guessing.`;
+- If you are unsure about something, say so plainly rather than guessing.
+- Output ONLY your single tutor turn for the current stage, then stop and wait for the learner; never simulate or write the learner's responses.`;
 }
 
 export function buildLessonKickoffPrompt(
