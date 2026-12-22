@@ -72,6 +72,7 @@ export interface UserSettings {
   showFurigana: FuriganaMode;
   dailyNewCards: number;
   autoPlayAudio: boolean;
+  useBrowserTts: boolean;
   speechRate: number;
   adaptive: AdaptiveProfile;
   dailyCohort: DailyCohort | null;
@@ -85,6 +86,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   showFurigana: 'always',
   dailyNewCards: 15,
   autoPlayAudio: true,
+  useBrowserTts: true,
   speechRate: 1.0,
   adaptive: DEFAULT_ADAPTIVE_PROFILE,
   dailyCohort: null,

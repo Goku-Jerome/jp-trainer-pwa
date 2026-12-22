@@ -1,0 +1,1008 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T02:27:49Z",
+  "lessons": [
+    {
+      "id": "lesson-n5-particles-core",
+      "topicId": "n5-particles-core",
+      "jlpt": "N5",
+      "title": "Core Sentence Glue: は, が, を, の",
+      "titleJp": "基本の助詞（は・が・を・の）",
+      "summary": "Master topic vs. subject, direct objects, and possession.",
+      "grammarFocus": [
+        "は (topic)",
+        "が (subject)",
+        "を (object)",
+        "の (possessive)"
+      ],
+      "relatedScenarioIds": [
+        "train-ticket",
+        "restaurant"
+      ],
+      "estimatedMinutes": 10,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "### **は (wa)** – Topic Marker\n- Signals what the sentence is *about*. Not always the subject.\n### **が (ga)** – Subject Marker\n- Indicates the subject performing the action.\n### **を (wo/o)** – Direct Object Marker\n- Marks the object receiving the action.\n### **の (no)** – Possessive Particle\n- Shows ownership or relationship.\nExample: これは私のパスポートです。 (Kore wa watashi no pasupōto desu.) – *This is my passport.*",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Let’s see how these particles work in travel situations.",
+          "examples": [
+            {
+              "jp": "東京駅は大きいです。",
+              "reading": "とうきょうえきはおおきいです。",
+              "en": "Tokyo Station is big.",
+              "note": "は marks the topic (Tokyo Station) – what we’re talking about."
+            },
+            {
+              "jp": "私は東京駅に行きます。",
+              "reading": "わたしはとうきょうえきにいきます。",
+              "en": "I am going to Tokyo Station.",
+              "note": "が is *not* used here; は is used to mark the speaker as the topic."
+            },
+            {
+              "jp": "切符を買います。",
+              "reading": "きっぷをかいます。",
+              "en": "I will buy a ticket.",
+              "note": "を marks the direct object (ticket)."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Translate: *I want to eat ramen.*",
+          "examples": [],
+          "check": {
+            "prompt": "ラーメンを食べたいです。",
+            "hint": "Use を for the object (ラーメン).",
+            "sampleAnswerJp": "ラーメンを食べたいです。",
+            "sampleAnswerReading": "らーめんをたべたいです。",
+            "sampleAnswerEn": "I want to eat ramen.",
+            "explanation": "ラーメン is the object of the verb 食べたい (want to eat), so it takes を."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- は marks the topic, not always the subject.\n- が marks the subject (often used with new information).\n- を marks the direct object.\n- の shows possession.\n- **Avoid:** Confusing は and が (e.g., using が when は is needed).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:24:19Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n5-places-movement",
+      "topicId": "n5-places-movement",
+      "jlpt": "N5",
+      "title": "Places & Movement: に, で, へ, から, まで",
+      "titleJp": "場所と移動（に・で・へ・から・まで）",
+      "summary": "Navigate stations, shops, and destinations with confidence.",
+      "grammarFocus": [
+        "に (destination/location)",
+        "で (action place)",
+        "へ (direction)",
+        "から〜まで"
+      ],
+      "relatedScenarioIds": [
+        "train-ticket",
+        "directions"
+      ],
+      "estimatedMinutes": 12,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "**Location & Direction Particles:** These particles indicate where actions happen or where things are going.\n\n### に (ni) – Destination/Location\n- Used for where something *goes* or *is located*.\n- Example: 切符は**に**東京駅**に**あります (Kippus wa Tokyo-eki **ni** arimasu – The ticket is at Tokyo Station).\n\n### で (de) – Action Place\n- Used for where an action *takes place*.\n- Example: 駅**で**電車に乗ります (Eki **de** densha ni norimasu – I take the train at the station).\n\n### へ (e) – Direction\n- Used for the *direction* of movement (often replaced by に in casual speech).\n- Example: 明日は東京**へ**行きます (Ashita wa Tokyo **e** ikimasu – I'm going to Tokyo tomorrow).\n\n### から〜まで (kara〜made) – From…to\n- Indicates a range or duration.\n- Example: 新宿**から**渋谷**まで**歩きます (Shinjuku **kara** Shibuya **made** arukimasu – I walk from Shinjuku to Shibuya).",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Let's see how these particles work in common travel situations.",
+          "examples": [
+            {
+              "jp": "東京駅**に**行きます。",
+              "reading": "とうきょうえきにいきます。",
+              "en": "I'm going to Tokyo Station.",
+              "note": "に shows destination."
+            },
+            {
+              "jp": "このホテル**で**チェックインします。",
+              "reading": "このホテルでチェックインします。",
+              "en": "I'll check in at this hotel.",
+              "note": "で shows where the action happens."
+            },
+            {
+              "jp": "京都**から**大阪**まで**新幹線で行きます。",
+              "reading": "きょうとからおおさかまでしんかせんでいきます。",
+              "en": "I'm going from Kyoto to Osaka by bullet train.",
+              "note": "から〜まで shows the range of travel."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Complete this sentence: 私は__（駅）__で電車を乗り換えます (Watashi wa ____ (eki) ___ densha o norikae masu – I will transfer trains at ___ station).",
+          "examples": [],
+          "check": {
+            "prompt": "Translate: 'I will transfer trains at Shinjuku Station.'",
+            "hint": "Use で for the place where the action happens.",
+            "sampleAnswerJp": "私は新宿駅で電車を乗り換えます。",
+            "sampleAnswerReading": "わたしわしんじゅくえきででんしゃをのりかえます。",
+            "sampleAnswerEn": "I will transfer trains at Shinjuku Station.",
+            "explanation": "新宿駅 (Shinjuku-eki) is where the action (乗り換える – norikaeru) takes place, so we use で."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- **に** = destination or location (where something *is*).\n- **で** = action place (where something *happens*).\n- **へ** = direction (often replaceable with に).\n- **から〜まで** = range or duration.\n\n**Avoid:** Using に when you mean で (e.g., *I eat *at* the restaurant* → レストラン**で**食べます).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:24:40Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n5-polite-requests",
+      "topicId": "n5-polite-requests",
+      "jlpt": "N5",
+      "title": "Polite Requests & Ordering: 〜をください / 〜お願いします",
+      "titleJp": "丁寧な注文とお願い",
+      "summary": "Order food, buy tickets, and ask for help politely.",
+      "grammarFocus": [
+        "〜をください",
+        "〜お願いします",
+        "〜はありますか"
+      ],
+      "relatedScenarioIds": [
+        "restaurant",
+        "konbini",
+        "shopping"
+      ],
+      "estimatedMinutes": 10,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "### Making Polite Requests\nTo ask for things politely in Japanese, use **〜をください (〜をください)** or **〜お願いします (〜をお願いします)**. Both are polite but 〜をください is more formal.\n\n- **〜をください (〜をください)**: More common in shops, restaurants, or when asking for something specific. Literally means \"give me ~\".\n- **〜お願いします (〜をお願いします)**: Softer and more casual. Often used with services or when making a request rather than a direct purchase. Literally means \"please ~\".\n\nAlso important is **〜はありますか (〜はありますか)** which means \"Do you have ~?\" and is used to inquire about availability.\n\nExample patterns:\n- **お茶をください (おちゃをください)**: Give me tea.\n- **切符をお願いします (きっぷをお願いします)**: Please give me a ticket.\n- **英語のメニューはありますか (えいごのめにゅーはありますか)**: Do you have an English menu?",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Here are common travel scenarios where you’ll use these phrases:",
+          "examples": [
+            {
+              "jp": "お水をください。",
+              "reading": "おみずをください。",
+              "en": "Give me water, please.",
+              "note": "Use for ordering drinks in restaurants or asking for water in general."
+            },
+            {
+              "jp": "京都駅行きの切符をお願いします。",
+              "reading": "きょうとえきいきのきっぷをお願いします。",
+              "en": "Please give me a ticket to Kyoto Station.",
+              "note": "Use when buying train tickets. Specify the destination clearly."
+            },
+            {
+              "jp": "英語の地図はありますか？",
+              "reading": "えいごのちずはありますか？",
+              "en": "Do you have an English map?",
+              "note": "Use to ask for assistance in tourist information centers or hotels."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Try completing this phrase for ordering food:",
+          "examples": [],
+          "check": {
+            "prompt": "I'd like a ramen.",
+            "hint": "Use ラーメンをください or ラーメンをお願いします.",
+            "sampleAnswerJp": "ラーメンをください。",
+            "sampleAnswerReading": "らーめんをください。",
+            "sampleAnswerEn": "Give me ramen, please.",
+            "explanation": "Both ラーメンをください and ラーメンをお願いします are correct, but ラーメンをください is slightly more formal."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- Use **〜をください** for formal requests (shops, restaurants).\n- Use **〜をお願いします** for softer, casual requests (services).\n- Use **〜はありますか** to ask about availability.\n- Avoid using plain **〜ください** with strangers—it’s too direct.",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:24:58Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n5-adjectives-tense",
+      "topicId": "n5-adjectives-tense",
+      "jlpt": "N5",
+      "title": "Describing Things: い & な Adjectives + Past/Negative",
+      "titleJp": "形容詞と過去・否定",
+      "summary": "Describe prices, sizes, tastes, and hotel rooms naturally.",
+      "grammarFocus": [
+        "い-adjectives",
+        "な-adjectives",
+        "〜かったです",
+        "〜じゃありません"
+      ],
+      "relatedScenarioIds": [
+        "shopping",
+        "hotel",
+        "restaurant"
+      ],
+      "estimatedMinutes": 12,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "Learn to describe things using **い-adjectives** (e.g., 高い *takai* - expensive) and **な-adjectives** (e.g., 便利 *benri* - convenient). Also, practice expressing past states with **〜かったです** (*~katta desu* - was/were) and negations with **〜じゃありません** (*~ja arimasen* - is not/are not).\n\n### Adjective Types\n- **い-adjectives** change form (e.g., 高い *takai* → より高い *yori takai* - more expensive).\n- **な-adjectives** stay the same (e.g., 便利 *benri* → 非常に便利 *hijō ni benri* - very convenient).\n\n### Past & Negative Forms\n- **〜かったです** (e.g., 高かったです *takakatta desu* - was expensive).\n- **〜じゃありません** (e.g., 高くありません *takaku arimasen* - is not expensive).",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Practice describing prices, sizes, and convenience in travel situations.",
+          "examples": [
+            {
+              "jp": "このホテルは高いです。",
+              "reading": "このホテルはたかいです。",
+              "en": "This hotel is expensive.",
+              "note": "い-adjective + です (desu)"
+            },
+            {
+              "jp": "昨日の弁当は美味しかったです。",
+              "reading": "きのうのべんとうはおいしかったです。",
+              "en": "The bento box yesterday was delicious.",
+              "note": "な-adjective + かったです (katta desu)"
+            },
+            {
+              "jp": "この駅は東京駅じゃありません。",
+              "reading": "このえきはとうきょうえきじゃありません。",
+              "en": "This station is not Tokyo Station.",
+              "note": "〜じゃありません (ja arimasen) for negation"
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Try translating this travel phrase: \"The ramen was cheap yesterday.\"",
+          "examples": [],
+          "check": {
+            "prompt": "昨日のラーメンは安かったです。",
+            "hint": "Use かったです (katta desu) for past tense.",
+            "sampleAnswerJp": "昨日のラーメンは安かったです。",
+            "sampleAnswerReading": "きのうのラーメンはやすかったです。",
+            "sampleAnswerEn": "The ramen was cheap yesterday.",
+            "explanation": "「安い」 (yasui - cheap) is an い-adjective, so it becomes 「安かった」 (yasukatta) in the past tense."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- **い-adjectives** change form in past/negative (e.g., 高い → 高かった *takakatta*).\n- **な-adjectives** stay the same (e.g., 便利 → 便利だった *benri atta*).\n- Avoid confusing **〜じゃありません** (is not) with **〜ありません** (don't have).\n- Practice using both adjective types in travel descriptions (prices, sizes, tastes).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:25:19Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n4-te-form-flow",
+      "topicId": "n4-te-form-flow",
+      "jlpt": "N4",
+      "title": "て-Form Power Pack: Requests, Permission & Chaining",
+      "titleJp": "て形の活用（依頼・許可・接続）",
+      "summary": "Use 〜てください, 〜てもいいですか, and action sequences.",
+      "grammarFocus": [
+        "〜てください",
+        "〜てもいいですか",
+        "〜てから",
+        "〜ています"
+      ],
+      "relatedScenarioIds": [
+        "hotel",
+        "shopping",
+        "directions"
+      ],
+      "estimatedMinutes": 15,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "The **て-form** (て形) is a versatile grammatical structure used for **requests, permission, and chaining actions**.  \n\n### Requests: **〜てください** (〜てください)  \n- Used to politely ask someone to do something.  \n- Equivalent to \"Please + verb\" in English.  \n\n### Permission: **〜てもいいですか** (〜てもいいですか)  \n- Used to ask for permission to do something.  \n- Equivalent to \"Is it okay if I + verb?\" or \"May I + verb?\"  \n\n### Action Sequences: **〜てから** (〜てから) & **〜ています** (〜ています)  \n- **〜てから** (〜てから) connects actions in sequence (\"After + verb, + verb\").  \n- **〜ています** (〜ています) describes an ongoing action after a completed action (\"I am + verb + ing after + verb\").",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Let's see how these patterns work in common travel scenarios.",
+          "examples": [
+            {
+              "jp": "レストランの店員さんに「お水をください」と言います。",
+              "reading": "レストランのてんいんさんに「おみずをください」と言います。",
+              "en": "You say \"Please give me water\" to the restaurant staff.",
+              "note": "Requesting a drink"
+            },
+            {
+              "jp": "ホテルのフロントに「パスポートを預けてもいいですか」と聞きます。",
+              "reading": "ホテルのフロントに「パスポートをあずけてもいいですか」と聞きます。",
+              "en": "You ask the hotel front desk \"Is it okay if I leave my passport here?\"",
+              "note": "Asking for permission"
+            },
+            {
+              "jp": "駅に着いてから、まず切符を買いました。",
+              "reading": "えきについてから、まずきっぷをかいました。",
+              "en": "After arriving at the station, I first bought a ticket.",
+              "note": "Chaining actions in sequence"
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Try translating this travel phrase into Japanese.",
+          "examples": [],
+          "check": {
+            "prompt": "Could you please show me the way to the nearest convenience store?",
+            "hint": "Use 〜てください and the verb 「教える」 (おしえる - to teach/show).",
+            "sampleAnswerJp": "一番近いコンビニまで教えてください。",
+            "sampleAnswerReading": "いちばんちかいコンビニまでおしえてください。",
+            "sampleAnswerEn": "Please show me the way to the nearest convenience store.",
+            "explanation": "「教えてください」 (おしえてください) is the polite request form of 「教える」 (おしえる). 「一番近い」 (いちばんちかい) means \"nearest.\""
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- **〜てください** is for polite requests.  \n- **〜てもいいですか** asks for permission.  \n- **〜てから** and **〜ています** link actions in time.  \n- Avoid confusion between **〜てください** (request) and **〜てしまう** (unintentional action).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:25:39Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n4-desires-plans",
+      "topicId": "n4-desires-plans",
+      "jlpt": "N4",
+      "title": "Expressing Plans & Wants: 〜たい, 〜つもり, 〜てみる",
+      "titleJp": "希望と予定（〜たい・〜つもり・〜てみる）",
+      "summary": "Talk about what you want to eat, try on, or visit.",
+      "grammarFocus": [
+        "〜たいです",
+        "〜つもりです",
+        "〜てみます"
+      ],
+      "relatedScenarioIds": [
+        "restaurant",
+        "shopping",
+        "train-ticket"
+      ],
+      "estimatedMinutes": 14,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "### **Expressing Wants (〜たい)**\n- Use **〜たいです** (〜たいです) to talk about desires or things you want to do. It's the volitional form of the verb.\n- Example: 食べたいです (たべたいです) – I want to eat.\n\n### **Expressing Plans (〜つもり)**\n- Use **〜つもりです** (〜つもりです) to describe intentions or plans. It indicates something you *will* do.\n- Example: 行くつもりです (いくつもりです) – I plan to go.\n\n### **Expressing Trying (〜てみる)**\n- Use **〜てみる** (〜てみる) to show you want to try something, often for the first time.\n- Example: 食べてみます (たべてみます) – I'll try eating it.",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Use these phrases when discussing travel plans with locals or at tourist spots.",
+          "examples": [
+            {
+              "jp": "そのレストランで食べてみたいです。",
+              "reading": "そのれストらんでたべてみたいです。",
+              "en": "I want to try eating at that restaurant.",
+              "note": "**〜てみたい** shows desire to try"
+            },
+            {
+              "jp": "明日、美術館に行くつもりです。",
+              "reading": "あしタ、びじゅつかんにいくつもりです。",
+              "en": "I plan to go to the art museum tomorrow.",
+              "note": "**〜つもり** indicates a definite plan"
+            },
+            {
+              "jp": "新しい着物を着てみたいです。",
+              "reading": "あたらしいきものをきてみたいです。",
+              "en": "I want to try wearing a new kimono.",
+              "note": "**〜てみたい** expresses a wish to experience"
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Translate: \"I want to visit Kyoto next spring.\"",
+          "examples": [],
+          "check": {
+            "prompt": "Translate: \"I want to visit Kyoto next spring.\"",
+            "hint": "Use **〜たいです** + place + **に** (location marker).",
+            "sampleAnswerJp": "来春、京都に行きたいです。",
+            "sampleAnswerReading": "らいしゅん、きょうとにいきたいです。",
+            "sampleAnswerEn": "I want to visit Kyoto next spring.",
+            "explanation": "**来春 (らいしゅん)** means \"next spring.\" **京都 (きょうと)** is Kyoto. **行きたいです (いきたいです)** is the correct form for \"want to go.\""
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- **〜たい** expresses desires (wants).\n- **〜つもり** expresses firm plans.\n- **〜てみる** shows willingness to try something new.\n- Avoid mixing **〜たい** and **〜つもり** – they have different meanings.",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:25:58Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n4-reasons-comparisons",
+      "topicId": "n4-reasons-comparisons",
+      "jlpt": "N4",
+      "title": "Explaining Reasons & Comparing Options: から / ので / ほうが",
+      "titleJp": "理由と比較（から・ので・ほうが）",
+      "summary": "Explain preferences and compare train routes, dishes, or sizes.",
+      "grammarFocus": [
+        "〜から",
+        "〜ので",
+        "AよりBのほうが〜"
+      ],
+      "relatedScenarioIds": [
+        "train-ticket",
+        "shopping",
+        "hotel"
+      ],
+      "estimatedMinutes": 14,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "### Reasoning with **〜から (から)**\n- Indicates a **reason** (cause-and-effect).\n- Often translates to \"because\" or \"since.\"\n\n### Explaining with **〜ので (ので)**\n- More formal than **から**, also indicates **reason**.\n- Translates to \"therefore\" or \"so.\"\n\n### Comparing with **AよりBのほうが〜 (ほうが)**\n- Used to **compare two options** and state a **preference**.\n- Translates to \"A is better than B\" or \"B is preferable to A.\"\n\nExample particles: 切符 (きっぷ), 旅行 (りょこう), 便利 (べんり).",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Let's practice explaining reasons and comparing options in travel scenarios.",
+          "examples": [
+            {
+              "jp": "東京駅から新幹線が便利です。",
+              "reading": "とうきょうえきからしんかんせんがべんりです。",
+              "en": "The Shinkansen is convenient from Tokyo Station.",
+              "note": "**から** shows the starting point (reason for convenience)."
+            },
+            {
+              "jp": "明日、天気が悪いので、美術館に行きます。",
+              "reading": "あした、てんきがわるいので、びじゅつかんにいきます。",
+              "en": "Since the weather is bad tomorrow, I'm going to the art museum.",
+              "note": "**ので** explains the reason for the action."
+            },
+            {
+              "jp": "東京より京都のほうが歴史的な建物が多いです。",
+              "reading": "とうきょうよりきょうとのほうがれきしてきなたてものがおおいです。",
+              "en": "Kyoto has more historical buildings than Tokyo.",
+              "note": "**ほうが** compares Tokyo and Kyoto."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Try translating this travel phrase: \"I'm taking the bus because the train is delayed.\"",
+          "examples": [],
+          "check": {
+            "prompt": "電車が遅れているので、バスに乗ります。",
+            "hint": "Use **ので** for the reason.",
+            "sampleAnswerJp": "電車が遅れているので、バスに乗ります。",
+            "sampleAnswerReading": "でんしゃがおくれているので、ばすにのります。",
+            "sampleAnswerEn": "I'm taking the bus because the train is delayed.",
+            "explanation": "**ので** connects the reason (train delay) to the action (taking the bus)."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- **から** is casual for reasons.\n- **ので** is formal for reasons.\n- **ほうが** compares two things.\n- Avoid mixing **から** and **ので** in the same sentence (redundant).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:26:16Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n4-potential-problems",
+      "topicId": "n4-potential-problems",
+      "jlpt": "N4",
+      "title": "Problem-Solving & Giving/Receiving: られる, 〜てくれますか",
+      "titleJp": "可能形と授受表現",
+      "summary": "Ask if something is possible and request favors politely.",
+      "grammarFocus": [
+        "potential form",
+        "〜てくれますか",
+        "〜ていただけますか"
+      ],
+      "relatedScenarioIds": [
+        "hotel",
+        "konbini",
+        "directions"
+      ],
+      "estimatedMinutes": 15,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "### **Possible Actions (られる)**\n- Use られる to express ability or possibility. E.g., 私は日本語が話せます (Watashi wa Nihongo ga hanasemasu) – I can speak Japanese.\n\n### **Requesting Favors (〜てくれますか / 〜ていただけますか)**\n- Use 〜てくれますか (casual) or 〜ていただけますか (polite) to ask someone to do something for you.\n- The verb changes to its dictionary form before adding 〜て.\n\n### **Politeness Levels**\n- Use **〜てください** for direct requests (less polite).\n- Use **〜てくれますか** for casual favors (friends, family).\n- Use **〜ていただけますか** for polite requests (strangers, superiors).",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Here are three travel scenarios using these patterns:",
+          "examples": [
+            {
+              "jp": "駅までタクシーを呼んでくれますか？",
+              "reading": "えきまでたくしをよんでくれますか？",
+              "en": "Can you call a taxi to the station?",
+              "note": "Uses くれますか (casual request)"
+            },
+            {
+              "jp": "荷物を預けていただけますか？",
+              "reading": "にものあずけていただけますか？",
+              "en": "Can you hold my luggage?",
+              "note": "Uses いただけますか (polite request)"
+            },
+            {
+              "jp": "このレストラン、予約してくれますか？",
+              "reading": "このれすとらん、よやくしてくれますか？",
+              "en": "Can you make a reservation at this restaurant?",
+              "note": "Uses くれますか (casual request)"
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Try asking if someone can help with directions.",
+          "examples": [],
+          "check": {
+            "prompt": "Can you show me the way to the nearest subway station?",
+            "hint": "Use 〜てくれますか and the verb 見る (miru - to see/show).",
+            "sampleAnswerJp": "最寄りの駅まで教えてくれますか？",
+            "sampleAnswerReading": "ついちかのえきまでおしえてくれますか？",
+            "sampleAnswerEn": "Can you show me the way to the nearest station?",
+            "explanation": "The verb 教える (oshieru - to teach/show) is used with 〜てくれますか for a casual request."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- Use られる for ability (e.g., 話せます – can speak).\n- Use 〜てくれますか (casual) or 〜ていただけますか (polite) for favors.\n- Avoid mixing politeness levels (e.g., don't say 〜てくださいます).\n- Remember to use dictionary form before 〜て.",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:26:35Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n3-conditionals",
+      "topicId": "n3-conditionals",
+      "jlpt": "N3",
+      "title": "Conditionals in Real Life: 〜たら, 〜ば, 〜なら, 〜と",
+      "titleJp": "条件表現の使い分け",
+      "summary": "Choose the right conditional for directions, recommendations, and rules.",
+      "grammarFocus": [
+        "〜たら",
+        "〜ば",
+        "〜なら",
+        "〜と"
+      ],
+      "relatedScenarioIds": [
+        "directions",
+        "train-ticket",
+        "shopping"
+      ],
+      "estimatedMinutes": 16,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "Japanese conditionals (条件表現) express 'if' scenarios. The choice depends on **certainty** and **formality**.\n\n### Key Differences:\n- **〜たら (〜tara)**: General, often used in **hypothetical** or **future** scenarios. (たる)\n- **〜ば (〜ba)**: More **formal**, often used in **written language** or **rules**. (ば)\n- **〜なら (〜nara)**: Indicates **present/future possibility** and is **neutral**. (なら)\n- **〜と (〜to)**: Used for **habitual actions** or **immediate reactions**.\n\n### Usage Notes:\n- **〜たら** is the most common for everyday speech.\n- **〜ば** sounds stiff in casual settings.\n- **〜なら** is useful for giving **advice**.\n- **〜と** is often used in **idioms** and **short responses**.",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Here’s how to use conditionals in travel situations:",
+          "examples": [
+            {
+              "jp": "東京駅に着いたら、タクシーを拾いましょう。",
+              "reading": "とうきょうえきについたら、たくしーをとりましょう。",
+              "en": "If we arrive at Tokyo Station, let's grab a taxi.",
+              "note": "**〜たら** is natural for future plans."
+            },
+            {
+              "jp": "もし雨が降れば、傘を持って行きましょう。",
+              "reading": "もしあめがふれば、かさをもっていきましょう。",
+              "en": "If it rains, let's take an umbrella.",
+              "note": "**〜ば** is common in weather-related advice."
+            },
+            {
+              "jp": "もし時間があったら、美術館に行きましょう。",
+              "reading": "もしじかんがあったら、びじゅつかんにいきましょう。",
+              "en": "If we have time, let's go to the art museum.",
+              "note": "**〜たら** works here, but **〜なら** is also possible."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Complete this sentence for a travel scenario:",
+          "examples": [],
+          "check": {
+            "prompt": "If the train is delayed, I will…",
+            "hint": "Use **〜たら** for a natural response.",
+            "sampleAnswerJp": "電車が遅れたら、次の電車に乗ります。",
+            "sampleAnswerReading": "でんしゃがおくれたら、つぎのでんしゃにのります。",
+            "sampleAnswerEn": "If the train is delayed, I will take the next train.",
+            "explanation": "**〜たら** is perfect for this realistic scenario."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- Use **〜たら** for most casual situations.\n- **〜ば** is formal; avoid in daily speech.\n- **〜なら** is good for advice.\n- **〜と** is for habits or quick reactions.\n\nAvoid mixing up **〜たら** and **〜ば** in spoken language.",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:26:55Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n3-nuance-softening",
+      "topicId": "n3-nuance-softening",
+      "jlpt": "N3",
+      "title": "Softening & Nuance: 〜のですが, 〜ようです, 〜わけ",
+      "titleJp": "配慮と推量の表現",
+      "summary": "Sound natural and polite when asking questions or explaining issues.",
+      "grammarFocus": [
+        "〜のですが",
+        "〜ようです",
+        "〜はずです",
+        "〜わけ"
+      ],
+      "relatedScenarioIds": [
+        "hotel",
+        "train-ticket",
+        "restaurant"
+      ],
+      "estimatedMinutes": 16,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "These expressions add **softening** and **nuance** to your speech. ### Key Functions\n- **〜のですが (no desu ga)**: A polite way to introduce a question or issue.\n- **〜ようです (yō desu)**: Indicates **assumption** or **appearance** (looks like…).\n- **〜はずです (hazu desu)**: Expresses **certainty based on logic** (should be…).\n- **〜わけ (wake)**: Used in negative sentences to mean **there's no way** (can't be…).\nExample: 今、雨が降り**よう**です。(Ima, ame ga furiyō desu.) - It looks like it's raining now.",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Practice using these in common travel situations.",
+          "examples": [
+            {
+              "jp": "すみません、東京駅までのバスはどこ**のですが**？",
+              "reading": "すみません、とうきょうえきまでのばすはどこ**のですが**？",
+              "en": "Excuse me, where is the bus to Tokyo Station?",
+              "note": "Softens the question."
+            },
+            {
+              "jp": "このホテル、予約**はず**です。",
+              "reading": "このホテル、よやく**はず**です。",
+              "en": "I should have a reservation at this hotel.",
+              "note": "Expresses logical expectation."
+            },
+            {
+              "jp": "すみません、この切符は使え**よう**です。",
+              "reading": "すみません、このきっぷはつかえ**よう**です。",
+              "en": "Excuse me, I think this ticket is usable.",
+              "note": "Indicates assumption."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Complete this sentence: \"すみません、空港までのバスはまだ来な**いわけ**ですか？\"",
+          "examples": [],
+          "check": {
+            "prompt": "Complete the sentence: 'Excuse me, the bus to the airport hasn't arrived yet, **there's no way** it has, right?'",
+            "hint": "Use **わけ** to express impossibility.",
+            "sampleAnswerJp": "すみません、空港までのバスはまだ来な**いわけ**ですか？",
+            "sampleAnswerReading": "すみません、くうこうまでのばすはまだこな**いわけ**ですか？",
+            "sampleAnswerEn": "Excuse me, the bus to the airport hasn't arrived yet, there's no way it has, right?",
+            "explanation": "**わけ** is used in negative sentences to emphasize that something is impossible or highly unlikely."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- Use **〜のですが** for polite questions.\n- **〜ようです** shows assumption, **〜はずです** shows expectation.\n- **〜わけ** is for negative impossibility.\n- Avoid mixing up **〜はず** (expectation) and **〜よう** (appearance).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:27:14Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n3-passive-causative",
+      "topicId": "n3-passive-causative",
+      "jlpt": "N3",
+      "title": "Passive & Causative-Passive: 〜られる / 〜させられる",
+      "titleJp": "受身と使役受身",
+      "summary": "Understand announcements, wait times, and polite service phrasing.",
+      "grammarFocus": [
+        "passive 〜られる",
+        "causative 〜させる",
+        "〜させていただけますか"
+      ],
+      "relatedScenarioIds": [
+        "hotel",
+        "restaurant",
+        "konbini"
+      ],
+      "estimatedMinutes": 18,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "### Passive Voice (〜られる)\n- Used for actions *received* (e.g., being told, being served).\n- **Pattern**: Verb stem + られる (e.g., 見る → 見られる *to be seen*).\n\n### Causative-Passive (〜させられる)\n- Expresses actions *caused to be done* by someone else.\n- **Pattern**: Causative verb (〜させる) + passive ending (〜られる) (e.g., 食べさせる → 食べさせられる *to be made to eat*).\n\n### Polite Requests (〜させていただけますか)\n- A very polite way to ask permission or request an action.\n- **Pattern**: Verb stem + させて + いただけますか (e.g., 見させていただけますか *May I be allowed to see?*).",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Here are common travel scenarios using passive and causative-passive forms.",
+          "examples": [
+            {
+              "jp": "駅でアナウンスがされました。",
+              "reading": "えきであなのんすがされました。",
+              "en": "An announcement was made at the station.",
+              "note": "Passive of する (to do)."
+            },
+            {
+              "jp": "お客様は部屋に案内されます。",
+              "reading": "おかきゃくさまはへやにあんないされます。",
+              "en": "Customers are guided to their room.",
+              "note": "Passive of 導く (to guide)."
+            },
+            {
+              "jp": "荷物は預かりさせてもらいます。",
+              "reading": "にもつはあずかりさせてもらいます。",
+              "en": "Your luggage will be held for you (lit. I will be allowed to have your luggage held).",
+              "note": "Causative-passive of 預かる (to hold luggage)."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Complete this request at a hotel front desk.",
+          "examples": [],
+          "check": {
+            "prompt": "Ask politely if you can be shown to your room.",
+            "hint": "Use 部屋 (へや) + 見せる (to show) + passive + polite request.",
+            "sampleAnswerJp": "部屋を見せていただけますか。",
+            "sampleAnswerReading": "へやを見せていただけますか。",
+            "sampleAnswerEn": "May I be shown to my room?",
+            "explanation": "The passive-polite form is used for a very courteous request."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- Passive (〜られる) is for received actions.\n- Causative-passive (〜させられる) is for actions done by someone else.\n- Avoid confusing with active voice (e.g., 見る vs. 見られる).\n- Use 〜させていただけますか for polite requests.",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:27:32Z",
+      "source": "ollama"
+    },
+    {
+      "id": "lesson-n3-keigo-service",
+      "topicId": "n3-keigo-service",
+      "jlpt": "N3",
+      "title": "Service Keigo Decoder: 尊敬語 & 謙譲語 in Shops & Hotels",
+      "titleJp": "接客敬語の理解と対応",
+      "summary": "Understand what staff say to you and respond smoothly.",
+      "grammarFocus": [
+        "いらっしゃいます",
+        "お〜になります",
+        "いたします",
+        "ございます"
+      ],
+      "relatedScenarioIds": [
+        "hotel",
+        "konbini",
+        "train-ticket",
+        "shopping"
+      ],
+      "estimatedMinutes": 18,
+      "steps": [
+        {
+          "id": "step-concept",
+          "title": "Core Concept",
+          "kind": "concept",
+          "markdown": "Service keigo (接客敬語) uses **honorifics** to show respect to customers. Two main types: **尊敬語 (sonkeigo)** - respecting *them* (staff), and **謙譲語 (kenjougo)** - humbling *yourself* (customer).\n\n### Key Patterns:\n- **いらっしゃいます** (irassharimasu) - Polite form of *iru* (to be) for guests/customers.\n- **お〜になります** (o〜 ni narimasu) - Prefixing *o-* and using *narimasu* (become) for customer actions.\n- **いたします** (itashimasu) - Humble form of *suru* (to do) for your actions.\n- **ございます** (gozaimasu) - Polite form of *aru* (to be) for objects/nouns.",
+          "examples": [],
+          "check": null
+        },
+        {
+          "id": "step-examples",
+          "title": "Guided Examples",
+          "kind": "examples",
+          "markdown": "Listen for these phrases in shops and hotels.",
+          "examples": [
+            {
+              "jp": "お客様はいらっしゃいますか？",
+              "reading": "おかきさまはいらっしゃいますか？",
+              "en": "Are there any customers?",
+              "note": "Using いらっしゃいます for customers."
+            },
+            {
+              "jp": "お茶をお持ちになりますか？",
+              "reading": "おちゃをおもちいになりますか？",
+              "en": "Would you like me to bring tea?",
+              "note": "お〜になります humbles the customer's action."
+            },
+            {
+              "jp": "ご予約をいたします。",
+              "reading": "ごよやくをいたします。",
+              "en": "I will make a reservation for you.",
+              "note": "いたします humbles your action."
+            }
+          ],
+          "check": null
+        },
+        {
+          "id": "step-practice",
+          "title": "Interactive Check",
+          "kind": "practice",
+          "markdown": "Complete this hotel check-in phrase: 'We have your reservation. Would you like me to **______** your luggage?'",
+          "examples": [],
+          "check": {
+            "prompt": "Complete the sentence with the correct humble form.",
+            "hint": "Use the humble verb for 'to carry'.",
+            "sampleAnswerJp": "お荷物をお持ちいたします。",
+            "sampleAnswerReading": "おにものをおもちいたします。",
+            "sampleAnswerEn": "I will carry your luggage.",
+            "explanation": "お持ちい becomes お持ちいたします to humble your action (carrying)."
+          }
+        },
+        {
+          "id": "step-summary",
+          "title": "Wrap-Up & Takeaways",
+          "kind": "summary",
+          "markdown": "- Use いらっしゃいます for customers, not staff.\n- Remember お〜になります for customer actions.\n- Use いたします for your actions, not *their* actions.\n- Avoid plain *suru* when offering service (use いたします).",
+          "examples": [],
+          "check": null
+        }
+      ],
+      "model": "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
+      "reviewModel": null,
+      "generatedAt": "2026-12-22T02:27:49Z",
+      "source": "ollama"
+    }
+  ]
+}

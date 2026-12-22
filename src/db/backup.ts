@@ -156,6 +156,10 @@ export async function importBackupJson(
       typeof rawSettings.autoPlayAudio === 'boolean'
         ? rawSettings.autoPlayAudio
         : DEFAULT_SETTINGS.autoPlayAudio,
+    useBrowserTts:
+      typeof rawSettings.useBrowserTts === 'boolean'
+        ? rawSettings.useBrowserTts
+        : DEFAULT_SETTINGS.useBrowserTts,
     speechRate:
       typeof rawSettings.speechRate === 'number' &&
       Number.isFinite(rawSettings.speechRate) &&

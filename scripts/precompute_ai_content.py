@@ -46,6 +46,141 @@ PREFERRED_MODELS = [
     "qwen3:14b",
 ]
 
+LESSON_BLUEPRINTS: list[dict[str, Any]] = [
+    {
+        "id": "lesson-n5-particles-core",
+        "topicId": "n5-particles-core",
+        "jlpt": "N5",
+        "title": "Core Sentence Glue: は, が, を, の",
+        "titleJp": "基本の助詞（は・が・を・の）",
+        "summary": "Master topic vs. subject, direct objects, and possession.",
+        "grammarFocus": ["は (topic)", "が (subject)", "を (object)", "の (possessive)"],
+        "relatedScenarioIds": ["train-ticket", "restaurant"],
+        "estimatedMinutes": 10,
+    },
+    {
+        "id": "lesson-n5-places-movement",
+        "topicId": "n5-places-movement",
+        "jlpt": "N5",
+        "title": "Places & Movement: に, で, へ, から, まで",
+        "titleJp": "場所と移動（に・で・へ・から・まで）",
+        "summary": "Navigate stations, shops, and destinations with confidence.",
+        "grammarFocus": ["に (destination/location)", "で (action place)", "へ (direction)", "から〜まで"],
+        "relatedScenarioIds": ["train-ticket", "directions"],
+        "estimatedMinutes": 12,
+    },
+    {
+        "id": "lesson-n5-polite-requests",
+        "topicId": "n5-polite-requests",
+        "jlpt": "N5",
+        "title": "Polite Requests & Ordering: 〜をください / 〜お願いします",
+        "titleJp": "丁寧な注文とお願い",
+        "summary": "Order food, buy tickets, and ask for help politely.",
+        "grammarFocus": ["〜をください", "〜お願いします", "〜はありますか"],
+        "relatedScenarioIds": ["restaurant", "konbini", "shopping"],
+        "estimatedMinutes": 10,
+    },
+    {
+        "id": "lesson-n5-adjectives-tense",
+        "topicId": "n5-adjectives-tense",
+        "jlpt": "N5",
+        "title": "Describing Things: い & な Adjectives + Past/Negative",
+        "titleJp": "形容詞と過去・否定",
+        "summary": "Describe prices, sizes, tastes, and hotel rooms naturally.",
+        "grammarFocus": ["い-adjectives", "な-adjectives", "〜かったです", "〜じゃありません"],
+        "relatedScenarioIds": ["shopping", "hotel", "restaurant"],
+        "estimatedMinutes": 12,
+    },
+    {
+        "id": "lesson-n4-te-form-flow",
+        "topicId": "n4-te-form-flow",
+        "jlpt": "N4",
+        "title": "て-Form Power Pack: Requests, Permission & Chaining",
+        "titleJp": "て形の活用（依頼・許可・接続）",
+        "summary": "Use 〜てください, 〜てもいいですか, and action sequences.",
+        "grammarFocus": ["〜てください", "〜てもいいですか", "〜てから", "〜ています"],
+        "relatedScenarioIds": ["hotel", "shopping", "directions"],
+        "estimatedMinutes": 15,
+    },
+    {
+        "id": "lesson-n4-desires-plans",
+        "topicId": "n4-desires-plans",
+        "jlpt": "N4",
+        "title": "Expressing Plans & Wants: 〜たい, 〜つもり, 〜てみる",
+        "titleJp": "希望と予定（〜たい・〜つもり・〜てみる）",
+        "summary": "Talk about what you want to eat, try on, or visit.",
+        "grammarFocus": ["〜たいです", "〜つもりです", "〜てみます"],
+        "relatedScenarioIds": ["restaurant", "shopping", "train-ticket"],
+        "estimatedMinutes": 14,
+    },
+    {
+        "id": "lesson-n4-reasons-comparisons",
+        "topicId": "n4-reasons-comparisons",
+        "jlpt": "N4",
+        "title": "Explaining Reasons & Comparing Options: から / ので / ほうが",
+        "titleJp": "理由と比較（から・ので・ほうが）",
+        "summary": "Explain preferences and compare train routes, dishes, or sizes.",
+        "grammarFocus": ["〜から", "〜ので", "AよりBのほうが〜"],
+        "relatedScenarioIds": ["train-ticket", "shopping", "hotel"],
+        "estimatedMinutes": 14,
+    },
+    {
+        "id": "lesson-n4-potential-problems",
+        "topicId": "n4-potential-problems",
+        "jlpt": "N4",
+        "title": "Problem-Solving & Giving/Receiving: られる, 〜てくれますか",
+        "titleJp": "可能形と授受表現",
+        "summary": "Ask if something is possible and request favors politely.",
+        "grammarFocus": ["potential form", "〜てくれますか", "〜ていただけますか"],
+        "relatedScenarioIds": ["hotel", "konbini", "directions"],
+        "estimatedMinutes": 15,
+    },
+    {
+        "id": "lesson-n3-conditionals",
+        "topicId": "n3-conditionals",
+        "jlpt": "N3",
+        "title": "Conditionals in Real Life: 〜たら, 〜ば, 〜なら, 〜と",
+        "titleJp": "条件表現の使い分け",
+        "summary": "Choose the right conditional for directions, recommendations, and rules.",
+        "grammarFocus": ["〜たら", "〜ば", "〜なら", "〜と"],
+        "relatedScenarioIds": ["directions", "train-ticket", "shopping"],
+        "estimatedMinutes": 16,
+    },
+    {
+        "id": "lesson-n3-nuance-softening",
+        "topicId": "n3-nuance-softening",
+        "jlpt": "N3",
+        "title": "Softening & Nuance: 〜のですが, 〜ようです, 〜わけ",
+        "titleJp": "配慮と推量の表現",
+        "summary": "Sound natural and polite when asking questions or explaining issues.",
+        "grammarFocus": ["〜のですが", "〜ようです", "〜はずです", "〜わけ"],
+        "relatedScenarioIds": ["hotel", "train-ticket", "restaurant"],
+        "estimatedMinutes": 16,
+    },
+    {
+        "id": "lesson-n3-passive-causative",
+        "topicId": "n3-passive-causative",
+        "jlpt": "N3",
+        "title": "Passive & Causative-Passive: 〜られる / 〜させられる",
+        "titleJp": "受身と使役受身",
+        "summary": "Understand announcements, wait times, and polite service phrasing.",
+        "grammarFocus": ["passive 〜られる", "causative 〜させる", "〜させていただけますか"],
+        "relatedScenarioIds": ["hotel", "restaurant", "konbini"],
+        "estimatedMinutes": 18,
+    },
+    {
+        "id": "lesson-n3-keigo-service",
+        "topicId": "n3-keigo-service",
+        "jlpt": "N3",
+        "title": "Service Keigo Decoder: 尊敬語 & 謙譲語 in Shops & Hotels",
+        "titleJp": "接客敬語の理解と対応",
+        "summary": "Understand what staff say to you and respond smoothly.",
+        "grammarFocus": ["いらっしゃいます", "お〜になります", "いたします", "ございます"],
+        "relatedScenarioIds": ["hotel", "konbini", "train-ticket", "shopping"],
+        "estimatedMinutes": 18,
+    },
+]
+
 JLPT_LEVELS = ["N5", "N4", "N3"]
 DEFAULT_DECKS = ["n5_travel", "n4_travel", "n3_travel"]
 
@@ -343,7 +478,13 @@ class OllamaClient:
                 content = msg.get("content")
                 if content:
                     chunks.append(content)
+                    if getattr(self, "stream_tokens", False):
+                        sys.stdout.write(content)
+                        sys.stdout.flush()
                 if chunk.get("done"):
+                    if getattr(self, "stream_tokens", False):
+                        sys.stdout.write("\n")
+                        sys.stdout.flush()
                     eval_count = int(chunk.get("eval_count") or 0)
                     break
 
@@ -1430,6 +1571,15 @@ def rebuild_manifest(out_dir: Path) -> None:
                 if entry.get("reviewModel"):
                     models_used.add(str(entry["reviewModel"]))
 
+    lessons_data = load_json_if_exists(out_dir / "lessons.json") or {}
+    lessons = lessons_data.get("lessons") if isinstance(lessons_data, dict) else []
+    lessons = lessons if isinstance(lessons, list) else []
+    for lesson in lessons:
+        if lesson.get("model"):
+            models_used.add(str(lesson["model"]))
+        if lesson.get("reviewModel"):
+            models_used.add(str(lesson["reviewModel"]))
+
     manifest = {
         "version": 1,
         "updatedAt": utc_now_iso(),
@@ -1439,6 +1589,7 @@ def rebuild_manifest(out_dir: Path) -> None:
             "treeNodes": tree_nodes,
             "enrichedChoices": enriched_choices,
             "sampleDialogues": len(dialogues),
+            "lessons": len(lessons),
             "grammarByDeck": grammar_by_deck,
         },
     }
@@ -1563,7 +1714,147 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         action="store_true",
         help="Print plan without calling Ollama or writing data",
     )
+    parser.add_argument(
+        "--stream-tokens",
+        action="store_true",
+        help="Print every generated token to stdout in real time",
+    )
     return parser.parse_args(argv)
+
+
+def run_lessons_task(
+    client: OllamaClient,
+    model: str,
+    review_model: str | None,
+    out_dir: Path,
+    levels: list[str],
+    args: argparse.Namespace,
+) -> None:
+    out_path = out_dir / "lessons.json"
+    existing_data = load_json_if_exists(out_path) or {}
+    existing_list = existing_data.get("lessons") if isinstance(existing_data, dict) else []
+    by_id: dict[str, dict[str, Any]] = {}
+    if isinstance(existing_list, list):
+        for item in existing_list:
+            if isinstance(item, dict) and item.get("id"):
+                by_id[str(item["id"])] = item
+
+    targets = [bp for bp in LESSON_BLUEPRINTS if bp["jlpt"] in levels]
+    print(f"\n[lessons] {len(targets)} lesson blueprints for levels {', '.join(levels)}", flush=True)
+
+    system_prompt = (
+        "You are a precise Japanese language curriculum author for English-speaking travelers.\n"
+        "Output ONLY a single valid JSON object. No markdown fences, no commentary, no extra text."
+    )
+
+    for idx, bp in enumerate(targets, 1):
+        lesson_id = bp["id"]
+        existing = by_id.get(lesson_id)
+        if existing and not args.overwrite and existing.get("source") == "ollama":
+            print(f"  [{idx}/{len(targets)}] {lesson_id} (skip: already generated)", flush=True)
+            continue
+
+        if args.dry_run:
+            print(f"  [{idx}/{len(targets)}] {lesson_id} (dry-run)", flush=True)
+            continue
+
+        user_prompt = (
+            f"Create a structured 4-step Japanese lesson for JLPT {bp['jlpt']} travelers.\n"
+            f"Title: {bp['title']} ({bp['titleJp']})\n"
+            f"Summary: {bp['summary']}\n"
+            f"Grammar focus: {', '.join(bp['grammarFocus'])}\n\n"
+            "Return ONLY valid JSON matching this exact schema:\n"
+            "{\n"
+            '  "steps": [\n'
+            '    {\n'
+            '      "id": "step-concept",\n'
+            '      "title": "Core Concept",\n'
+            '      "kind": "concept",\n'
+            '      "markdown": "Clear English explanation with ### headings, - bullets, **bold** patterns, and hiragana readings in parentheses after kanji e.g. 切符 (きっぷ).",\n'
+            '      "examples": [],\n'
+            '      "check": null\n'
+            '    },\n'
+            '    {\n'
+            '      "id": "step-examples",\n'
+            '      "title": "Guided Examples",\n'
+            '      "kind": "examples",\n'
+            '      "markdown": "Short intro to the travel examples.",\n'
+            '      "examples": [\n'
+            '        {"jp": "Japanese sentence", "reading": "full hiragana/katakana reading", "en": "English translation", "note": "brief grammar note"}\n'
+            '      ],\n'
+            '      "check": null\n'
+            '    },\n'
+            '    {\n'
+            '      "id": "step-practice",\n'
+            '      "title": "Interactive Check",\n'
+            '      "kind": "practice",\n'
+            '      "markdown": "Try translating or completing this travel phrase.",\n'
+            '      "examples": [],\n'
+            '      "check": {\n'
+            '        "prompt": "English prompt for the learner to say in Japanese",\n'
+            '        "hint": "short grammar hint",\n'
+            '        "sampleAnswerJp": "Natural Japanese answer",\n'
+            '        "sampleAnswerReading": "hiragana/katakana reading",\n'
+            '        "sampleAnswerEn": "English translation",\n'
+            '        "explanation": "Why this answer works"\n'
+            '      }\n'
+            '    },\n'
+            '    {\n'
+            '      "id": "step-summary",\n'
+            '      "title": "Wrap-Up & Takeaways",\n'
+            '      "kind": "summary",\n'
+            '      "markdown": "Concise bullet summary of key patterns and common mistakes to avoid.",\n'
+            '      "examples": [],\n'
+            '      "check": null\n'
+            '    }\n'
+            "  ]\n"
+            "}\n"
+            "Include 3 realistic travel examples in step-examples. Keep JSON strictly valid."
+        )
+
+        print(f"  [{idx}/{len(targets)}] Generating {lesson_id} ...", flush=True)
+        t0 = time.time()
+        def _validate_lesson(d: Any) -> dict[str, Any]:
+            if not isinstance(d, dict) or not isinstance(d.get("steps"), list) or len(d["steps"]) < 3:
+                raise ValueError("Expected JSON object with at least 3 steps")
+            return d
+
+        raw = client.chat_json(
+            model=model,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            schema="json",
+            validator=_validate_lesson,
+            think=False if args.think == "off" else (True if args.think == "on" else None),
+        )
+        steps = raw.get("steps") if isinstance(raw, dict) else None
+        if not isinstance(steps, list) or len(steps) < 3:
+            raise RuntimeError(f"Invalid steps returned for {lesson_id}: {raw}")
+
+        by_id[lesson_id] = {
+            "id": lesson_id,
+            "topicId": bp["topicId"],
+            "jlpt": bp["jlpt"],
+            "title": bp["title"],
+            "titleJp": bp["titleJp"],
+            "summary": bp["summary"],
+            "grammarFocus": bp["grammarFocus"],
+            "relatedScenarioIds": bp["relatedScenarioIds"],
+            "estimatedMinutes": bp["estimatedMinutes"],
+            "steps": steps,
+            "model": model,
+            "reviewModel": review_model,
+            "generatedAt": utc_now_iso(),
+            "source": "ollama",
+        }
+        ordered = [by_id[b["id"]] for b in LESSON_BLUEPRINTS if b["id"] in by_id]
+        atomic_write_json(
+            out_path,
+            {"version": 1, "updatedAt": utc_now_iso(), "lessons": ordered},
+        )
+        print(f"    -> saved {lesson_id} ({len(steps)} steps) in {time.time() - t0:.1f}s", flush=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1572,9 +1863,9 @@ def main(argv: list[str] | None = None) -> int:
 
     raw_tasks = [t.strip().lower() for t in args.tasks.split(",") if t.strip()]
     if "all" in raw_tasks:
-        tasks = ["trees", "intents", "samples", "grammar"]
+        tasks = ["trees", "intents", "samples", "grammar", "lessons"]
     else:
-        valid_tasks = {"trees", "intents", "samples", "grammar"}
+        valid_tasks = {"trees", "intents", "samples", "grammar", "lessons"}
         unknown = [t for t in raw_tasks if t not in valid_tasks]
         if unknown:
             print(f"Unknown tasks: {', '.join(unknown)}", file=sys.stderr)
@@ -1610,6 +1901,7 @@ def main(argv: list[str] | None = None) -> int:
         temperature=args.temperature,
         timeout=args.timeout,
     )
+    client.stream_tokens = bool(args.stream_tokens)
 
     model = args.model
     if not model:
@@ -1644,6 +1936,8 @@ def main(argv: list[str] | None = None) -> int:
             )
         if "grammar" in tasks:
             run_grammar_task(client, model, args.review_model, out_dir, decks, args)
+        if "lessons" in tasks:
+            run_lessons_task(client, model, args.review_model, out_dir, levels, args)
     except KeyboardInterrupt:
         print("\nInterrupted by user — partial progress was saved atomically.", flush=True)
     finally:

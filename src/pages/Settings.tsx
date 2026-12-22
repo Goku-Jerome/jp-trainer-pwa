@@ -89,7 +89,9 @@ export function Settings({
     playingId,
     isSupported: isAudioSupported,
     hasJapaneseVoice,
+    activeVoiceName,
   } = useAudio();
+  const useBrowserTts = current.useBrowserTts ?? DEFAULT_SETTINGS.useBrowserTts;
 
   const [showAdvancedAI, setShowAdvancedAI] = useState(false);
   const [urlDraft, setUrlDraft] = useState<string | null>(null);
@@ -434,6 +436,37 @@ export function Settings({
           </div>
 
           <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3">
+            <div>
+              <p className="text-sm font-medium text-slate-900">
+                Prefer Chromium / Browser TTS
+              </p>
+              <p className="text-xs text-slate-500">
+                Use your browser&apos;s default Japanese TTS voice when
+                available, falling back to built-in audio files.
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={useBrowserTts}
+              onClick={() =>
+                void updateUserSettings({
+                  useBrowserTts: !useBrowserTts,
+                })
+              }
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition ${
+                useBrowserTts ? 'bg-indigo-600' : 'bg-slate-200'
+              }`}
+            >
+              <span
+                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                  useBrowserTts ? 'translate-x-5' : 'translate-x-0.5'
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 border-t border-slate-100 pt-3">
             <span className="text-xs font-medium text-slate-700">
               Test Japanese Audio
             </span>
@@ -458,6 +491,17 @@ export function Settings({
           {!isAudioSupported ? (
             <p className="text-xs text-slate-500">
               Browser audio playback is not available in this environment.
+            </p>
+          ) : useBrowserTts && activeVoiceName ? (
+            <p className="text-xs text-slate-500">
+              Active browser voice:{' '}
+              <span className="font-medium text-slate-700">
+                {activeVoiceName}
+              </span>
+            </p>
+          ) : !useBrowserTts ? (
+            <p className="text-xs text-slate-500">
+              Using built-in audio files when available.
             </p>
           ) : (
             !hasJapaneseVoice && (

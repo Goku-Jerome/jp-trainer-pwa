@@ -1,8 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T13:31:56Z",
+  "updatedAt": "2026-12-22T02:27:49Z",
   "modelsUsed": [
     "gemma4:26b",
+    "hf.co/mradermacher/shisa-v2-mistral-small-24b-i1-GGUF:IQ4_XS",
     "qwen3:14b",
     "starter-seed"
   ],
@@ -11,10 +12,11 @@
     "treeNodes": 396,
     "enrichedChoices": 378,
     "sampleDialogues": 36,
+    "lessons": 12,
     "grammarByDeck": {
       "n3_travel": 0,
       "n4_travel": 0,
-      "n5_travel": 125
+      "n5_travel": 130
     }
   }
 }

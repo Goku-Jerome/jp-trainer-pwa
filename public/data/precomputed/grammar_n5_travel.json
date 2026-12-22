@@ -1,7 +1,7 @@
 {
   "version": 1,
   "deckId": "n5_travel",
-  "updatedAt": "2026-12-11T13:31:36Z",
+  "updatedAt": "2026-12-11T13:32:45Z",
   "entries": {
     "n5_travel_001": {
       "itemId": "n5_travel_001",
@@ -1001,6 +1001,46 @@
       "model": "qwen3:14b",
       "reviewModel": null,
       "generatedAt": "2026-12-11T13:31:36Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0121": {
+      "itemId": "n5_jlpt_0121",
+      "markdown": "### Meaning & usage  \n**同じ (おなじ)** means \"same\" or \"identical.\" It is neutral in politeness and used in both formal and informal contexts. Travelers often use it to compare items (e.g., prices, directions) or confirm similarities (e.g., \"Are these tickets the same?\"). It can function as a noun, adjective, or adverb.  \n\n### Typical patterns  \n- **～と同じ (～とおなじ)**: \"Same as...\" (e.g., *同じ価格 (おなじかかく)* = same price).  \n- **～と同じくらい (～とおなじくらい)**: \"As much as...\" (e.g., *同じくらい大きい (おなじくらいおおきい)* = as big as...).  \n- **同じ＋verb**: Often paired with verbs like *なる* (to become) or *する* (to do) (e.g., *同じになる* = to become the same).  \n\n### More examples  \n1. **この切符 (きっぷ) とあの切符 (きっぷ) は同じ (おなじ) ですか？**  \n   *Are these tickets the same as those ones?*  \n\n2. **このホテル (ほてる) は前のホテル (ほてる) と同じくらい (おなじくらい) きれい (きれい) です。**  \n   *This hotel is as clean as the previous one.*  \n\n### Common mistake  \nA frequent error is using **同じ** with **する** (to do) incorrectly, such as *同じする* (×). Instead, use **同じにする** (to make the same) or **同じになる** (to become the same). For example:  \n- ❌ *同じする* (incorrect)  \n- ✅ *同じにする* (to make the same)  \n- ✅ *同じになる* (to become the same)",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:31:50Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0122": {
+      "itemId": "n5_jlpt_0122",
+      "markdown": "### Meaning & usage  \n**お兄さん (おにいさん)** means \"(someone else's) older brother\" and is used in **formal or polite contexts**. The prefix **お** adds politeness, making it suitable for travelers when addressing someone else's brother respectfully (e.g., in a hotel, restaurant, or public service). It is **not** used for oneself (for that, use **兄 (にい)**).  \n\n### Typical patterns  \n- **お兄さん + に** (to/for someone else's older brother): e.g., *お兄さんに会いました* (I met my older brother).  \n- **お兄さん + を** (object): e.g., *お兄さんを紹介します* (I'll introduce my older brother).  \n- **お兄さん + は** (topic marker): e.g., *お兄さんはどこにいますか？* (Where is your older brother?).  \n\n### More examples  \n1. *お兄さん (おにいさん) に 会いました (あいました)。*  \n   - **English**: I met my older brother.  \n2. *お兄さん (おにいさん) を ご紹介 (しょうかい) します。*  \n   - **English**: I'll introduce my older brother.  \n\n### Common mistake  \nA frequent error is **confusing お兄さん with お姉さん (おねえさん)**, which means \"older sister.\" Learners may also mistakenly use **さん** with family terms in informal settings, but **お** is required for politeness in this context.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:32:03Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0123": {
+      "itemId": "n5_jlpt_0123",
+      "markdown": "### Meaning & usage  \n**お姉さん (おねえさん)** means \"older sister\" and is used **formally** to refer to someone else's older sister (not oneself). It is **polite** and respectful, often used in **travel contexts** when addressing a family member (e.g., asking for help at a hotel or train station). Travelers might use it to politely refer to a guide or host family member.  \n\n### Typical patterns  \n- **[お姉さん]がいます** (There is an older sister)  \n- **[お姉さん]に会いました** (I met an older sister)  \n- **[お姉さん]はどこにいますか** (Where is the older sister?)  \n- **[お姉さん]に聞いてください** (Please ask the older sister)  \n\n### More examples  \n1. **お姉さん (おねえさん) に、ホテルの場所を教えてもらいました。**  \n   *I was told the hotel's location by the older sister.*  \n\n2. **お姉さん (おねえさん) が、駅の近くに住んでいます。**  \n   *The older sister lives near the station.*  \n\n### Common mistake  \nA frequent error is using **お姉さん** to refer to **oneself** (e.g., *「私はお姉さんです」*). This is incorrect. Use **姉 (ねえさん)** for \"older sister\" when referring to oneself, or **お姉さん** only for others. Also, avoid using **おねえさん** in formal writing; it is more casual and better suited for spoken language.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:32:15Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0124": {
+      "itemId": "n5_jlpt_0124",
+      "markdown": "### Meaning & usage  \n**おばさん** means \"aunt\" (the sister of one's parent). It is a **polite** term (used in formal or respectful contexts). Travelers might use it when referring to family members in Japan, such as when booking accommodations or discussing relatives. It is **not** used for one's mother’s sister (that is **おばあさん** (grandmother)), so context matters.  \n\n### Typical patterns  \n- **に** (to/for): e.g., *おばさんに会いました* (I met my aunt).  \n- **が** (subject): e.g., *おばさんがいます* (There is an aunt).  \n- **～の** (possessive): e.g., *おばさんの家* (my aunt’s house).  \n\n### More examples  \n1. **ホテルの人に、おばさん(おばさん)に連絡してくださいと頼みました。**  \n   *I asked the hotel staff to contact my aunt (おばさん).*  \n\n2. **週末に、おばさん(おばさん)と買い物に行きます。**  \n   *On weekends, I go shopping with my aunt (おばさん).*  \n\n### Common mistake  \nA frequent error is confusing **おばさん** with **おじさん** (uncle). Learners may also incorrectly use **おばあさん** (grandmother) when referring to an aunt. Always confirm the relationship to avoid misunderstandings.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:32:28Z",
+      "source": "ollama"
+    },
+    "n5_jlpt_0125": {
+      "itemId": "n5_jlpt_0125",
+      "markdown": "### Meaning & usage  \n**おばあさん** (おばあさん) means *grandmother* or *female senior-citizen*. It is a **polite** and **neutral** term, commonly used in everyday conversation. Travelers might use it when referring to elderly women in public settings (e.g., in shops, on trains, or in restaurants). It is not overly formal but shows respect. Note that it is **gender-specific** (female) and **not used for males** (use おじいさん for grandfather).  \n\n---\n\n### Typical patterns  \n- **Subject marker が**: おばあさんがいます (There is a grandmother).  \n- **Object marker を**: おばあさんをみかけました (I saw a grandmother).  \n- **With verbs**: おばあさんと話す (to speak with a grandmother), おばあさんを助ける (to help a grandmother).  \n\n---\n\n### More examples  \n1. **駅の前で、おばあさんが休んでいました。** (At the station, a grandmother was resting.)  \n   - 駅 (えき) = station, 休む (やすむ) = to rest.  \n\n2. **おばあさんと話しました。** (I spoke with a grandmother.)  \n   - 話す (はなす) = to speak, と = with.  \n\n---\n\n### Common mistake  \nA frequent error is **confusing おばあさん with おばさん** (aunt). While both refer to older women, おばあさん is specifically for **grandmothers**, while おばさん is for **aunts** or older female relatives. Using the wrong term may cause confusion in conversations.",
+      "model": "qwen3:14b",
+      "reviewModel": null,
+      "generatedAt": "2026-12-11T13:32:45Z",
       "source": "ollama"
     }
   }

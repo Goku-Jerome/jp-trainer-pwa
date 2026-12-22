@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { db, DEFAULT_SETTINGS, useDexieLiveQuery } from '../db/database';
 import { resolveBundledAssetUrl } from '../engine/sessionManager';
 
 export interface PlayOptions {
@@ -14,14 +15,17 @@ export interface UseAudioResult {
   playingId: string | null;
   isSupported: boolean;
   hasJapaneseVoice: boolean;
+  activeVoiceName: string | null;
 }
 
 const JAPANESE_LANG_RE = /^ja([-_]|$)/i;
-const PREFERRED_VOICE_RE =
-  /natural|google|kyoko|o-ren|nanami|keita|haruka|ayumi|hattori|siri/i;
+const HIGH_QUALITY_VOICE_RE = /google|natural|online|nanami|keita|kyoko|o-ren|siri/i;
+const STANDARD_VOICE_RE = /haruka|ayumi|hattori|ichiro/i;
 
 export function pickJapaneseVoice<
-  T extends Pick<SpeechSynthesisVoice, 'lang' | 'name' | 'localService'>,
+  T extends Pick<SpeechSynthesisVoice, 'lang' | 'name' | 'localService'> & {
+    default?: boolean;
+  },
 >(voices: readonly T[]): T | null {
   let bestVoice: T | null = null;
   let bestScore = -1;
@@ -35,10 +39,12 @@ export function pickJapaneseVoice<
     if (voice.lang.replace('_', '-').toLowerCase() === 'ja-jp') {
       score += 4;
     }
-    if (PREFERRED_VOICE_RE.test(voice.name)) {
-      score += 2;
+    if (voice.default === true) {
+      score += 4;
     }
-    if (voice.localService) {
+    if (HIGH_QUALITY_VOICE_RE.test(voice.name)) {
+      score += 3;
+    } else if (STANDARD_VOICE_RE.test(voice.name)) {
       score += 1;
     }
 
@@ -51,7 +57,7 @@ export function pickJapaneseVoice<
   return bestVoice;
 }
 
-// Cache missing audio files so subsequent plays jump directly to Web Speech API
+// Cache missing audio files so subsequent plays skip straight past them
 const unavailableAudioFiles = new Set<string>();
 
 function resolveAudioUrl(audioFile: string): string {
@@ -66,6 +72,13 @@ function clampRate(rate: number): number {
 }
 
 export function useAudio(): UseAudioResult {
+  const settings = useDexieLiveQuery(
+    () => db.settings.get('user'),
+    [],
+    DEFAULT_SETTINGS,
+  );
+  const useBrowserTts = settings?.useBrowserTts ?? DEFAULT_SETTINGS.useBrowserTts;
+
   const hasSpeech =
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
@@ -74,10 +87,12 @@ export function useAudio(): UseAudioResult {
     hasSpeech || (typeof window !== 'undefined' && typeof Audio !== 'undefined');
 
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const [hasJapaneseVoice, setHasJapaneseVoice] = useState<boolean>(() => {
-    if (!hasSpeech) return false;
-    return pickJapaneseVoice(window.speechSynthesis.getVoices()) !== null;
-  });
+  const [japaneseVoice, setJapaneseVoice] = useState<SpeechSynthesisVoice | null>(
+    () => {
+      if (!hasSpeech) return null;
+      return pickJapaneseVoice(window.speechSynthesis.getVoices());
+    },
+  );
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -89,7 +104,7 @@ export function useAudio(): UseAudioResult {
 
     const synth = window.speechSynthesis;
     const syncVoices = () => {
-      setHasJapaneseVoice(pickJapaneseVoice(synth.getVoices()) !== null);
+      setJapaneseVoice(pickJapaneseVoice(synth.getVoices()));
     };
 
     syncVoices();
@@ -153,10 +168,15 @@ export function useAudio(): UseAudioResult {
       rate: number,
       playId: number,
       deferAfterCancel: boolean,
+      onFallback?: () => void,
     ) => {
       if (!hasSpeech || !text.trim()) {
         if (playIdRef.current === playId) {
-          setPlayingId(null);
+          if (onFallback) {
+            onFallback();
+          } else {
+            setPlayingId(null);
+          }
         }
         return;
       }
@@ -178,8 +198,20 @@ export function useAudio(): UseAudioResult {
         }
       };
 
+      const handleError = () => {
+        if (playIdRef.current !== playId) {
+          return;
+        }
+        utteranceRef.current = null;
+        if (onFallback) {
+          onFallback();
+        } else {
+          setPlayingId(null);
+        }
+      };
+
       utterance.onend = clearIfCurrent;
-      utterance.onerror = clearIfCurrent;
+      utterance.onerror = handleError;
       utteranceRef.current = utterance;
 
       if (synth.paused) {
@@ -200,6 +232,49 @@ export function useAudio(): UseAudioResult {
     [hasSpeech],
   );
 
+  const playAudioFile = useCallback(
+    (
+      resolvedAudioUrl: string,
+      rate: number,
+      playId: number,
+      onFallback?: () => void,
+    ) => {
+      const audio = new Audio(resolvedAudioUrl);
+      audio.playbackRate = clampRate(rate);
+      audioRef.current = audio;
+
+      let fellBack = false;
+      const handleFailure = () => {
+        if (fellBack) return;
+        fellBack = true;
+        unavailableAudioFiles.add(resolvedAudioUrl);
+        audio.onended = null;
+        audio.onerror = null;
+        if (audioRef.current === audio) {
+          audioRef.current = null;
+        }
+        if (playIdRef.current !== playId) {
+          return;
+        }
+        if (onFallback) {
+          onFallback();
+        } else {
+          setPlayingId(null);
+        }
+      };
+
+      audio.onended = () => {
+        if (playIdRef.current === playId) {
+          audioRef.current = null;
+          setPlayingId(null);
+        }
+      };
+      audio.onerror = handleFailure;
+      audio.play().catch(handleFailure);
+    },
+    [],
+  );
+
   const play = useCallback(
     (text: string, audioFileOrOptions?: string | PlayOptions) => {
       const opts: PlayOptions =
@@ -217,46 +292,45 @@ export function useAudio(): UseAudioResult {
       setPlayingId(id);
 
       const resolvedAudioUrl = audioFile ? resolveAudioUrl(audioFile) : undefined;
-
-      if (
+      const canPlayBackupFile = Boolean(
         resolvedAudioUrl &&
-        !unavailableAudioFiles.has(resolvedAudioUrl) &&
-        typeof Audio !== 'undefined'
-      ) {
-        const audio = new Audio(resolvedAudioUrl);
-        audio.playbackRate = clampRate(rate);
-        audioRef.current = audio;
+          !unavailableAudioFiles.has(resolvedAudioUrl) &&
+          typeof Audio !== 'undefined',
+      );
+      const voice = hasSpeech
+        ? pickJapaneseVoice(window.speechSynthesis.getVoices())
+        : null;
+      const canUseBrowserTts =
+        hasSpeech && useBrowserTts && voice !== null && Boolean(text.trim());
 
-        let fellBack = false;
-        const fallbackToTts = () => {
-          if (fellBack) return;
-          fellBack = true;
-          unavailableAudioFiles.add(resolvedAudioUrl);
-          audio.onended = null;
-          audio.onerror = null;
-          if (audioRef.current === audio) {
-            audioRef.current = null;
-          }
-          if (playIdRef.current !== playId) {
-            return;
-          }
-          speakWithWebSpeech(text, rate, playId, false);
-        };
+      if (canUseBrowserTts) {
+        speakWithWebSpeech(
+          text,
+          rate,
+          playId,
+          didCancelSpeech,
+          canPlayBackupFile
+            ? () => playAudioFile(resolvedAudioUrl!, rate, playId)
+            : undefined,
+        );
+        return;
+      }
 
-        audio.onended = () => {
-          if (playIdRef.current === playId) {
-            audioRef.current = null;
-            setPlayingId(null);
-          }
-        };
-        audio.onerror = fallbackToTts;
-        audio.play().catch(fallbackToTts);
+      if (canPlayBackupFile) {
+        playAudioFile(
+          resolvedAudioUrl!,
+          rate,
+          playId,
+          hasSpeech && text.trim()
+            ? () => speakWithWebSpeech(text, rate, playId, false)
+            : undefined,
+        );
         return;
       }
 
       speakWithWebSpeech(text, rate, playId, didCancelSpeech);
     },
-    [speakWithWebSpeech, stopInternal],
+    [hasSpeech, playAudioFile, speakWithWebSpeech, stopInternal, useBrowserTts],
   );
 
   return {
@@ -265,6 +339,7 @@ export function useAudio(): UseAudioResult {
     isPlaying: playingId !== null,
     playingId,
     isSupported,
-    hasJapaneseVoice,
+    hasJapaneseVoice: japaneseVoice !== null,
+    activeVoiceName: japaneseVoice?.name ?? null,
   };
 }
