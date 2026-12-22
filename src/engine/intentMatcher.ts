@@ -243,10 +243,19 @@ export function matchUserIntent(
   const topScore = top?.score ?? 0;
   const runnerUpScore = runnerUp?.score ?? 0;
 
+  const bothValid =
+    top !== undefined &&
+    runnerUp !== undefined &&
+    top.choice.quality !== 'mistake' &&
+    runnerUp.choice.quality !== 'mistake';
+
   const isClearMatch =
     top !== undefined &&
     topScore >= threshold &&
-    (scored.length === 1 || topScore >= 0.85 || topScore - runnerUpScore >= 0.06);
+    (scored.length === 1 ||
+      topScore >= 0.78 ||
+      bothValid ||
+      topScore - runnerUpScore >= 0.05);
 
   return {
     matchedChoice: isClearMatch ? top.choice : null,

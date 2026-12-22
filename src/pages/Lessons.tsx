@@ -31,6 +31,10 @@ import {
   useDexieLiveQuery,
 } from '../db/database';
 import {
+  checkJapaneseAnswer,
+  type AnswerCheckResult,
+} from '../engine/answerChecker';
+import {
   assessLearnerForLessons,
   type LessonBlueprint,
   type RecommendedLesson,
@@ -118,6 +122,11 @@ export function Lessons({
   // State for optional future precomputed offline lessons
   const [preStepIdx, setPreStepIdx] = useState(0);
   const [revealedCheck, setRevealedCheck] = useState(false);
+  const [checkDraft, setCheckDraft] = useState('');
+  const [checkResult, setCheckResult] = useState<AnswerCheckResult | null>(null);
+  const [selectedQuickChoiceIdx, setSelectedQuickChoiceIdx] = useState<
+    number | null
+  >(null);
 
   const cardStates = useDexieLiveQuery(() => db.cardStates.toArray(), [], []);
   const reviewLogs = useDexieLiveQuery(() => db.reviewLogs.toArray(), [], []);
@@ -297,6 +306,9 @@ export function Lessons({
     setActiveLesson({ kind: 'precomputed', lesson });
     setPreStepIdx(0);
     setRevealedCheck(false);
+    setCheckDraft('');
+    setCheckResult(null);
+    setSelectedQuickChoiceIdx(null);
     setLessonSaved(false);
   };
 
@@ -507,26 +519,220 @@ export function Lessons({
                       Hint: {step.check.hint}
                     </p>
                   )}
+
+                  {/* Free-form answer input */}
+                  <div className="mt-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor={`check-input-${step.id}`}
+                        className="text-xs font-medium text-slate-700"
+                      >
+                        Type your Japanese or romaji answer:
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setRomajiMode((prev) => !prev)}
+                        aria-pressed={romajiMode}
+                        className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold transition ${
+                          romajiMode
+                            ? 'border-indigo-300 bg-indigo-100 text-indigo-700'
+                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                        }`}
+                      >
+                        Romaji → かな
+                      </button>
+                    </div>
+                    <div className="flex gap-2">
+                      <input
+                        id={`check-input-${step.id}`}
+                        type="text"
+                        value={checkDraft}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          setCheckDraft(
+                            romajiMode ? toKana(raw, { IMEMode: true }) : raw,
+                          );
+                          setCheckResult(null);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' && checkDraft.trim()) {
+                            const res = checkJapaneseAnswer(
+                              checkDraft,
+                              step.check!,
+                            );
+                            setCheckResult(res);
+                            if (
+                              res.status === 'exact' ||
+                              res.status === 'passable'
+                            ) {
+                              setRevealedCheck(true);
+                            }
+                          }
+                        }}
+                        placeholder="Type your Japanese or romaji answer..."
+                        className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      />
+                      <button
+                        type="button"
+                        disabled={!checkDraft.trim()}
+                        onClick={() => {
+                          const res = checkJapaneseAnswer(
+                            checkDraft,
+                            step.check!,
+                          );
+                          setCheckResult(res);
+                          if (
+                            res.status === 'exact' ||
+                            res.status === 'passable'
+                          ) {
+                            setRevealedCheck(true);
+                          }
+                        }}
+                        className="shrink-0 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-40"
+                      >
+                        Check Answer
+                      </button>
+                    </div>
+
+                    {checkResult && (
+                      <div
+                        className={`rounded-lg border px-3 py-2 text-xs font-medium ${
+                          checkResult.status === 'exact' ||
+                          checkResult.status === 'passable'
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                            : checkResult.status === 'close'
+                              ? 'border-amber-200 bg-amber-50 text-amber-900'
+                              : 'border-rose-200 bg-rose-50 text-rose-900'
+                        }`}
+                      >
+                        {checkResult.feedback}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Quick phrasing choices (multiple valid answers) */}
+                  {step.check.quickChoices &&
+                    step.check.quickChoices.length > 0 && (
+                      <div className="mt-3 space-y-1.5 border-t border-indigo-200/70 pt-3">
+                        <p className="text-xs font-medium text-slate-700">
+                          Or choose a phrasing (multiple answers can work):
+                        </p>
+                        <div className="grid grid-cols-1 gap-1.5">
+                          {step.check.quickChoices.map((choice, cIdx) => {
+                            const isSelected = selectedQuickChoiceIdx === cIdx;
+                            const qualityStyle =
+                              isSelected && choice.quality === 'natural'
+                                ? 'border-emerald-400 bg-emerald-50 text-emerald-950'
+                                : isSelected && choice.quality === 'passable'
+                                  ? 'border-teal-400 bg-teal-50 text-teal-950'
+                                  : isSelected && choice.quality === 'mistake'
+                                    ? 'border-rose-300 bg-rose-50 text-rose-950'
+                                    : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-300 hover:bg-indigo-50/40';
+                            return (
+                              <button
+                                key={`${step.id}-qc-${cIdx}`}
+                                type="button"
+                                onClick={() => {
+                                  setSelectedQuickChoiceIdx(cIdx);
+                                  if (choice.quality !== 'mistake') {
+                                    setRevealedCheck(true);
+                                  }
+                                }}
+                                className={`rounded-lg border px-3 py-2 text-left text-xs transition ${qualityStyle}`}
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <span className="font-semibold">
+                                    {choice.jp}
+                                  </span>
+                                  {isSelected && (
+                                    <span
+                                      className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                        choice.quality === 'natural'
+                                          ? 'bg-emerald-200/80 text-emerald-900'
+                                          : choice.quality === 'passable'
+                                            ? 'bg-teal-200/80 text-teal-900'
+                                            : 'bg-rose-200/80 text-rose-900'
+                                      }`}
+                                    >
+                                      {choice.quality}
+                                    </span>
+                                  )}
+                                </div>
+                                {choice.reading && (
+                                  <p className="mt-0.5 text-[11px] text-slate-500">
+                                    {choice.reading}
+                                  </p>
+                                )}
+                                {isSelected && choice.feedback && (
+                                  <p className="mt-1 text-[11px] leading-relaxed text-slate-700">
+                                    {choice.feedback}
+                                  </p>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
                   {!revealedCheck ? (
                     <button
                       type="button"
                       onClick={() => setRevealedCheck(true)}
-                      className="mt-2.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                      className="mt-3 rounded-lg border border-indigo-300 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50"
                     >
-                      Show Answer &amp; Explanation
+                      Show All Acceptable Answers
                     </button>
                   ) : (
-                    <div className="mt-3 space-y-1 border-t border-indigo-200 pt-2.5 text-xs">
-                      <p className="font-semibold text-slate-900">
-                        {step.check.sampleAnswerJp}
+                    <div className="mt-3 space-y-1.5 border-t border-indigo-200 pt-2.5 text-xs">
+                      <div className="flex items-start justify-between gap-2">
+                        <div>
+                          <p className="font-semibold text-slate-900">
+                            {step.check.sampleAnswerJp}
+                          </p>
+                          {step.check.sampleAnswerReading && (
+                            <p className="text-slate-500">
+                              {step.check.sampleAnswerReading}
+                            </p>
+                          )}
+                          <p className="text-slate-700">
+                            {step.check.sampleAnswerEn}
+                          </p>
+                        </div>
+                        {isAudioSupported && (
+                          <AudioButton
+                            size="sm"
+                            variant="normal"
+                            label="Listen"
+                            isPlaying={playingId === `${step.id}-sample-ans`}
+                            ariaLabel="Listen to sample answer"
+                            onClick={() =>
+                              playingId === `${step.id}-sample-ans`
+                                ? stopAudio()
+                                : play(step.check!.sampleAnswerJp, {
+                                    rate: speechRate,
+                                    id: `${step.id}-sample-ans`,
+                                  })
+                            }
+                          />
+                        )}
+                      </div>
+                      {step.check.acceptableAnswers &&
+                        step.check.acceptableAnswers.length > 0 && (
+                          <div className="pt-1">
+                            <p className="font-semibold text-slate-700">
+                              Also acceptable:
+                            </p>
+                            <ul className="mt-0.5 list-disc space-y-0.5 pl-4 text-slate-600">
+                              {step.check.acceptableAnswers.map((alt, aIdx) => (
+                                <li key={`${step.id}-alt-${aIdx}`}>{alt}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      <p className="pt-1 text-slate-600">
+                        {step.check.explanation}
                       </p>
-                      {step.check.sampleAnswerReading && (
-                        <p className="text-slate-500">
-                          {step.check.sampleAnswerReading}
-                        </p>
-                      )}
-                      <p className="text-slate-700">{step.check.sampleAnswerEn}</p>
-                      <p className="pt-1 text-slate-600">{step.check.explanation}</p>
                     </div>
                   )}
                 </div>
@@ -541,6 +747,9 @@ export function Lessons({
               onClick={() => {
                 setPreStepIdx((i) => Math.max(0, i - 1));
                 setRevealedCheck(false);
+                setCheckDraft('');
+                setCheckResult(null);
+                setSelectedQuickChoiceIdx(null);
               }}
               className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
@@ -553,6 +762,9 @@ export function Lessons({
                 onClick={() => {
                   setPreStepIdx((i) => Math.min(lesson.steps.length - 1, i + 1));
                   setRevealedCheck(false);
+                  setCheckDraft('');
+                  setCheckResult(null);
+                  setSelectedQuickChoiceIdx(null);
                 }}
                 className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
               >

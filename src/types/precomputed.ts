@@ -108,6 +108,14 @@ export interface PrecomputedLessonExample {
   note?: string | null;
 }
 
+export interface PrecomputedLessonChoice {
+  jp: string;
+  reading?: string;
+  en?: string;
+  quality: 'natural' | 'passable' | 'mistake';
+  feedback?: string;
+}
+
 export interface PrecomputedLessonCheck {
   prompt: string;
   hint?: string | null;
@@ -115,6 +123,9 @@ export interface PrecomputedLessonCheck {
   sampleAnswerReading?: string;
   sampleAnswerEn: string;
   explanation: string;
+  acceptableAnswers?: string[];
+  requiredKeywords?: string[];
+  quickChoices?: PrecomputedLessonChoice[];
 }
 
 export interface PrecomputedLessonStep {
