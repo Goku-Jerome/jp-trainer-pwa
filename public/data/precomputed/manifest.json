@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T02:56:00Z",
+  "updatedAt": "2026-12-22T06:05:39Z",
   "modelsUsed": [
     "gemini-4-neon",
     "gemma4:26b",
@@ -15,8 +15,8 @@
     "sampleDialogues": 36,
     "lessons": 24,
     "grammarByDeck": {
-      "n3_travel": 0,
-      "n4_travel": 0,
+      "n3_travel": 421,
+      "n4_travel": 669,
       "n5_travel": 130
     }
   }
